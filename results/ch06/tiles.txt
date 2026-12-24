@@ -1,0 +1,10 @@
+$ gcc -O1 -g -fsanitize=address -o checked tiles.c && ./checked 32 && \
+    ./checked 40 2>&1 | grep -E 'ERROR|WRITE|READ|located|SUMMARY' | \
+    sed -E 's/0x[0-9a-f]+/ADDRESS/g; s/==[0-9]+==//; s#/tmp.*/work/##'
+n = 32, wrong 0
+ERROR: AddressSanitizer: heap-buffer-overflow on address ADDRESS at pc
+    ADDRESS bp ADDRESS sp ADDRESS
+WRITE of size 4 at ADDRESS thread T0
+ADDRESS is located 0 bytes after 6400-byte region [ADDRESS,ADDRESS)
+allocated by thread T0 here:
+SUMMARY: AddressSanitizer: heap-buffer-overflow tiles.c:14 in transpose

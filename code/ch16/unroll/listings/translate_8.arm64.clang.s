@@ -1,0 +1,28 @@
+// Clang 23.1.8, arm64
+// clang -std=c17 -O2 -S c/unroll.c
+translate_8:
+        ldrb    w8, [x1]
+        ldrb    w9, [x1, #1]
+        ldrb    w10, [x1, #2]
+        ldrb    w11, [x1, #3]
+        ldrb    w8, [x2, x8]
+        ldrb    w9, [x2, x9]
+        ldrb    w10, [x2, x10]
+        ldrb    w11, [x2, x11]
+        strb    w8, [x0]
+        ldrb    w8, [x1, #4]
+        strb    w9, [x0, #1]
+        ldrb    w9, [x1, #5]
+        strb    w10, [x0, #2]
+        ldrb    w8, [x2, x8]
+        ldrb    w10, [x1, #6]
+        strb    w11, [x0, #3]
+        ldrb    w9, [x2, x9]
+        ldrb    w11, [x1, #7]
+        strb    w8, [x0, #4]
+        ldrb    w8, [x2, x10]
+        strb    w9, [x0, #5]
+        ldrb    w9, [x2, x11]
+        strb    w8, [x0, #6]
+        strb    w9, [x0, #7]
+        ret

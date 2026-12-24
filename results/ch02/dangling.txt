@@ -1,0 +1,17 @@
+$ gcc -O2 -c dangling.c
+dangling.c: In function ‘new_counter’:
+dangling.c:8:12: warning: function returns address of local variable
+    [-Wreturn-local-addr]
+    8 |     return p;
+      |            ^
+dangling.c:6:9: note: declared here
+    6 |     int counter = 1;
+      |         ^~~~~~~
+$ clang -O2 -c dangling.c
+$ gcc -O0 -w -g -fsanitize=address -o checked dangling.c && ./checked \
+    2>&1 | grep -E 'ERROR|READ|SUMMARY' | sed -E \
+    's/0x[0-9a-f]+/ADDRESS/g; s/==[0-9]+==//; s#/tmp.*/work/##'
+ERROR: AddressSanitizer: stack-use-after-return on address ADDRESS at
+    pc ADDRESS bp ADDRESS sp ADDRESS
+READ of size 4 at ADDRESS thread T0
+SUMMARY: AddressSanitizer: stack-use-after-return dangling.c:14 in main

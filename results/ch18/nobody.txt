@@ -1,0 +1,7 @@
+$ gcc -O2 -o nobody programs/nobody.c handler/c/handler.c && ./nobody \
+    || echo "status $?"
+Segmentation fault (core dumped)
+status 139
+$ clang -O2 -o nobody programs/nobody.c handler/c/handler.c && \
+    ./nobody || echo "status $?"
+everything is erased

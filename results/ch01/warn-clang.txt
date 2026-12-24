@@ -1,0 +1,18 @@
+$ clang -std=c17 -Wall -c warn.c
+warn.c:8:1: warning: non-void function does not return a value
+    [-Wreturn-type]
+    8 | }
+      | ^
+warn.c:13:20: warning: format specifies type 'char *' but the argument
+    has type 'int' [-Wformat]
+   13 |     printf("%s\n", first_digit(473));
+      |             ~~     ^~~~~~~~~~~~~~~~
+      |             %d
+warn.c:14:12: warning: array index 4 is past the end of the array (that
+    has type 'int[4]') [-Warray-bounds]
+   14 |     return table[4];
+      |            ^     ~
+warn.c:12:5: note: array 'table' declared here
+   12 |     int table[4] = {1, 2, 3, 4};
+      |     ^
+3 warnings generated.

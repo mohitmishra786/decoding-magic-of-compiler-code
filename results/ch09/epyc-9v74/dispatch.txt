@@ -1,0 +1,32 @@
+CPU:      AMD EPYC 9V74 80-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   aed0e512d168a17ff7bcfeb943f993fe07872b60
+Date:     2026-12-24
+
+$ g++ -std=gnu++20 -O2 -o dispatch measure/dispatch.cc && ./dispatch
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+10,000 blocks, virtual       0.83     0.83     0.93     none     none
+10,000 blocks, variant       0.59     0.59     0.69     none     none
+10,000 random, virtual       1.17     1.17     1.31     none     none
+10,000 random, variant       1.05     1.04     1.13     none     none
+10,000, array per kind       0.46     0.46     0.54     none     none
+1,000,000 blocks, virtual     0.86     0.80     0.90     none     none
+1,000,000 blocks, variant     0.60     0.58     0.68     none     none
+1,000,000 random, virtual     6.15     6.13     6.28     none     none
+1,000,000 random, variant     4.56     4.53     4.60     none     none
+1,000,000, array per kind     0.43     0.40     0.46     none     none
+$ clang++ -std=gnu++20 -O2 -o dispatch measure/dispatch.cc && ./dispatch
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+10,000 blocks, virtual       1.91     1.91     2.04     none     none
+10,000 blocks, variant       1.96     0.48     2.22     none     none
+10,000 random, virtual       6.27     6.26     6.32     none     none
+10,000 random, variant       1.04     1.04     1.11     none     none
+10,000, array per kind       0.14     0.14     0.18     none     none
+1,000,000 blocks, virtual     1.92     1.91     1.97     none     none
+1,000,000 blocks, variant     0.48     0.47     0.64     none     none
+1,000,000 random, virtual     6.35     6.34     6.38     none     none
+1,000,000 random, variant     4.49     4.47     4.52     none     none
+1,000,000, array per kind     0.14     0.14     0.17     none     none

@@ -1,0 +1,18 @@
+CPU:      AMD EPYC 7763 64-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   ad0c5546199a7d3a3925cf24032842abdaad9e2c
+Date:     2026-12-23
+
+$ gcc -O2 -o gcc-sum measure/sum.c sum-to-n/c/sum.c
+$ ./gcc-sum
+                              median     min     max   cycles
+                                  ns      ns      ns   median
+n = 100                        26.85   26.55   27.16     none
+n = 10000                    3087.33 3079.41 3403.12     none
+$ clang -O2 -o clang-sum measure/sum.c sum-to-n/c/sum.c
+$ ./clang-sum
+                              median     min     max   cycles
+                                  ns      ns      ns   median
+n = 100                         2.51    2.41    2.81     none
+n = 10000                       2.51    2.40    2.81     none

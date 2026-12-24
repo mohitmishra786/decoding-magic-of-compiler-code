@@ -1,0 +1,14 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   647867a5b9eb9f168f9a47eec5bc7f093b2e5ae9
+Date:     2026-12-23
+
+$ gcc -std=gnu17 -ffp-contract=off -O2 -o poly measure/poly.c fewer-instructions/c/poly.c
+$ ./poly
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+horner, independent          3.42     3.35     3.49    11.63    27.00
+estrin, independent          3.27     3.24     3.40    11.08    29.00
+horner, chained             10.31    10.31    10.39    35.00    23.00
+estrin, chained              4.44     4.41     4.59    15.01    25.00

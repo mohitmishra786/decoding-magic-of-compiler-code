@@ -1,0 +1,26 @@
+$ gcc -std=c17 -O3 -fopt-info-loop-optimized -c two-orders/c/walk.c \
+    2>&1 | sort -u
+two-orders/c/walk.c:16:33: optimized: loops interchanged in loop nest
+two-orders/c/walk.c:17:31: optimized: loop vectorized using 16 byte
+    vectors and unroll factor 4
+two-orders/c/walk.c:28:31: optimized: loop unrolled 1 times
+two-orders/c/walk.c:8:37: optimized: loop vectorized using 16 byte
+    vectors and unroll factor 4
+$ gcc -std=c17 -O3 -fopt-info-loop-optimized -c multiply/c/multiply.c \
+    2>&1 | sort -u
+multiply/c/multiply.c:10:27: optimized: loop vectorized using 16 byte
+    vectors and unroll factor 4
+multiply/c/multiply.c:24:27: optimized: Loop 2 distributed: split to 0
+    loops and 1 library calls.
+multiply/c/multiply.c:26:27: optimized: applying unroll and jam with
+    factor 2
+multiply/c/multiply.c:27:31: optimized: loop vectorized using 16 byte
+    vectors and unroll factor 4
+multiply/c/multiply.c:37:23: optimized: Loop nest 1 distributed: split
+    to 0 loops and 1 library calls.
+multiply/c/multiply.c:42:35: optimized: applying unroll and jam with
+    factor 2
+multiply/c/multiply.c:43:35: optimized: loop vectorized using 16 byte
+    vectors and unroll factor 4
+multiply/c/multiply.c:53:27: optimized: loop vectorized using 16 byte
+    vectors and unroll factor 4

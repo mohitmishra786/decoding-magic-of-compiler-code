@@ -1,0 +1,22 @@
+$ gcc -O2 -fopt-info-inline-missed -c reasons.c
+reasons.c:12:21: missed:   will not early inline: twice/2->mix/1,
+    growth 45 exceeds --param early-inlining-insns
+reasons.c:12:12: missed:   will not early inline: twice/2->mix/1,
+    growth 45 exceeds --param early-inlining-insns
+reasons.c:12:21: missed:   not inlinable: twice/2 -> mix/1, --param
+    max-inline-insns-auto limit reached
+reasons.c:12:12: missed:   not inlinable: twice/2 -> mix/1, --param
+    max-inline-insns-auto limit reached
+$ clang -O2 -Rpass=inline -Rpass-missed=inline -c reasons.c
+reasons.c:12:12: remark: 'mix' inlined into 'twice' with (cost=205,
+    threshold=337) at callsite twice:2:12; [-Rpass=inline]
+   12 |     return mix(x) + mix(x + 1);
+      |            ^
+reasons.c:12:21: remark: 'mix' inlined into 'twice' with (cost=-14795,
+    threshold=337) at callsite twice:2:21; [-Rpass=inline]
+   12 |     return mix(x) + mix(x + 1);
+      |                     ^
+$ go tool compile -m=2 -o reasons.o reasons.go 2>&1 | grep -o \
+    'reasons.go.*mix.*'
+reasons.go:3:6: cannot inline mix: function too complex: cost 122
+    exceeds budget 80

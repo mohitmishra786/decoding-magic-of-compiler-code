@@ -1,0 +1,10 @@
+$ sh programs/parts.sh clang
+clang -O2                   sum   Kahan isnan -0+0  x/3  flag errno
+no option                   ok    ok    ok    ok    0    none ok
+-fno-math-errno             ok    ok    ok    ok    0    none none
+-ffinite-math-only          ok    ok    WRONG ok    0    none none
+-fno-signed-zeros           ok    ok    ok    WRONG 0    none ok
+-fno-trapping-math          ok    ok    ok    ok    0    none ok
+-freciprocal-math           ok    ok    ok    ok    332  none ok
+-fassociative-math and two  other WRONG ok    WRONG 0    none ok
+-ffast-math                 other WRONG WRONG WRONG 332  none none

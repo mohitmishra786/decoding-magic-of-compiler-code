@@ -1,0 +1,13 @@
+$ sh programs/builds.sh
+gcc -O0: run() and its table take 666 bytes
+gcc -O1: run() and its table take 460 bytes
+gcc -O2: run() and its table take 439 bytes
+gcc -O3: run() and its table take 439 bytes
+gcc -Os: run() and its table take 334 bytes
+clang -O0: run() and its table take 490 bytes
+clang -O1: run() and its table take 397 bytes
+clang -O2: run() and its table take 346 bytes
+clang -O3: run() and its table take 346 bytes
+clang -Os: run() and its table take 340 bytes
+gcc -O2: 2 checked functions in the program
+gcc -O2 -flto: 0 checked functions in the program

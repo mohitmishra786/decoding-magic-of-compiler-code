@@ -1,0 +1,7 @@
+$ gcc -O2 -c programs/denormal.c && gcc -o small denormal.o && ./small
+not equal, difference 1e-309
+$ gcc -ffast-math -o small denormal.o && ./small
+not equal, difference 0
+$ clang -O2 -c programs/denormal.c && clang -ffast-math -o small \
+    denormal.o && ./small
+not equal, difference 0

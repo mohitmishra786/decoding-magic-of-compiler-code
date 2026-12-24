@@ -1,0 +1,32 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   0f75ce872e7d208996ba4d20a7a7b910805c31db
+Date:     2026-12-24
+
+$ sh measure/inline.sh gcc g++
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+cube, call and loop          1.41     1.40     1.42     none     none
+cube, inlined                1.41     1.40     1.41     none     none
+row, with a call             0.95     0.94     0.96     none     none
+row, inlined, one by one     0.44     0.44     0.45     none     none
+row, inlined, vectors        0.19     0.18     0.20     none     none
+sort, qsort                 81.36    80.34    82.61     none     none
+sort, pointer               69.18    67.79    72.32     none     none
+sort, lambda                48.85    47.62    50.69     none     none
+1024 calls, one body        11.57    11.56    11.58     none     none
+1024 bodies                 11.57    11.56    11.58     none     none
+$ sh measure/inline.sh clang clang++
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+cube, call and loop          2.04     2.04     2.05     none     none
+cube, inlined                1.37     1.37     1.38     none     none
+row, with a call             0.92     0.92     0.93     none     none
+row, inlined, one by one     0.42     0.41     0.42     none     none
+row, inlined, vectors        0.14     0.13     0.15     none     none
+sort, qsort                 78.74    78.09    84.58     none     none
+sort, pointer               61.36    61.21    63.00     none     none
+sort, lambda                41.98    41.63    43.85     none     none
+1024 calls, one body        10.84    10.83    10.85     none     none
+1024 bodies                 10.84    10.83    10.85     none     none

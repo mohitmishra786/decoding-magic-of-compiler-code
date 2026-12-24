@@ -1,0 +1,4 @@
+$ gcc -O0 -o shifts programs/shifts.c shift/c/shift.c && ./shifts
+bit(32) 1, bit_32() 1
+$ gcc -O2 -o shifts programs/shifts.c shift/c/shift.c && ./shifts
+bit(32) 1, bit_32() 0

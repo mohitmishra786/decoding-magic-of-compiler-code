@@ -1,0 +1,36 @@
+CPU:      AMD EPYC 7763 64-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   d64838ff7da35cfbeaca637016d2fec69d3b83b3
+Date:     2026-12-24
+
+$ gcc -std=gnu17 -O3 -o layout measure/layout.c arrays/c/particles.c && ./layout
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+structs, n = 1000            0.67     0.66     0.69     none     none
+arrays, n = 1000             0.10     0.10     0.13     none     none
+padded, n = 1000             0.12     0.12     0.16     none     none
+packed, n = 1000             0.36     0.36     0.45     none     none
+structs, n = 100000          0.68     0.67     0.73     none     none
+arrays, n = 100000           0.12     0.11     0.14     none     none
+padded, n = 100000           0.12     0.12     0.13     none     none
+packed, n = 100000           0.33     0.32     0.38     none     none
+structs, n = 4000000         1.79     1.73     1.92     none     none
+arrays, n = 4000000          0.24     0.22     0.27     none     none
+padded, n = 4000000          0.35     0.34     0.41     none     none
+packed, n = 4000000          0.34     0.33     0.44     none     none
+$ clang -std=gnu17 -O3 -o layout measure/layout.c arrays/c/particles.c && ./layout
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+structs, n = 1000            0.32     0.32     0.35     none     none
+arrays, n = 1000             0.10     0.10     0.12     none     none
+padded, n = 1000             0.10     0.10     0.13     none     none
+packed, n = 1000             0.17     0.17     0.20     none     none
+structs, n = 100000          0.57     0.55     0.64     none     none
+arrays, n = 100000           0.12     0.11     0.14     none     none
+padded, n = 100000           0.12     0.12     0.14     none     none
+packed, n = 100000           0.16     0.16     0.19     none     none
+structs, n = 4000000         1.69     1.64     1.75     none     none
+arrays, n = 4000000          0.24     0.23     0.27     none     none
+padded, n = 4000000          0.33     0.32     0.35     none     none
+packed, n = 4000000          0.21     0.20     0.25     none     none

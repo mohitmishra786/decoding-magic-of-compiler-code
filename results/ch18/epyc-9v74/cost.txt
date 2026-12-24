@@ -1,0 +1,33 @@
+CPU:      AMD EPYC 9V74 80-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8, rustc 1.100.1
+Commit:   ff776205deb3e6633b5872f0aba2d7a4dc575b5b
+Date:     2026-12-24
+
+$ bash measure/cost.sh
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+gcc, sum                     0.28     0.28     0.28     none     none
+gcc, smooth                  0.28     0.27     0.29     none     none
+gcc, sort                   39.06    35.16    47.71     none     none
+gcc wrapv, sum               0.33     0.28     0.33     none     none
+gcc wrapv, smooth            1.41     1.40     1.41     none     none
+gcc wrapv, sort             50.30    46.84    55.59     none     none
+gcc trap, sum                0.28     0.28     0.28     none     none
+gcc trap, smooth             1.62     1.61     1.63     none     none
+gcc trap, sort              38.84    34.98    46.92     none     none
+clang, sum                   0.14     0.14     0.14     none     none
+clang, smooth                0.27     0.27     0.28     none     none
+clang, sort                 31.67    29.10    40.52     none     none
+clang wrapv, sum             0.14     0.14     0.14     none     none
+clang wrapv, smooth          0.41     0.41     6.31     none     none
+clang wrapv, sort           32.45    29.83    47.94     none     none
+clang trap, sum              0.28     0.28     0.28     none     none
+clang trap, smooth           2.02     2.02     2.03     none     none
+clang trap, sort            32.75    29.62    42.04     none     none
+rustc, sum                   0.14     0.14     0.14     none     none
+rustc, smooth                0.61     0.61     0.62     none     none
+rustc, sort                 31.66    15.75    60.96     none     none
+rustc checks, sum            0.41     0.41     0.41     none     none
+rustc checks, smooth         2.22     2.21     4.95     none     none
+rustc checks, sort          39.76    34.50    47.97     none     none

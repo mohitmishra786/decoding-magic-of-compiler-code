@@ -1,0 +1,12 @@
+$ gcc -O2 -c clobber.c && objdump -d -M intel --no-show-raw-insn \
+    --disassemble=add_one_to_first clobber.o | tail -n +7
+0000000000000000 <add_one_to_first>:
+   0:	mov    ecx,edi
+   2:	add    ecx,0x1
+   5:	mov    edi,ecx
+   7:	add    edi,esi
+   9:	add    edi,edx
+   b:	lea    eax,[rdi+rcx*1]
+   e:	ret
+
+Disassembly of section .text.startup:

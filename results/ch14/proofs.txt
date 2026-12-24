@@ -1,0 +1,18 @@
+$ z3 -T:20 divide.smt2
+timeout
+$ z3 divide_int.smt2
+unsat
+$ z3 halve.smt2
+sat
+((x #xa3178200))
+$ z3 halve_nsw.smt2
+unsat
+$ clang -O2 -S -masm=intel -o - halve.c | grep -E \
+    '^halve|lea|mov|and|ret'
+halve:                                  # @halve
+	mov	eax, edi
+	ret
+halve_unsigned:                         # @halve_unsigned
+	mov	eax, edi
+	and	eax, 2147483647
+	ret

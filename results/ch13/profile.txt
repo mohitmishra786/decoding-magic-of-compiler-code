@@ -1,0 +1,18 @@
+$ gcc -O2 -c machine/c/machine.c && nm -S machine.o | grep run
+0000000000000000 000000000000010b T run
+0000000000000000 000000000000000c t run.cold
+$ objdump -d machine.o | grep cmov | wc -l
+0
+$ gcc -O2 -fprofile-generate -c programs/train.c machine/c/*.c
+$ gcc -fprofile-generate -o train train.o machine.o checked.o
+$ ./train && ls *.gcda
+215015
+checked.gcda
+machine.gcda
+train.gcda
+$ gcc -O2 -fprofile-use -Wmissing-profile -c machine/c/*.c
+$ nm -S machine.o | grep run
+0000000000000000 000000000000010f T run
+0000000000000000 0000000000000018 t run.cold
+$ objdump -d machine.o | grep cmov | wc -l
+1

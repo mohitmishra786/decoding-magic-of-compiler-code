@@ -1,0 +1,20 @@
+$ gcc -O2 -S -masm=intel -o - known.c | tr -d '"' | sed -n \
+    '/^benchmark:/,/ret/p' | grep -vE '^(	*\.(cfi|p2)|#)'
+benchmark:
+.LFB1:
+	mov	eax, -2128831035
+	mov	ecx, 99
+	mov	edx, OFFSET FLAT:.LC0
+.L2:
+	xor	eax, ecx
+	add	rdx, 1
+	movzx	ecx, BYTE PTR [rdx]
+	imul	eax, eax, 16777619
+	cmp	rdx, OFFSET FLAT:.LC0+8
+	jne	.L2
+	ret
+$ clang -O2 -S -masm=intel -o - known.c | sed -n \
+    '/^benchmark:/,/ret/p' | grep -vE '^(	*\.(cfi|p2)|#)'
+benchmark:                              # @benchmark
+	mov	eax, -955596156
+	ret

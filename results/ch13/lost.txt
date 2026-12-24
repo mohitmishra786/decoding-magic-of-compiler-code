@@ -1,0 +1,21 @@
+$ sh programs/lost.sh 2>&1 | sed 's#/tmp/.*/##'
+215015
+programs/train.c: In function ‘main’:
+programs/train.c:9:1: warning: ‘final-train.gcda’ profile count data
+    file not found [-Wmissing-profile]
+    9 | }
+      | ^
+machine/c/machine.c: In function ‘run’:
+machine/c/machine.c:28:1: warning: ‘final-machine.gcda’ profile count
+    data file not found [-Wmissing-profile]
+   28 | }
+      | ^
+machine/c/checked.c: In function ‘checked_triple’:
+machine/c/checked.c:13:1: warning: ‘final-checked.gcda’ profile count
+    data file not found [-Wmissing-profile]
+   13 | }
+      | ^
+$ ls *.gcda
+train-checked.gcda
+train-machine.gcda
+train-train.gcda

@@ -1,0 +1,10 @@
+$ sh programs/parts.sh gcc
+gcc -O2                     sum   Kahan isnan -0+0  x/3  flag errno
+no option                   ok    ok    ok    ok    0    ok   ok
+-fno-math-errno             ok    ok    ok    ok    0    ok   none
+-ffinite-math-only          ok    ok    WRONG ok    0    none ok
+-fno-signed-zeros           ok    ok    ok    WRONG 0    ok   ok
+-fno-trapping-math          ok    ok    ok    ok    0    none ok
+-freciprocal-math           ok    ok    ok    ok    332  ok   ok
+-fassociative-math and two  ok    WRONG ok    WRONG 0    none ok
+-ffast-math                 ok    WRONG WRONG WRONG 332  none none

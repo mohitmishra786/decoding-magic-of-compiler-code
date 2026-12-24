@@ -1,0 +1,7 @@
+$ cd ch14 && sh programs/bolt.sh
+215015
+215015
+BOLT-INFO: basic block reordering modified layout of 2 functions
+    (25.00% of profiled, 14.29% of total)
+               71201 : taken branches
+                   0 : taken branches (-100.0%)

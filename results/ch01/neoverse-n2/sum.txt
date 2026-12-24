@@ -1,0 +1,18 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   ad0c5546199a7d3a3925cf24032842abdaad9e2c
+Date:     2026-12-23
+
+$ gcc -O2 -o gcc-sum measure/sum.c sum-to-n/c/sum.c
+$ ./gcc-sum
+                              median     min     max   cycles
+                                  ns      ns      ns   median
+n = 100                        30.56   30.55   30.64   105.80
+n = 10000                    2947.22 2947.14 3044.57 10023.06
+$ clang -O2 -o clang-sum measure/sum.c sum-to-n/c/sum.c
+$ ./clang-sum
+                              median     min     max   cycles
+                                  ns      ns      ns   median
+n = 100                         1.20    1.12    1.20     5.84
+n = 10000                       1.20    1.12    1.20     5.82

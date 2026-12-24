@@ -1,0 +1,16 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   6c5e9b750f091953593540a984cfb06407f40b36
+Date:     2026-12-24
+
+$ gcc -std=c17 -O2 -o count programs/count.c fewer-instructions/c/poly.c
+$ for n in 1000000 2000000; do for f in horner estrin; do echo $f $n; valgrind --tool=cachegrind --cachegrind-out-file=/dev/null ./count $f $n 2>&1 | sed -n 's/^==.*== I/I/p'; done; done
+horner 1000000
+I refs:        23,098,900
+estrin 1000000
+I refs:        25,098,847
+horner 2000000
+I refs:        46,098,900
+estrin 2000000
+I refs:        50,098,847

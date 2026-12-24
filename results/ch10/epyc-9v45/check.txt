@@ -1,0 +1,21 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   01e848c44f5d6c3237ce803600237c3625c0135a
+Date:     2026-12-24
+
+$ gcc -std=gnu17 -O3 -o check measure/check.c overlap/c/saxpy.c && ./check
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+check, n = 4                 0.70     0.70     0.76     none     none
+restrict, n = 4              0.70     0.70     1.15     none     none
+check fails, n = 4           0.74     0.72     0.96     none     none
+check, n = 16                0.18     0.18     0.24     none     none
+restrict, n = 16             0.18     0.18     0.27     none     none
+check fails, n = 16          0.83     0.83     0.91     none     none
+check, n = 64                0.10     0.10     0.10     none     none
+restrict, n = 64             0.10     0.10     0.14     none     none
+check fails, n = 64          1.73     1.71     1.79     none     none
+check, n = 1000              0.08     0.07     0.09     none     none
+restrict, n = 1000           0.09     0.09     0.13     none     none
+check fails, n = 1000        3.39     3.35     3.63     none     none

@@ -1,0 +1,37 @@
+CPU:      AMD EPYC 9V74 80-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   8505a7cea87710a5388b85419cd55a9f890d22ff
+Date:     2026-12-23
+
+$ for cc in gcc clang; do $cc -std=c17 -O3 -march=x86-64-v3 -fopenmp-simd -c -o $cc.o two-sums/c/sum.c; $cc -std=c17 -O3 -march=x86-64-v3 -c -o add-$cc.o add-arrays/c/add.c; done
+$ gcc -std=gnu17 -O2 -o gcc measure/lanes.c gcc.o add-gcc.o && ./gcc
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+add, 7                       0.35     0.35     0.53     none     none
+sum int, 7                   0.33     0.33     0.38     none     none
+sum float, 7                 0.35     0.35     0.45     none     none
+sum reordered, 7             0.54     0.53     0.59     none     none
+add, 2000                    0.04     0.04     0.09     none     none
+sum int, 2000                0.04     0.04     0.04     none     none
+sum float, 2000              0.79     0.79     0.86     none     none
+sum reordered, 2000          0.08     0.08     0.12     none     none
+add, 20000000                0.36     0.35     0.39     none     none
+sum int, 20000000            0.10     0.09     0.11     none     none
+sum float, 20000000          0.82     0.82     0.82     none     none
+sum reordered, 20000000      0.11     0.11     0.11     none     none
+$ gcc -std=gnu17 -O2 -o clang measure/lanes.c clang.o add-clang.o && ./clang
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+add, 7                       0.46     0.46     0.60     none     none
+sum int, 7                   0.35     0.35     0.40     none     none
+sum float, 7                 0.46     0.46     0.59     none     none
+sum reordered, 7             0.43     0.43     0.53     none     none
+add, 2000                    0.04     0.04     0.04     none     none
+sum int, 2000                0.02     0.02     0.04     none     none
+sum float, 2000              0.79     0.79     0.81     none     none
+sum reordered, 2000          0.03     0.03     0.05     none     none
+add, 20000000                0.38     0.36     0.40     none     none
+sum int, 20000000            0.12     0.12     0.13     none     none
+sum float, 20000000          0.82     0.82     0.83     none     none
+sum reordered, 20000000      0.12     0.12     0.12     none     none

@@ -1,0 +1,6 @@
+$ gcc -O0 -o plain clobber.c && ./plain
+1112
+$ gcc -O2 -o optimised clobber.c && ./optimised
+114
+$ gcc -O2 -o fixed fixed.c && ./fixed
+1112

@@ -1,0 +1,13 @@
+CPU:      AMD EPYC 7763 64-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Flags:    -O2 -fno-tree-vectorize -std=c17 -D_GNU_SOURCE
+Commit:   fdd285ac64ef7c3cf70e07cdeb3e93e594de7a9b
+Date:     2026-12-23
+
+                              median     min     max   cycles
+                                  ns      ns      ns   median
+independent, by 13              0.62    0.62    0.65     none
+independent, by d               1.86    1.86    1.89     none
+chained, by 13                  2.17    2.17    2.29     none
+chained, by d                   4.14    4.14    4.18     none

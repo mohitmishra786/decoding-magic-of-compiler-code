@@ -1,0 +1,32 @@
+$ bash programs/levels.sh
+-O1 enables 93, -O2 144, -O3 157, -Os 135
+
+added by -O3:
+-fgcse-after-reload
+-fipa-cp-clone
+-floop-interchange
+-floop-unroll-and-jam
+-fpeel-loops
+-fpredictive-commoning
+-fsplit-loops
+-fsplit-paths
+-ftree-loop-distribution
+-ftree-partial-pre
+-funroll-completely-grow-size
+-funswitch-loops
+-fversion-loops-for-strides
+
+in -O2 and not in -Os:
+-falign-functions
+-falign-jumps
+-falign-labels
+-falign-loops
+-foptimize-strlen
+-ftree-loop-vectorize
+-ftree-slp-vectorize
+-funroll-loops
+-munroll-only-small-loops
+
+with a value that changes from -O2 to -O3:
+< -fvect-cost-model=[unlimited|dynamic|cheap|very-cheap] very-cheap
+> -fvect-cost-model=[unlimited|dynamic|cheap|very-cheap] dynamic

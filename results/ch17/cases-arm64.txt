@@ -1,0 +1,8 @@
+$ bash cases.sh
+gcc -O2: dense 11, every 10th number none up to 39, every 100th none up
+    to 39
+clang -O2: dense 10, every 10th number 10, every 100th none up to 39
+gcc -Os: dense 8, every 10th number none up to 39, every 100th none up
+    to 39
+clang -Os: dense 10, every 10th number none up to 39, every 100th none
+    up to 39

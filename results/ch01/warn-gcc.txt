@@ -1,0 +1,15 @@
+$ gcc -std=c17 -Wall -c warn.c
+warn.c: In function ‘main’:
+warn.c:13:14: warning: format ‘%s’ expects argument of type ‘char *’,
+    but argument 2 has type ‘int’ [-Wformat=]
+   13 |     printf("%s\n", first_digit(473));
+      |             ~^     ~~~~~~~~~~~~~~~~
+      |              |     |
+      |              |     int
+      |              char *
+      |             %d
+warn.c: In function ‘first_digit’:
+warn.c:8:1: warning: control reaches end of non-void function
+    [-Wreturn-type]
+    8 | }
+      | ^

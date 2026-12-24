@@ -1,0 +1,32 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0
+Commit:   f08278ce5e2b3560992aa57004c825b38625feda
+Date:     2026-12-23
+
+$ gcc -std=c17 -O2 -o walk programs/walk.c
+$ for n in 1000 1024 256; do for order in rows columns; do echo $order $n; valgrind --tool=cachegrind --cache-sim=yes --D1=32768,8,64 --LL=1048576,16,64 --cachegrind-out-file=/dev/null ./walk $order $n 2>&1 | grep -E 'D refs|D1  misses|LLd misses'; done; done
+rows 1000
+==72== D refs:        1,040,724  (1,029,035 rd   + 11,689 wr)
+==72== D1  misses:       64,204  (   63,799 rd   +    405 wr)
+==72== LLd misses:       63,989  (   63,609 rd   +    380 wr)
+columns 1000
+==74== D refs:        1,040,732  (1,029,043 rd   + 11,689 wr)
+==74== D1  misses:    1,001,704  (1,001,299 rd   +    405 wr)
+==74== LLd misses:       64,489  (   64,109 rd   +    380 wr)
+rows 1024
+==76== D refs:        1,089,300  (1,077,611 rd   + 11,689 wr)
+==76== D1  misses:       67,240  (   66,835 rd   +    405 wr)
+==76== LLd misses:       67,025  (   66,645 rd   +    380 wr)
+columns 1024
+==78== D refs:        1,089,308  (1,077,619 rd   + 11,689 wr)
+==78== D1  misses:    1,050,280  (1,049,875 rd   +    405 wr)
+==78== LLd misses:    1,050,065  (1,049,685 rd   +    380 wr)
+rows 256
+==80== D refs:        106,267  (94,578 rd   + 11,689 wr)
+==80== D1  misses:      5,800  ( 5,395 rd   +    405 wr)
+==80== LLd misses:      5,458  ( 5,107 rd   +    351 wr)
+columns 256
+==82== D refs:        106,267  (94,578 rd   + 11,689 wr)
+==82== D1  misses:     67,240  (66,835 rd   +    405 wr)
+==82== LLd misses:      5,458  ( 5,107 rd   +    351 wr)

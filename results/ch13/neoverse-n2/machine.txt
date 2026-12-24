@@ -1,0 +1,54 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0, Clang 23.1.8, rustc 1.100.1, Go 1.26.12
+Commit:   24464c671f780b78f573283133abe93885d976b3
+Date:     2026-12-24
+
+$ sh measure/machine.sh
+gcc -O0                  131659251.00 130729355.00 132844367.00 446581058.00 944667184.00
+    wrong predictions: 1.05 million
+clang -O0                125935714.00 125547389.00 126430361.00 427276311.00 815373156.00
+    wrong predictions: 1.10 million
+gcc -O1                  46908706.00 46834161.00 47091980.00 159107140.00 422736765.00
+    wrong predictions: 0.96 million
+clang -O1                49232144.00 49051791.00 49348090.00 167027557.00 473776949.00
+    wrong predictions: 0.97 million
+gcc -O2                  33019364.00 32881353.00 33392499.00 112025380.00 448843947.00
+    wrong predictions: 0.96 million
+clang -O2                48300296.00 48159791.00 48423327.00 163896246.00 424576671.00
+    wrong predictions: 0.97 million
+gcc -O3                  32960056.00 32832703.00 33120674.00 111834424.00 448843928.00
+    wrong predictions: 0.98 million
+clang -O3                30868738.00 30783194.00 30954883.00 104747511.00 400428642.00
+    wrong predictions: 0.95 million
+gcc -Os                  42519076.00 42445430.00 42602313.00 144240443.00 468969072.00
+    wrong predictions: 0.97 million
+clang -Os                48551260.00 48413065.00 48699335.00 164748707.00 426491245.00
+    wrong predictions: 0.98 million
+gcc -O2 -march=native    32978310.00 32702818.00 33263972.00 111854495.00 448843947.00
+    wrong predictions: 0.96 million
+clang -O2 -march=native  48305086.00 48167187.00 48434385.00 163918646.00 424576673.00
+    wrong predictions: 0.96 million
+gcc -O2 -flto            47758154.00 47564598.00 47987559.00 162036620.00 423717108.00
+    wrong predictions: 0.97 million
+gcc -O2 -flto, jump      33057326.00 32875050.00 33440111.00 112129032.00 431449144.00
+    wrong predictions: 0.96 million
+clang -O2 -flto          47927846.00 47844309.00 48021144.00 162595536.00 386923719.00
+    wrong predictions: 0.96 million
+gcc -O2, profile         48788727.00 48652220.00 48935322.00 165567030.00 428345039.00
+    wrong predictions: 1.09 million
+gcc -O2 -flto, profile   48432047.00 47992022.00 48557826.00 164302636.00 416723891.00
+    wrong predictions: 1.08 million
+warning: measure/machine.c: function control flow change detected (hash mismatch) main Hash = 1070381197050488381 up to 1 count discarded [-Wbackend-plugin]
+1 warning generated.
+clang -O2, profile       47748401.00 47676352.00 47813042.00 161987750.00 386758350.00
+    wrong predictions: 1.10 million
+warning: measure/machine.c: function control flow change detected (hash mismatch) main Hash = 1070381197050488381 up to 1 count discarded [-Wbackend-plugin]
+1 warning generated.
+clang -O2 -flto, profile 47813443.00 47700065.00 47881492.00 162194829.00 350054980.00
+    wrong predictions: 1.23 million
+rustc -O: median 32.02 ms, from 31.49 to 32.13
+rustc, fat LTO: median 32.10 ms, from 31.55 to 32.88
+rustc -O, profile: median 32.17 ms, from 31.95 to 32.39
+go: median 108.88 ms, from 108.59 to 109.69
+go, profile: median 109.01 ms, from 108.19 to 109.82

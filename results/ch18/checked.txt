@@ -1,0 +1,18 @@
+$ gcc -O2 -fsanitize=undefined -o checked programs/fits.c \
+    overflow/c/overflow.c && ./checked 2>&1 | grep -o 'runtime error.*'
+runtime error: signed integer overflow: 10 + 2147483647 cannot be
+    represented in type 'int'
+runtime error: signed integer overflow: 2147483647 + 1 cannot be
+    represented in type 'int'
+$ gcc -O2 -fsanitize=undefined -o checked programs/codes.c \
+    bounds/c/bounds.c && ./checked 2>&1 | grep -o 'runtime error.*' | \
+    head -1
+runtime error: index 4 out of bounds for type 'int [4]'
+$ gcc -O2 -fsanitize=undefined -o checked programs/shifts.c \
+    shift/c/shift.c && ./checked 2>&1 | grep -o 'runtime error.*'
+runtime error: shift exponent 32 is too large for 32-bit type 'unsigned
+    int'
+$ clang -O2 -g -fsanitize=undefined -o checked programs/nobody_home.c \
+    late/c/late.c && ./checked 2>&1 | grep -o 'runtime error.*'
+runtime error: member access within null pointer of type 'const struct
+    user'

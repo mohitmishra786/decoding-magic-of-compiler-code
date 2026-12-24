@@ -1,0 +1,8 @@
+$ gcc -O0 -o own own.c && ./own
+xxxxxxxxxx
+$ gcc -O2 -o own own.c && timeout 2 ./own || echo "status $?"
+status 124
+$ gcc -O2 -ffreestanding -o own own.c && ./own
+xxxxxxxxxx
+$ clang -O2 -o own own.c && ./own
+xxxxxxxxxx

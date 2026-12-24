@@ -1,0 +1,13 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0
+Flags:    -O2 -fno-tree-vectorize -std=c17 -D_GNU_SOURCE
+Commit:   fdd285ac64ef7c3cf70e07cdeb3e93e594de7a9b
+Date:     2026-12-23
+
+                              median     min     max   cycles
+                                  ns      ns      ns   median
+independent, by 13              0.40    0.39    0.41     1.53
+independent, by d               1.56    1.55    1.60     6.01
+chained, by 13                  1.82    1.80    1.85     7.00
+chained, by d                   3.64    3.62    3.68    14.01

@@ -1,0 +1,10 @@
+$ clang -O0 -o stack stack.c && ./stack
+19999
+$ clang -O2 -o stack stack.c && ./stack || echo "status $?"
+Segmentation fault (core dumped)
+status 139
+$ clang -O2 -DAPART='__attribute__((noinline))' -o stack stack.c && \
+    ./stack
+19999
+$ gcc -O2 -o stack stack.c && ./stack
+19999

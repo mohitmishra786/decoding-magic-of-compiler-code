@@ -1,0 +1,3 @@
+$ go build -gcflags=-m -o box box.go 2>&1 | grep new
+./box.go:8:12: new(int) does not escape
+./box.go:15:12: new(int) escapes to heap

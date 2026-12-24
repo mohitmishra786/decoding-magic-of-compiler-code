@@ -1,0 +1,29 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0
+Commit:   f08278ce5e2b3560992aa57004c825b38625feda
+Date:     2026-12-23
+
+$ gcc -std=c17 -O3 -fno-tree-vectorize -fno-loop-interchange -c multiply/c/multiply.c && mv multiply.o plain.o
+$ gcc -std=gnu17 -O2 -o plain measure/multiply.c plain.o prefetch/c/gather.c && ./plain
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+dot                          0.79     0.79     0.79     3.05     7.02
+rows                         0.20     0.20     0.22     0.79     5.01
+tiled                        0.21     0.20     0.21     0.79     5.01
+update                       0.79     0.79     0.79     3.06     7.02
+in order                     0.30     0.29     0.33     1.16     5.00
+in order, prefetched         0.43     0.43     0.46     1.67    10.00
+random                       7.88     7.83     8.01    30.10     5.00
+random, prefetched           6.99     6.94     7.04    26.66    10.00
+$ gcc -std=gnu17 -O3 -o full measure/multiply.c multiply/c/multiply.c prefetch/c/gather.c && ./full
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+dot                          0.28     0.28     0.28     1.07     2.25
+rows                         0.08     0.08     0.08     0.31     1.39
+tiled                        0.07     0.07     0.07     0.27     1.39
+update                       0.29     0.28     0.29     1.10     2.26
+in order                     0.32     0.31     0.43     1.24     5.00
+in order, prefetched         0.45     0.43     0.68     1.71    10.00
+random                       7.88     7.26     7.96    30.10     5.00
+random, prefetched           7.13     5.58     7.29    27.24    10.00

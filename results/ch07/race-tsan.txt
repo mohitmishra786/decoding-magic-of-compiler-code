@@ -1,0 +1,10 @@
+$ gcc -O1 -g -pthread -fsanitize=thread -o race race.c
+$ ./race 2>&1 | sh short.sh
+WARNING: ThreadSanitizer: data race
+  Read of size 4 at ADDRESS by thread T2:
+    #0 add race.c:10
+  Previous write of size 4 at ADDRESS by thread T1:
+  Thread T2
+  Thread T1
+SUMMARY: ThreadSanitizer: data race race.c:10 in add
+ThreadSanitizer: reported 1 warnings

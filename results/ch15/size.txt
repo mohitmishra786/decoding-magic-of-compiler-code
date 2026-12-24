@@ -1,0 +1,10 @@
+$ gcc -O2 -c sites/c/sites.c && nm -S -t d sites.o | awk '{print $4, \
+    $2 + 0}'
+calls_copied 175105
+calls_shared 8200
+mix_shared 169
+$ clang -O2 -c sites/c/sites.c && nm -S -t d sites.o | awk '{print \
+    $4, $2 + 0}'
+calls_copied 174850
+calls_shared 8193
+mix_shared 169

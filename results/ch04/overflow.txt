@@ -1,0 +1,8 @@
+$ gcc -O0 -o plain overflow.c && ./plain 2000000000
+twice_half(2000000000) = 2000000000
+$ gcc -O2 -o optimised overflow.c && ./optimised 2000000000
+twice_half(2000000000) = 2000000000
+$ gcc -fsanitize=undefined -o checked overflow.c && ./checked 2000000000
+overflow.c:7:14: runtime error: signed integer overflow: 2000000000 * 2
+    cannot be represented in type 'int'
+twice_half(2000000000) = -147483648

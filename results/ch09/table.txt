@@ -1,0 +1,9 @@
+$ g++ -O2 -S -o table.s cpp/table.cc && grep -A 6 '^_ZTV5Shape:' \
+    table.s | c++filt
+vtable for Shape:
+	.quad	0
+	.quad	typeinfo for Shape
+	.quad	Shape::area() const
+	.quad	Shape::edges() const
+	.quad	Shape::~Shape()
+	.quad	Shape::~Shape()

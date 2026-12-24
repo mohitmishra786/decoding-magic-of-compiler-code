@@ -1,0 +1,141 @@
+CPU:      AMD EPYC 9V74 80-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: rustc 1.100.1, GCC 16.2.0, Clang 23.1.8
+Commit:   091c8346e43f20a434a569717ed201e45cc7f261
+Date:     2026-12-24
+
+$ bash measure/total.sh
+gcc -O2
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+200 lines, 3508 bytes
+sscanf                     111.72   111.56   167.75     none     none
+strtol                      19.22    19.17    19.48     none     none
+2000 lines, 35097 bytes
+sscanf                     224.99   221.79   233.44     none     none
+strtol                      19.14    19.10    22.28     none     none
+20000 lines, 349470 bytes
+sscanf                    1645.25  1635.57  1709.18     none     none
+strtol                      28.13    27.69    32.77     none     none
+digits                      19.06    18.30    19.71     none     none
+memchr                      15.63    15.02    19.02     none     none
+words                       11.18    11.18    11.86     none     none
+two halves                   6.08     6.07     6.63     none     none
+checked                     11.31    11.31    11.96     none     none
+Rust                        36.16    32.71    37.76     none     none
+read the file                0.87     0.87     0.89     none     none
+20000 lines, 440000 bytes, numbers of the same length
+strtol                      24.81    24.44    31.17     none     none
+digits                       9.63     9.63    10.36     none     none
+memchr                      16.49    16.49    17.68     none     none
+words                       11.18    11.18    11.84     none     none
+two halves                   6.08     6.04     6.78     none     none
+clang -O2
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+200 lines, 3512 bytes
+sscanf                     111.41   111.16   178.97     none     none
+strtol                      19.22    19.17    19.73     none     none
+2000 lines, 35081 bytes
+sscanf                     225.73   222.22   245.32     none     none
+strtol                      19.13    19.11    26.32     none     none
+20000 lines, 349308 bytes
+sscanf                    1639.91  1636.44  1843.23     none     none
+strtol                      28.05    27.71    29.06     none     none
+digits                      18.87    18.18    24.71     none     none
+memchr                      16.40    15.01    19.14     none     none
+words                       10.67    10.67    11.16     none     none
+two halves                   6.09     6.09     6.46     none     none
+checked                     12.51    12.50    13.11     none     none
+Rust                        35.47    33.79    38.69     none     none
+read the file                0.86     0.85     1.01     none     none
+20000 lines, 440000 bytes, numbers of the same length
+strtol                      24.59    24.26    25.59     none     none
+digits                       9.02     8.12     9.37     none     none
+memchr                      17.21    16.72    18.67     none     none
+words                       10.67    10.67    11.23     none     none
+two halves                   6.13     6.11     8.33     none     none
+gcc -O3
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+20000 lines, 349658 bytes
+digits                      18.89    18.28    21.38     none     none
+gcc -O3 -march=native
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+20000 lines, 349658 bytes
+digits                      18.50    18.26    20.41     none     none
+gcc -O3 -funroll-loops
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+20000 lines, 349658 bytes
+digits                      18.71    18.09    20.29     none     none
+clang -O3
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+20000 lines, 349528 bytes
+digits                      18.55    18.03    20.07     none     none
+clang -O3 -march=native
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+20000 lines, 349528 bytes
+digits                      18.20    17.96    22.78     none     none
+clang -O3 -funroll-loops
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+20000 lines, 349528 bytes
+digits                      18.16    17.95    19.69     none     none
+gcc -O2 with a profile
+libgcov profiling error:/tmp/tmpz0jndhkq/work/timed-total.gcda:overwriting an existing profile data with a different checksum
+total/c/total.c: In function ‘total_checked’:
+total/c/total.c:214:5: warning: profile for function ‘total_checked’ not found in profile data [-Wmissing-profile]
+  214 | int total_checked(const char *p, const char *end, long *total)
+      |     ^~~~~~~~~~~~~
+total/c/total.c: In function ‘usual’:
+total/c/total.c:194:27: warning: profile for function ‘usual’ not found in profile data [-Wmissing-profile]
+  194 | static inline const char *usual(const char *p, long *total)
+      |                           ^~~~~
+total/c/total.c: In function ‘careful’:
+total/c/total.c:170:20: warning: profile for function ‘careful’ not found in profile data [-Wmissing-profile]
+  170 | static const char *careful(const char *p, const char *end, long *total)
+      |                    ^~~~~~~
+total/c/total.c: In function ‘total_halves’:
+total/c/total.c:152:6: warning: profile for function ‘total_halves’ not found in profile data [-Wmissing-profile]
+  152 | long total_halves(const char *text, const char *end)
+      |      ^~~~~~~~~~~~
+total/c/total.c: In function ‘total_words’:
+total/c/total.c:144:6: warning: profile for function ‘total_words’ not found in profile data [-Wmissing-profile]
+  144 | long total_words(const char *text, const char *end)
+      |      ^~~~~~~~~~~
+total/c/total.c: In function ‘words’:
+total/c/total.c:126:13: warning: profile for function ‘words’ not found in profile data [-Wmissing-profile]
+  126 | static long words(const char *p, const char *end)
+      |             ^~~~~
+total/c/total.c: In function ‘line’:
+total/c/total.c:108:27: warning: profile for function ‘line’ not found in profile data [-Wmissing-profile]
+  108 | static inline const char *line(const char *p, long *total)
+      |                           ^~~~
+total/c/total.c: In function ‘skip’:
+total/c/total.c:87:27: warning: profile for function ‘skip’ not found in profile data [-Wmissing-profile]
+   87 | static inline const char *skip(const char *p)
+      |                           ^~~~
+total/c/total.c: In function ‘total_memchr’:
+total/c/total.c:62:6: warning: profile for function ‘total_memchr’ not found in profile data [-Wmissing-profile]
+   62 | long total_memchr(const char *p, const char *end)
+      |      ^~~~~~~~~~~~
+total/c/total.c: In function ‘total_digits’:
+total/c/total.c:36:6: warning: profile for function ‘total_digits’ not found in profile data [-Wmissing-profile]
+   36 | long total_digits(const char *p, const char *end)
+      |      ^~~~~~~~~~~~
+total/c/total.c: In function ‘total_strtol’:
+total/c/total.c:22:6: warning: profile for function ‘total_strtol’ not found in profile data [-Wmissing-profile]
+   22 | long total_strtol(const char *p, const char *end)
+      |      ^~~~~~~~~~~~
+total/c/total.c: In function ‘total_sscanf’:
+total/c/total.c:10:6: warning: profile for function ‘total_sscanf’ not found in profile data [-Wmissing-profile]
+   10 | long total_sscanf(const char *text)
+      |      ^~~~~~~~~~~~
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+20000 lines, 349658 bytes
+digits                      19.38    18.55    20.54     none     none

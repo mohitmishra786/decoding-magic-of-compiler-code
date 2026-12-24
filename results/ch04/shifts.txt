@@ -1,0 +1,9 @@
+$ gcc -O2 -o shifts shifts.c
+$ ./shifts
+shift    constant  excess  first wrong x
+   30    82595525       1  1073741824
+   31   165191050       2  1073741824
+   32   330382100       4  1073741824
+   33   660764200       8  1073741824
+   34  1321528399       3  none
+   35  2643056798       6  none

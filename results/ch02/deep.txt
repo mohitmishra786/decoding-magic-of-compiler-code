@@ -1,0 +1,9 @@
+$ gcc -O0 -o plain deep.c && ./plain 10000000; echo exit $?
+Segmentation fault (core dumped)
+exit 139
+$ gcc -O2 -o optimised deep.c && ./optimised 10000000; echo exit $?
+10000000
+exit 0
+$ gcc -O0 -o must must.c && ./must 10000000; echo exit $?
+10000000
+exit 0

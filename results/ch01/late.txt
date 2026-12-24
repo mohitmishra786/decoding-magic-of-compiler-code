@@ -1,0 +1,28 @@
+$ gcc -std=c17 -Wall -O0 -c late.c
+$ gcc -std=c17 -Wall -O2 -c late.c
+late.c: In function ‘price’:
+late.c:9:12: warning: ‘cents’ may be used uninitialized
+    [-Wmaybe-uninitialized]
+    9 |     return cents;
+      |            ^~~~~
+late.c:4:9: note: ‘cents’ was declared here
+    4 |     int cents;
+      |         ^~~~~
+$ clang -std=c17 -Wall -c late.c
+late.c:7:14: warning: variable 'cents' is used uninitialized whenever
+    'if' condition is false [-Wsometimes-uninitialized]
+    7 |     else if (kind == 2)
+      |              ^~~~~~~~~
+late.c:9:12: note: uninitialized use occurs here
+    9 |     return cents;
+      |            ^~~~~
+late.c:7:10: note: remove the 'if' if its condition is always true
+    7 |     else if (kind == 2)
+      |          ^~~~~~~~~~~~~~
+    8 |         cents = 400;
+late.c:4:14: note: initialize the variable 'cents' to silence this
+    warning
+    4 |     int cents;
+      |              ^
+      |               = 0
+1 warning generated.

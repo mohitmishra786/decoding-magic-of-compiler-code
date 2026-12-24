@@ -1,0 +1,14 @@
+$ gcc -O2 -o sum program/main.c c/sum.c
+$ nm sum | grep -E ' (main|sum_to|printf.*)$'
+0000000000401050 T main
+                 U printf@GLIBC_2.2.5
+0000000000401180 T sum_to
+$ objdump -d -M intel sum | grep -A1 'call.*sum_to'
+  40105e:	e8 1d 01 00 00       	call   401180 <sum_to>
+  401063:	bf 04 20 40 00       	mov    edi,0x402004
+$ ldd sum | sed 's/ (0x.*//'
+	linux-vdso.so.1
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6
+	/lib64/ld-linux-x86-64.so.2
+$ ./sum 100
+5050

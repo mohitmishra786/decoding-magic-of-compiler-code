@@ -1,0 +1,11 @@
+$ bash limits.sh
+gcc -O2: 2
+gcc -O2, static inline: 12
+gcc -O3: 6
+gcc -Os: 0
+gcc -O2, static and one call: 128 or more
+clang -O2: 12
+clang -O2, static inline: 17
+clang -Os: 3
+rustc -O: 13
+go build: 5

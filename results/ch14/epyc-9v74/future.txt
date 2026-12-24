@@ -1,0 +1,13 @@
+CPU:      AMD EPYC 9V74 80-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   4d5c37a58727770b295e0f174bbc5a2118dc71d4
+Date:     2026-12-24
+
+$ cd ch14 && sh measure/future.sh
+clang -O3                409511422.00 408870747.00 424443179.00     none     none
+clang -O3 -mllvm -polly  27167325.00 27091994.00 28325373.00     none     none
+gcc -O3                  46071001.00 45995588.00 46419778.00     none     none
+interpreter, clang -O2   53696203.00 53368357.00 54408450.00     none     none
+instrumented             51762354.00 51691490.00 51968500.00     none     none
+interpreter, after BOLT  50059616.00 49371805.00 53598942.00     none     none

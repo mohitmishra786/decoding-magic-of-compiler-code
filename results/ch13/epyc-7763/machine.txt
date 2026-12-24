@@ -1,0 +1,35 @@
+CPU:      AMD EPYC 7763 64-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8, rustc 1.100.1, Go 1.26.12
+Commit:   24464c671f780b78f573283133abe93885d976b3
+Date:     2026-12-24
+
+$ sh measure/machine.sh
+gcc -O0                  100953745.00 99815137.00 106255837.00     none     none
+clang -O0                90011905.00 89852011.00 91680700.00     none     none
+gcc -O1                  47588943.00 46741567.00 54310666.00     none     none
+clang -O1                49089172.00 48364716.00 52771405.00     none     none
+gcc -O2                  56070130.00 55991921.00 58566774.00     none     none
+clang -O2                62749084.00 62253867.00 63963029.00     none     none
+gcc -O3                  55821550.00 55739526.00 56288063.00     none     none
+clang -O3                62734757.00 62480401.00 63789643.00     none     none
+gcc -Os                  54332927.00 54255131.00 54755268.00     none     none
+clang -Os                60829702.00 60638624.00 61606004.00     none     none
+gcc -O2 -march=native    53037332.00 52977059.00 60172996.00     none     none
+clang -O2 -march=native  63769322.00 63131937.00 72360663.00     none     none
+gcc -O2 -flto            51010826.00 50888006.00 57640122.00     none     none
+gcc -O2 -flto, jump      46442500.00 44454387.00 46649298.00     none     none
+clang -O2 -flto          59748671.00 59522838.00 83294209.00     none     none
+gcc -O2, profile         51867448.00 50029316.00 59139247.00     none     none
+gcc -O2 -flto, profile   46338784.00 45839059.00 47043453.00     none     none
+warning: measure/machine.c: function control flow change detected (hash mismatch) main Hash = 1070381197050488381 up to 1 count discarded [-Wbackend-plugin]
+1 warning generated.
+clang -O2, profile       62239213.00 62109359.00 63656497.00     none     none
+warning: measure/machine.c: function control flow change detected (hash mismatch) main Hash = 1070381197050488381 up to 1 count discarded [-Wbackend-plugin]
+1 warning generated.
+clang -O2 -flto, profile 59897437.00 59400343.00 78678029.00     none     none
+rustc -O: median 43.26 ms, from 33.35 to 45.77
+rustc, fat LTO: median 53.35 ms, from 51.41 to 53.88
+rustc -O, profile: median 44.63 ms, from 41.63 to 45.25
+go: median 66.22 ms, from 66.05 to 66.67
+go, profile: median 61.37 ms, from 61.27 to 61.78

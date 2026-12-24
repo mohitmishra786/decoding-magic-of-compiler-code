@@ -1,0 +1,36 @@
+$ gcc -O2 -o layout layout.c && ./layout
+by_topic         kind      offset  0, 1 bytes
+by_topic         price     offset  8, 8 bytes
+by_topic         currency  offset 16, 1 bytes
+by_topic         amount    offset 20, 4 bytes
+by_size          price     offset  0, 8 bytes
+by_size          amount    offset  8, 4 bytes
+by_size          kind      offset 12, 1 bytes
+by_size          currency  offset 13, 1 bytes
+$ gcc -g -c layout.c && pahole -F dwarf layout.o
+struct by_topic {
+	char                       kind;                 /*     0     1 */
+
+	/* XXX 7 bytes hole, try to pack */
+
+	double                     price;                /*     8     8 */
+	char                       currency;             /*    16     1 */
+
+	/* XXX 3 bytes hole, try to pack */
+
+	int                        amount;               /*    20     4 */
+
+	/* size: 24, cachelines: 1, members: 4 */
+	/* sum members: 14, holes: 2, sum holes: 10 */
+	/* last cacheline: 24 bytes */
+};
+struct by_size {
+	double                     price;                /*     0     8 */
+	int                        amount;               /*     8     4 */
+	char                       kind;                 /*    12     1 */
+	char                       currency;             /*    13     1 */
+
+	/* size: 16, cachelines: 1, members: 4 */
+	/* padding: 2 */
+	/* last cacheline: 16 bytes */
+};

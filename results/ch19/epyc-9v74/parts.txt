@@ -1,0 +1,148 @@
+CPU:      AMD EPYC 9V74 80-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   aa9e0eb9ccd2454583029c5e6da369dc8dd9fafc
+Date:     2026-12-24
+
+$ sh measure/parts.sh gcc
+gcc -O3 
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.82     0.81     0.82     none     none
+Kahan                        3.25     3.25     7.18     none     none
+largest                      0.55     0.54     0.55     none     none
+divide                       0.68     0.68     0.68     none     none
+gcc -O3 -fno-math-errno
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.82     0.81     0.82     none     none
+Kahan                        3.25     3.25     3.25     none     none
+largest                      0.55     0.54     0.55     none     none
+divide                       0.68     0.68     0.68     none     none
+gcc -O3 -ffinite-math-only
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.82     0.81     0.82     none     none
+Kahan                        3.25     3.25     7.84     none     none
+largest                      0.55     0.54     0.55     none     none
+divide                       0.68     0.68     0.68     none     none
+gcc -O3 -fno-signed-zeros
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.82     0.81     0.82     none     none
+Kahan                        3.25     3.25     3.25     none     none
+largest                      0.55     0.54     0.55     none     none
+divide                       0.68     0.68     3.01     none     none
+gcc -O3 -fno-trapping-math
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.82     0.81     0.82     none     none
+Kahan                        3.25     3.25     8.59     none     none
+largest                      0.55     0.54     0.55     none     none
+divide                       0.68     0.68     0.68     none     none
+gcc -O3 -freciprocal-math
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.82     0.81     0.82     none     none
+Kahan                        3.25     3.25     3.25     none     none
+largest                      0.55     0.54     4.23     none     none
+divide                       0.68     0.68     0.68     none     none
+gcc -O3 -ffinite-math-only -fno-signed-zeros
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.82     0.81     0.82     none     none
+Kahan                        3.25     3.25     7.55     none     none
+largest                      0.14     0.14     0.14     none     none
+divide                       0.68     0.61     0.68     none     none
+gcc -O3 -fassociative-math -fno-signed-zeros -fno-trapping-math
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.21     0.21     0.21     none     none
+Kahan                        1.63     1.63     1.63     none     none
+largest                      0.55     0.54     0.55     none     none
+divide                       0.68     0.68     6.29     none     none
+gcc -O3 -funsafe-math-optimizations
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.21     0.21     0.21     none     none
+Kahan                        1.63     1.63     5.53     none     none
+largest                      0.55     0.54     0.55     none     none
+divide                       0.14     0.14     0.14     none     none
+gcc -O3 -ffast-math
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.21     0.21     0.21     none     none
+Kahan                        0.21     0.21     0.21     none     none
+largest                      0.14     0.14     0.14     none     none
+divide                       0.14     0.14     0.14     none     none
+$ sh measure/parts.sh clang
+clang -O3 
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.82     0.81     0.82     none     none
+Kahan                        3.25     3.25     3.25     none     none
+largest                      0.55     0.54     0.55     none     none
+divide                       0.68     0.62     0.68     none     none
+clang -O3 -fno-math-errno
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.82     0.81     0.82     none     none
+Kahan                        3.25     3.25     3.25     none     none
+largest                      0.55     0.54     0.55     none     none
+divide                       0.68     0.68     3.36     none     none
+clang -O3 -ffinite-math-only
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.82     0.81     4.40     none     none
+Kahan                        3.25     3.25     3.25     none     none
+largest                      0.55     0.54     0.55     none     none
+divide                       0.68     0.68     0.68     none     none
+clang -O3 -fno-signed-zeros
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.82     0.81     0.82     none     none
+Kahan                        3.25     3.25     3.97     none     none
+largest                      0.55     0.54     0.55     none     none
+divide                       0.68     0.61     0.68     none     none
+clang -O3 -fno-trapping-math
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.82     0.81     1.48     none     none
+Kahan                        3.25     3.25     6.78     none     none
+largest                      0.55     0.54     0.55     none     none
+divide                       0.68     0.62     0.68     none     none
+clang -O3 -freciprocal-math
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.82     0.81     0.82     none     none
+Kahan                        3.25     3.25     6.13     none     none
+largest                      0.55     0.54     0.55     none     none
+divide                       0.14     0.14     0.14     none     none
+clang -O3 -ffinite-math-only -fno-signed-zeros
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.82     0.81     4.74     none     none
+Kahan                        3.25     3.25     3.25     none     none
+largest                      0.07     0.07     0.07     none     none
+divide                       0.61     0.61     0.68     none     none
+clang -O3 -fassociative-math -fno-signed-zeros -fno-trapping-math
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.11     0.10     0.11     none     none
+Kahan                        0.11     0.10     0.11     none     none
+largest                      0.55     0.54     0.55     none     none
+divide                       0.61     0.61     0.68     none     none
+clang -O3 -funsafe-math-optimizations
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.11     0.10     0.11     none     none
+Kahan                        0.11     0.10     0.11     none     none
+largest                      0.55     0.54     0.55     none     none
+divide                       0.14     0.14     0.14     none     none
+clang -O3 -ffast-math
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+sum                          0.11     0.10     0.13     none     none
+Kahan                        0.11     0.10     0.11     none     none
+largest                      0.07     0.07     0.07     none     none
+divide                       0.28     0.27     0.28     none     none

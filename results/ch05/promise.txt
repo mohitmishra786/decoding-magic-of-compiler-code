@@ -1,0 +1,9 @@
+$ gcc -O2 -o p promise.c && ./p
+running_sum  1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+add_to       1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+$ gcc -O3 -fopenmp-simd -o p promise.c && ./p
+running_sum  1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+add_to       1 2 2 2 2 3 2 2 2 3 2 2 2 3 2 3
+$ clang -O2 -fopenmp-simd -Wno-pass-failed -o p promise.c && ./p
+running_sum  1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+add_to       1 2 2 2 2 2 2 2 2 3 4 5 6 7 8 9

@@ -1,0 +1,28 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   6bfd8b0855e700d596267057721efc246a7eb8c2
+Date:     2026-12-23
+
+$ gcc -std=gnu17 -O2 -o blocks measure/blocks.c measure/other.c length/c/length.c helper/c/helper.c && ./blocks
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+count, n = 100               0.14     0.14     0.14     0.49     1.71
+replace, n = 100             4.35     4.32     4.67    14.72    63.76
+replace once, n = 100        0.70     0.70     0.75     2.39     6.73
+count, n = 1000              0.17     0.17     0.17     0.57     0.93
+replace, n = 1000           20.84    20.80    21.05    70.71   231.25
+replace once, n = 1000       0.62     0.62     0.70     2.11     6.24
+count, n = 10000             0.17     0.17     0.20     0.57     0.82
+replace, n = 10000         192.49   192.35   194.27   652.94  1919.20
+replace once, n = 10000      0.61     0.61     0.63     2.08     6.20
+count, n = 100000            0.17     0.17     0.17     0.57     0.82
+replace, n = 100000       1932.36  1931.56  1938.16  6555.14 18795.19
+replace once, n = 100000     0.61     0.61     0.68     2.07     6.19
+helper here                  0.40     0.40     0.43     1.36     5.00
+helper in another file       0.59     0.59     0.62     2.01     7.01
+$ gcc -std=gnu17 -O2 -flto -o blocks measure/blocks.c measure/other.c length/c/length.c helper/c/helper.c && ./blocks | grep -E 'median|helper'
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+helper here                  0.07     0.07     0.08     0.26     1.25
+helper in another file       0.07     0.07     0.09     0.26     1.25

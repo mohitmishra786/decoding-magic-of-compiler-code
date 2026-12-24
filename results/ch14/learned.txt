@@ -1,0 +1,9 @@
+$ bash learned.sh
+error: Could not setup Inlining Advisor for the requested mode and/or
+    options
+1 error generated.
+exit status 1
+error: Could not setup Inlining Advisor for the requested mode and/or
+    options
+1 error generated.
+exit status 1

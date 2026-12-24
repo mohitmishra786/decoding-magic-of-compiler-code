@@ -1,0 +1,37 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   8505a7cea87710a5388b85419cd55a9f890d22ff
+Date:     2026-12-23
+
+$ for cc in gcc clang; do $cc -std=c17 -O3 -fopenmp-simd -c -o $cc.o two-sums/c/sum.c; $cc -std=c17 -O3 -c -o add-$cc.o add-arrays/c/add.c; done
+$ gcc -std=gnu17 -O2 -o gcc measure/lanes.c gcc.o add-gcc.o && ./gcc
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+add, 7                       0.42     0.42     0.47     1.43     8.00
+sum int, 7                   0.29     0.29     0.34     0.97     5.86
+sum float, 7                 0.38     0.38     0.43     1.29     5.86
+sum reordered, 7             0.74     0.72     0.79     2.51     7.29
+add, 2000                    0.09     0.09     0.10     0.31     1.76
+sum int, 2000                0.14     0.14     0.15     0.47     1.01
+sum float, 2000              0.58     0.58     0.61     1.98     4.01
+sum reordered, 2000          0.14     0.14     0.15     0.48     1.02
+add, 20000000                0.34     0.33     0.38     1.15     1.75
+sum int, 20000000            0.17     0.16     0.19     0.56     1.00
+sum float, 20000000          0.61     0.60     0.61     2.06     4.00
+sum reordered, 20000000      0.16     0.16     0.17     0.55     1.00
+$ gcc -std=gnu17 -O2 -o clang measure/lanes.c clang.o add-clang.o && ./clang
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+add, 7                       0.59     0.59     0.64     2.01     8.86
+sum int, 7                   0.40     0.39     0.44     1.36     6.86
+sum float, 7                 0.42     0.42     0.44     1.43     6.72
+sum reordered, 7             0.42     0.42     0.45     1.43     7.43
+add, 2000                    0.09     0.09     0.10     0.30     1.26
+sum int, 2000                0.04     0.04     0.04     0.14     0.52
+sum float, 2000              0.58     0.58     0.59     1.97     2.26
+sum reordered, 2000          0.04     0.04     0.05     0.14     0.52
+add, 20000000                0.34     0.33     0.36     1.13     1.25
+sum int, 20000000            0.10     0.09     0.14     0.34     0.50
+sum float, 20000000          0.63     0.62     0.64     2.12     2.25
+sum reordered, 20000000      0.10     0.09     0.12     0.34     0.50

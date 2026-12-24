@@ -1,0 +1,13 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Flags:    -O2 -fno-tree-vectorize -std=c17 -D_GNU_SOURCE
+Commit:   fdd285ac64ef7c3cf70e07cdeb3e93e594de7a9b
+Date:     2026-12-23
+
+                              median     min     max   cycles
+                                  ns      ns      ns   median
+independent, by 13              0.54    0.54    0.56     1.83
+independent, by d               3.22    3.22    3.24    10.92
+chained, by 13                  1.48    1.48    1.50     5.02
+chained, by d                   3.54    3.54    3.56    12.00

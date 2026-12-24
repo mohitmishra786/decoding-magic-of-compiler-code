@@ -1,0 +1,5 @@
+$ gcc -O2 -o sum program/main.c 2>&1 | sed -E \
+    's#/tmp/cc[A-Za-z0-9]+#main#; s#^.*/ld:#ld:#'
+ld: main.o: in function `main':
+main.c:(.text.startup+0xf): undefined reference to `sum_to'
+collect2: error: ld returned 1 exit status

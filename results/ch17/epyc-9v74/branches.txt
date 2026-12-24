@@ -1,0 +1,76 @@
+CPU:      AMD EPYC 9V74 80-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   5569bbae85b6a351f274e7540edbff1a92fac2fe
+Date:     2026-12-24
+
+$ sh measure/branches.sh gcc
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+random, jump                 3.36     3.30     3.44     none     none
+random, no jump              0.54     0.54     0.59     none     none
+sorted, jump                 0.52     0.43     0.58     none     none
+sorted, no jump              0.54     0.54     0.59     none     none
+0 of 64, jump                0.54     0.54     0.60     none     none
+0 of 64, no jump             0.54     0.54     0.58     none     none
+1 of 64, jump                0.62     0.62     0.66     none     none
+1 of 64, no jump             0.54     0.54     0.58     none     none
+2 of 64, jump                0.70     0.70     0.74     none     none
+2 of 64, no jump             0.54     0.54     0.58     none     none
+4 of 64, jump                0.88     0.88     0.93     none     none
+4 of 64, no jump             0.54     0.54     0.60     none     none
+8 of 64, jump                1.20     1.19     1.24     none     none
+8 of 64, no jump             0.54     0.54     0.58     none     none
+16 of 64, jump               1.92     1.90     1.97     none     none
+16 of 64, no jump            0.54     0.54     0.59     none     none
+24 of 64, jump               2.80     2.76     3.06     none     none
+24 of 64, no jump            0.54     0.54     0.62     none     none
+32 of 64, jump               3.50     3.32     4.01     none     none
+32 of 64, no jump            0.54     0.54     0.61     none     none
+40 of 64, jump               2.75     2.69     3.22     none     none
+40 of 64, no jump            0.54     0.54     0.69     none     none
+48 of 64, jump               1.83     1.79     2.11     none     none
+48 of 64, no jump            0.55     0.55     0.73     none     none
+56 of 64, jump               1.04     1.02     1.20     none     none
+56 of 64, no jump            0.55     0.55     0.62     none     none
+64 of 64, jump               0.33     0.33     0.41     none     none
+64 of 64, no jump            0.54     0.54     0.61     none     none
+days, random                 3.96     3.95     4.36     none     none
+days, in order               1.62     1.62     1.68     none     none
+step, random                 6.85     6.81     7.56     none     none
+step, in order               2.88     2.84     2.96     none     none
+$ sh measure/branches.sh clang
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+random, jump                 3.24     3.19     3.38     none     none
+random, no jump              0.40     0.40     0.44     none     none
+sorted, jump                 0.36     0.36     0.53     none     none
+sorted, no jump              0.39     0.39     0.45     none     none
+0 of 64, jump                0.54     0.54     0.61     none     none
+0 of 64, no jump             0.39     0.38     0.46     none     none
+1 of 64, jump                0.51     0.51     0.56     none     none
+1 of 64, no jump             0.39     0.39     0.45     none     none
+2 of 64, jump                0.60     0.60     0.66     none     none
+2 of 64, no jump             0.39     0.39     0.45     none     none
+4 of 64, jump                0.75     0.75     0.81     none     none
+4 of 64, no jump             0.39     0.39     0.43     none     none
+8 of 64, jump                1.16     1.14     1.21     none     none
+8 of 64, no jump             0.39     0.39     0.43     none     none
+16 of 64, jump               2.16     2.12     2.25     none     none
+16 of 64, no jump            0.40     0.39     0.44     none     none
+24 of 64, jump               2.97     2.93     3.21     none     none
+24 of 64, no jump            0.40     0.40     0.43     none     none
+32 of 64, jump               3.23     3.19     3.25     none     none
+32 of 64, no jump            0.40     0.40     0.45     none     none
+40 of 64, jump               2.67     2.63     2.71     none     none
+40 of 64, no jump            0.40     0.40     0.46     none     none
+48 of 64, jump               1.84     1.82     2.00     none     none
+48 of 64, no jump            0.40     0.40     0.44     none     none
+56 of 64, jump               0.96     0.95     1.06     none     none
+56 of 64, no jump            0.40     0.40     0.60     none     none
+64 of 64, jump               0.31     0.31     0.34     none     none
+64 of 64, no jump            0.40     0.39     0.44     none     none
+days, random                 2.25     2.22     2.36     none     none
+days, in order               1.40     1.40     1.50     none     none
+step, random                 7.34     7.27     7.44     none     none
+step, in order               2.65     2.62     2.93     none     none

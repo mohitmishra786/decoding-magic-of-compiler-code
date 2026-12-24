@@ -1,0 +1,7 @@
+$ go build -race -o race race.go
+$ GORACE=halt_on_error=1 ./race 2>&1 | sh short.sh
+WARNING: DATA RACE
+Read at ADDRESS by goroutine N:
+  main.main.func1()
+      race.go:15
+Previous write at ADDRESS by goroutine N:

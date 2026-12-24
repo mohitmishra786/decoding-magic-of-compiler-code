@@ -1,0 +1,14 @@
+CPU:      Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   647867a5b9eb9f168f9a47eec5bc7f093b2e5ae9
+Date:     2026-12-23
+
+$ gcc -std=gnu17 -ffp-contract=off -O2 -o poly measure/poly.c fewer-instructions/c/poly.c
+$ ./poly
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+horner, independent          3.77     3.69     5.44     none     none
+estrin, independent          3.39     3.33     3.69     none     none
+horner, chained             16.27    16.22    16.55     none     none
+estrin, chained              7.10     7.05     7.17     none     none

@@ -1,0 +1,7 @@
+$ gcc -O2 -o sums programs/sums.c sum/c/sum.c && ./sums
+exact 1000000, simple 1087937, Kahan 1000000
+$ gcc -O2 -fassociative-math -fno-signed-zeros -fno-trapping-math -o \
+    sums programs/sums.c sum/c/sum.c && ./sums
+exact 1000000, simple 1087937, Kahan 1087937
+$ clang -O2 -ffast-math -o sums programs/sums.c sum/c/sum.c && ./sums
+exact 1000000, simple 1010792, Kahan 1010792

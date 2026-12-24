@@ -1,0 +1,4 @@
+$ gcc -O0 -o codes programs/codes.c bounds/c/bounds.c && ./codes
+20: 1, 99: 0
+$ gcc -O2 -o codes programs/codes.c bounds/c/bounds.c && ./codes
+20: 1, 99: 1

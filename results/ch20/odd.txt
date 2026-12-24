@@ -1,0 +1,7 @@
+$ gcc -O2 -o odd programs/odd.c */c/*.c && ./odd
+              sscanf  strtol  digits   words  checked
+as expected     1700    1700    1700    1700  1700
+refund          1100    1100    1400    1407  1100
+empty field      500    1400    1400    1400  refused
+space           1700    1700    1400    1407  refused
+Windows         1700    1700    1700    1410  1700

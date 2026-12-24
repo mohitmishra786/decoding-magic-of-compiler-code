@@ -1,0 +1,14 @@
+$ clang -fsyntax-only -Xclang -dump-tokens c/sum.c 2>&1 | cut -c1-31 \
+    | head -12
+int              'int'         
+identifier       'sum_to'      
+l_paren          '('           
+int              'int'         
+identifier       'n'           
+r_paren          ')'           
+l_brace          '{'           
+int              'int'         
+identifier       'sum'         
+equal            '='           
+numeric_constant '0'           
+semi             ';'           

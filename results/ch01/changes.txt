@@ -1,0 +1,334 @@
+$ clang -O2 -S -o /dev/null c/sum.c -mllvm -print-changed=quiet \
+    -mllvm -filter-print-funcs=sum_to 2>&1 | sed '/X86 DAG/,$d'
+*** IR Dump After SimplifyCFGPass on sum_to ***
+; Function Attrs: nounwind uwtable
+define dso_local i32 @sum_to(i32 noundef %0) #0 {
+  %2 = alloca i32, align 4
+  %3 = alloca i32, align 4
+  %4 = alloca i32, align 4
+  store i32 %0, ptr %2, align 4, !tbaa !9
+  call void @llvm.lifetime.start.p0(ptr %3) #2
+  store i32 0, ptr %3, align 4, !tbaa !9
+  call void @llvm.lifetime.start.p0(ptr %4) #2
+  store i32 1, ptr %4, align 4, !tbaa !9
+  br label %5
+
+5:                                                ; preds = %11, %1
+  %6 = load i32, ptr %4, align 4, !tbaa !9
+  %7 = load i32, ptr %2, align 4, !tbaa !9
+  %8 = icmp sle i32 %6, %7
+  br i1 %8, label %11, label %9
+
+9:                                                ; preds = %5
+  call void @llvm.lifetime.end.p0(ptr %4) #2
+  %10 = load i32, ptr %3, align 4, !tbaa !9
+  call void @llvm.lifetime.end.p0(ptr %3) #2
+  ret i32 %10
+
+11:                                               ; preds = %5
+  %12 = load i32, ptr %4, align 4, !tbaa !9
+  %13 = load i32, ptr %3, align 4, !tbaa !9
+  %14 = add nsw i32 %13, %12
+  store i32 %14, ptr %3, align 4, !tbaa !9
+  %15 = load i32, ptr %4, align 4, !tbaa !9
+  %16 = add nsw i32 %15, 1
+  store i32 %16, ptr %4, align 4, !tbaa !9
+  br label %5, !llvm.loop !10
+}
+*** IR Dump After SROAPass on sum_to ***
+; Function Attrs: nounwind uwtable
+define dso_local i32 @sum_to(i32 noundef %0) #0 {
+  br label %2
+
+2:                                                ; preds = %7, %1
+  %3 = phi i32 [ 0, %1 ], [ %8, %7 ]
+  %4 = phi i32 [ 1, %1 ], [ %9, %7 ]
+  %5 = icmp sle i32 %4, %0
+  br i1 %5, label %7, label %6
+
+6:                                                ; preds = %2
+  ret i32 %3
+
+7:                                                ; preds = %2
+  %8 = add nsw i32 %3, %4
+  %9 = add nsw i32 %4, 1
+  br label %2, !llvm.loop !9
+}
+*** IR Dump After GlobalOptPass on [module] ***
+; Function Attrs: nounwind uwtable
+define dso_local i32 @sum_to(i32 noundef %0) local_unnamed_addr #0 {
+  br label %2
+
+2:                                                ; preds = %7, %1
+  %3 = phi i32 [ 0, %1 ], [ %8, %7 ]
+  %4 = phi i32 [ 1, %1 ], [ %9, %7 ]
+  %5 = icmp sle i32 %4, %0
+  br i1 %5, label %7, label %6
+
+6:                                                ; preds = %2
+  ret i32 %3
+
+7:                                                ; preds = %2
+  %8 = add nsw i32 %3, %4
+  %9 = add nsw i32 %4, 1
+  br label %2, !llvm.loop !9
+}
+*** IR Dump After InstCombinePass on sum_to ***
+; Function Attrs: nounwind uwtable
+define dso_local i32 @sum_to(i32 noundef %0) local_unnamed_addr #0 {
+  br label %2
+
+2:                                                ; preds = %7, %1
+  %3 = phi i32 [ 0, %1 ], [ %8, %7 ]
+  %4 = phi i32 [ 1, %1 ], [ %9, %7 ]
+  %5 = icmp sgt i32 %4, %0
+  br i1 %5, label %6, label %7
+
+6:                                                ; preds = %2
+  ret i32 %3
+
+7:                                                ; preds = %2
+  %8 = add nuw nsw i32 %3, %4
+  %9 = add nuw nsw i32 %4, 1
+  br label %2, !llvm.loop !9
+}
+*** IR Dump After ReassociatePass on sum_to ***
+; Function Attrs: nounwind uwtable
+define dso_local i32 @sum_to(i32 noundef %0) local_unnamed_addr #0 {
+  br label %2
+
+2:                                                ; preds = %7, %1
+  %3 = phi i32 [ 0, %1 ], [ %8, %7 ]
+  %4 = phi i32 [ 1, %1 ], [ %9, %7 ]
+  %5 = icmp sgt i32 %4, %0
+  br i1 %5, label %6, label %7
+
+6:                                                ; preds = %2
+  ret i32 %3
+
+7:                                                ; preds = %2
+  %8 = add nuw nsw i32 %4, %3
+  %9 = add nuw nsw i32 %4, 1
+  br label %2, !llvm.loop !9
+}
+*** IR Dump After LCSSAPass on sum_to ***
+; Function Attrs: nounwind uwtable
+define dso_local i32 @sum_to(i32 noundef %0) local_unnamed_addr #0 {
+  br label %2
+
+2:                                                ; preds = %8, %1
+  %3 = phi i32 [ 0, %1 ], [ %9, %8 ]
+  %4 = phi i32 [ 1, %1 ], [ %10, %8 ]
+  %5 = icmp sgt i32 %4, %0
+  br i1 %5, label %6, label %8
+
+6:                                                ; preds = %2
+  %7 = phi i32 [ %3, %2 ]
+  ret i32 %7
+
+8:                                                ; preds = %2
+  %9 = add nuw nsw i32 %4, %3
+  %10 = add nuw nsw i32 %4, 1
+  br label %2, !llvm.loop !9
+}
+*** IR Dump After LoopRotatePass on loop %<unnamed loop> in function
+    sum_to ***
+
+; Preheader:
+3:                                                ; preds = %1
+  br label %8
+
+; Loop:
+8:                                                ; preds = %3, %8
+  %9 = phi i32 [ 1, %3 ], [ %12, %8 ]
+  %10 = phi i32 [ 0, %3 ], [ %11, %8 ]
+  %11 = add nuw nsw i32 %9, %10
+  %12 = add nuw nsw i32 %9, 1
+  %13 = icmp sgt i32 %12, %0
+  br i1 %13, label %4, label %8, !llvm.loop !9
+
+; Exit blocks
+4:                                                ; preds = %8
+  %5 = phi i32 [ %11, %8 ]
+  br label %6
+*** IR Dump After SimplifyCFGPass on sum_to ***
+; Function Attrs: nounwind uwtable
+define dso_local i32 @sum_to(i32 noundef %0) local_unnamed_addr #0 {
+  %2 = icmp sgt i32 1, %0
+  br i1 %2, label %3, label %5
+
+3:                                                ; preds = %5, %1
+  %4 = phi i32 [ 0, %1 ], [ %8, %5 ]
+  ret i32 %4
+
+5:                                                ; preds = %1, %5
+  %6 = phi i32 [ %9, %5 ], [ 1, %1 ]
+  %7 = phi i32 [ %8, %5 ], [ 0, %1 ]
+  %8 = add nuw nsw i32 %6, %7
+  %9 = add nuw nsw i32 %6, 1
+  %10 = icmp sgt i32 %9, %0
+  br i1 %10, label %3, label %5, !llvm.loop !9
+}
+*** IR Dump After InstCombinePass on sum_to ***
+; Function Attrs: nounwind uwtable
+define dso_local i32 @sum_to(i32 noundef %0) local_unnamed_addr #0 {
+  %2 = icmp slt i32 %0, 1
+  br i1 %2, label %3, label %5
+
+3:                                                ; preds = %5, %1
+  %4 = phi i32 [ 0, %1 ], [ %8, %5 ]
+  ret i32 %4
+
+5:                                                ; preds = %1, %5
+  %6 = phi i32 [ %9, %5 ], [ 1, %1 ]
+  %7 = phi i32 [ %8, %5 ], [ 0, %1 ]
+  %8 = add nuw nsw i32 %6, %7
+  %9 = add nuw nsw i32 %6, 1
+  %10 = icmp slt i32 %6, %0
+  br i1 %10, label %5, label %3, !llvm.loop !9
+}
+*** IR Dump After LoopSimplifyPass on sum_to ***
+; Function Attrs: nounwind uwtable
+define dso_local i32 @sum_to(i32 noundef %0) local_unnamed_addr #0 {
+  %2 = icmp slt i32 %0, 1
+  br i1 %2, label %5, label %3
+
+3:                                                ; preds = %1
+  br label %7
+
+4:                                                ; preds = %7
+  br label %5
+
+5:                                                ; preds = %4, %1
+  %6 = phi i32 [ 0, %1 ], [ %10, %4 ]
+  ret i32 %6
+
+7:                                                ; preds = %3, %7
+  %8 = phi i32 [ %11, %7 ], [ 1, %3 ]
+  %9 = phi i32 [ %10, %7 ], [ 0, %3 ]
+  %10 = add nuw nsw i32 %8, %9
+  %11 = add nuw nsw i32 %8, 1
+  %12 = icmp slt i32 %8, %0
+  br i1 %12, label %7, label %4, !llvm.loop !9
+}
+*** IR Dump After LCSSAPass on sum_to ***
+; Function Attrs: nounwind uwtable
+define dso_local i32 @sum_to(i32 noundef %0) local_unnamed_addr #0 {
+  %2 = icmp slt i32 %0, 1
+  br i1 %2, label %6, label %3
+
+3:                                                ; preds = %1
+  br label %8
+
+4:                                                ; preds = %8
+  %5 = phi i32 [ %11, %8 ]
+  br label %6
+
+6:                                                ; preds = %4, %1
+  %7 = phi i32 [ 0, %1 ], [ %5, %4 ]
+  ret i32 %7
+
+8:                                                ; preds = %3, %8
+  %9 = phi i32 [ %12, %8 ], [ 1, %3 ]
+  %10 = phi i32 [ %11, %8 ], [ 0, %3 ]
+  %11 = add nuw nsw i32 %9, %10
+  %12 = add nuw nsw i32 %9, 1
+  %13 = icmp slt i32 %9, %0
+  br i1 %13, label %8, label %4, !llvm.loop !9
+}
+*** IR Dump After IndVarSimplifyPass on loop %<unnamed loop> in
+    function sum_to ***
+
+; Preheader:
+3:                                                ; preds = %1
+  br label %17
+
+; Loop:
+17:                                               ; preds = %3, %17
+  %18 = phi i32 [ %19, %17 ], [ 1, %3 ]
+  %19 = add nuw nsw i32 %18, 1
+  br i1 false, label %17, label %4, !llvm.loop !9
+
+; Exit blocks
+4:                                                ; preds = %17
+  %5 = shl i32 %0, 1
+  %6 = add i32 %0, -1
+  %7 = zext i32 %6 to i33
+  %8 = add i32 %0, -2
+  %9 = zext i32 %8 to i33
+  %10 = mul i33 %7, %9
+  %11 = lshr i33 %10, 1
+  %12 = trunc i33 %11 to i32
+  %13 = add i32 %5, %12
+  %14 = add i32 %13, -1
+  br label %15
+*** IR Dump After GVNPass on sum_to ***
+; Function Attrs: nounwind uwtable
+define dso_local i32 @sum_to(i32 noundef %0) local_unnamed_addr #0 {
+  %2 = icmp slt i32 %0, 1
+  br i1 %2, label %14, label %3
+
+3:                                                ; preds = %1
+  %4 = shl i32 %0, 1
+  %5 = add i32 %0, -1
+  %6 = zext i32 %5 to i33
+  %7 = add i32 %0, -2
+  %8 = zext i32 %7 to i33
+  %9 = mul i33 %6, %8
+  %10 = lshr i33 %9, 1
+  %11 = trunc i33 %10 to i32
+  %12 = add i32 %4, %11
+  %13 = add i32 %12, -1
+  br label %14
+
+14:                                               ; preds = %3, %1
+  %15 = phi i32 [ 0, %1 ], [ %13, %3 ]
+  ret i32 %15
+}
+*** IR Dump After SCCPPass on sum_to ***
+; Function Attrs: nounwind uwtable
+define dso_local i32 @sum_to(i32 noundef %0) local_unnamed_addr #0 {
+  %2 = icmp slt i32 %0, 1
+  br i1 %2, label %14, label %3
+
+3:                                                ; preds = %1
+  %4 = shl nuw i32 %0, 1
+  %5 = add nsw i32 %0, -1
+  %6 = zext nneg i32 %5 to i33
+  %7 = add nsw i32 %0, -2
+  %8 = zext i32 %7 to i33
+  %9 = mul i33 %6, %8
+  %10 = lshr i33 %9, 1
+  %11 = trunc nuw i33 %10 to i32
+  %12 = add i32 %4, %11
+  %13 = add i32 %12, -1
+  br label %14
+
+14:                                               ; preds = %3, %1
+  %15 = phi i32 [ 0, %1 ], [ %13, %3 ]
+  ret i32 %15
+}
+*** IR Dump After PostOrderFunctionAttrsPass on (sum_to) ***
+; Function Attrs: mustprogress nofree norecurse nosync nounwind
+    willreturn memory(none) uwtable
+define dso_local i32 @sum_to(i32 noundef %0) local_unnamed_addr #0 {
+  %2 = icmp slt i32 %0, 1
+  br i1 %2, label %14, label %3
+
+3:                                                ; preds = %1
+  %4 = shl nuw i32 %0, 1
+  %5 = add nsw i32 %0, -1
+  %6 = zext nneg i32 %5 to i33
+  %7 = add nsw i32 %0, -2
+  %8 = zext i32 %7 to i33
+  %9 = mul i33 %6, %8
+  %10 = lshr i33 %9, 1
+  %11 = trunc nuw i33 %10 to i32
+  %12 = add i32 %4, %11
+  %13 = add i32 %12, -1
+  br label %14
+
+14:                                               ; preds = %3, %1
+  %15 = phi i32 [ 0, %1 ], [ %13, %3 ]
+  ret i32 %15
+}

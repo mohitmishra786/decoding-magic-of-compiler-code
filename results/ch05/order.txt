@@ -1,0 +1,5 @@
+$ gcc -O2 -o order order.c
+$ ./order
+exact    1000000.0
+in order 1087937.0
+in lanes 1010791.9

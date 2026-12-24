@@ -1,0 +1,62 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   3d03e87db0e514481b3a08f950a590bcb0884cd5
+Date:     2026-12-24
+
+$ sh measure/loops.sh gcc
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+product, moved out           0.47     0.47     0.47     none     none
+quotient, in the loop        1.40     1.40     1.41     none     none
+quotient, once               0.47     0.47     0.47     none     none
+hash, groups of 4            0.24     0.24     0.25     none     none
+crc, bit by bit              7.69     7.68    10.88     none     none
+crc, as compiled             7.93     7.91    11.04     none     none
+crc, own table               1.87     1.86     1.87     none     none
+clear 1, memset              1.88     1.87     1.90     none     none
+clear 1, loop                1.43     1.42     1.44     none     none
+clear 4, memset              1.89     1.88     1.90     none     none
+clear 4, loop                1.65     1.65     1.66     none     none
+clear 16, memset             2.12     2.11     2.12     none     none
+clear 16, loop               2.59     2.58     2.60     none     none
+clear 64, memset             2.36     2.35     2.37     none     none
+clear 64, loop               7.61     7.59    18.05     none     none
+clear 256, memset            4.07     4.06     4.07     none     none
+clear 256, loop             38.91    38.86    49.12     none     none
+translate, 1 at a time       0.24     0.24     0.24     none     none
+hash, 1 at a time            0.70     0.70     0.70     none     none
+translate, 2 at a time       0.19     0.19     0.19     none     none
+hash, 2 at a time            0.70     0.70     5.40     none     none
+translate, 4 at a time       0.21     0.20     0.21     none     none
+hash, 4 at a time            0.70     0.70     0.70     none     none
+translate, 8 at a time       0.22     0.19     0.61     none     none
+hash, 8 at a time            0.69     0.69     0.69     none     none
+$ sh measure/loops.sh clang
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+product, moved out           0.06     0.06     2.07     none     none
+quotient, in the loop        1.33     1.33     1.34     none     none
+quotient, once               0.06     0.06     0.07     none     none
+hash, groups of 4            0.34     0.33     0.34     none     none
+crc, bit by bit              7.31     7.30    10.89     none     none
+crc, as compiled             1.78     1.77     1.78     none     none
+crc, own table               1.78     1.77     2.24     none     none
+clear 1, memset              1.79     1.78     9.52     none     none
+clear 1, loop                1.56     1.55     2.46     none     none
+clear 4, memset              2.22     2.21     2.23     none     none
+clear 4, loop                2.23     2.23     2.24     none     none
+clear 16, memset             2.45     2.44     2.46     none     none
+clear 16, loop               1.79     1.78     1.80     none     none
+clear 64, memset             2.67     2.66     2.69     none     none
+clear 64, loop               3.12     3.11     3.13     none     none
+clear 256, memset            4.67     4.66     4.69     none     none
+clear 256, loop              8.46     8.44    14.40     none     none
+translate, 1 at a time       0.24     0.24     0.24     none     none
+hash, 1 at a time            0.69     0.69     0.69     none     none
+translate, 2 at a time       0.24     0.23     0.24     none     none
+hash, 2 at a time            0.70     0.69     0.70     none     none
+translate, 4 at a time       0.20     0.19     0.21     none     none
+hash, 4 at a time            0.69     0.69     0.69     none     none
+translate, 8 at a time       0.18     0.18     0.19     none     none
+hash, 8 at a time            0.69     0.69     0.69     none     none

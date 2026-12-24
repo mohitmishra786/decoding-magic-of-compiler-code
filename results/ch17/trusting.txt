@@ -1,0 +1,10 @@
+$ gcc -O2 -o trusting programs/trusting.c step/c/step.c && ./trusting 1
+step: 30
+step_trusting: 30
+$ ./trusting 1000000 || echo "status $?"
+step: 10
+Segmentation fault (core dumped)
+status 139
+$ gcc -O2 -fsanitize=undefined -o checked programs/trusting.c \
+    step/c/step.c && ./checked 1000000 2>&1 | grep -o 'runtime error.*'
+runtime error: execution reached an unreachable program point

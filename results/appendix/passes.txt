@@ -1,0 +1,24 @@
+$ bash passes.sh
+-O1: 112 steps, 75 different names
+-O2: 132 steps, 89 different names
+-O3: 135 steps, 92 different names
+-Os: 132 steps, 89 different names
+-Oz: 132 steps, 89 different names
+
+in -O2, not in -O1:
+aggressive-instcombine constraint-elimination correlated-propagation
+dfa-jump-threading dse extra-simple-loop-unswitch-passes gvn
+jump-table-to-switch jump-threading mldst-motion move-auto-init
+openmp-opt-cgscc slp-vectorizer speculative-execution
+
+in -O3, not in -O2:
+argpromotion callsite-splitting chr
+
+-Os and -Oz have the same names as -O2
+
+vector passes:
+-O1:
+-O2: -vectorize-loops -vectorize-slp
+-O3: -vectorize-loops -vectorize-slp
+-Os: -vectorize-loops -vectorize-slp
+-Oz: -vectorize-slp

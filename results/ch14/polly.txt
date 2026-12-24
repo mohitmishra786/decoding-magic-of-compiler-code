@@ -1,0 +1,21 @@
+$ clang -O3 -mllvm -polly -mllvm -polly-print-ast -c tiles/c/multiply.c
+Printing analysis 'Polly - Generate an AST of the SCoP (isl)'%1 => %5'
+    in function 'multiply':
+:: isl ast :: multiply :: %1---%5
+
+if (1)
+
+    // 1st level tiling - Tiles
+    for (int c0 = 0; c0 <= 15; c0 += 1)
+      for (int c1 = 0; c1 <= 15; c1 += 1)
+        for (int c2 = 0; c2 <= 15; c2 += 1) {
+          // 1st level tiling - Points
+          for (int c3 = 0; c3 <= 31; c3 += 1)
+            for (int c4 = 0; c4 <= 31; c4 += 1)
+              for (int c5 = 0; c5 <= 31; c5 += 1)
+                Stmt2(32 * c0 + c3, 32 * c1 + c4, 32 * c2 + c5);
+        }
+
+else
+    {  /* original code */ }
+

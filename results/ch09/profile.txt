@@ -1,0 +1,44 @@
+$ g++ -O2 -flto -fprofile-generate -c profile.cc shapes.cc
+$ g++ -O2 -flto -fprofile-generate -o train profile.o shapes.o && \
+    ./train
+4827030000
+$ g++ -O2 -flto -fprofile-use -c profile.cc shapes.cc
+$ g++ -O2 -flto -fprofile-use -o best profile.o shapes.o && ./best
+4827030000
+$ objdump -d -M intel --no-show-raw-insn -C best | sed -n \
+    '/<total.*>:$/,/^$/p' | cut -f2-
+00000000004010c0 <total(Shape* const*, int)>:
+push   r12
+lea    r12,[rdi+0x1f40]
+push   rbp
+xor    ebp,ebp
+push   rbx
+mov    rbx,rdi
+jmp    401115 <total(Shape* const*, int)+0x55>
+data16 cs nop WORD PTR [rax+rax*1+0x0]
+data16 cs nop WORD PTR [rax+rax*1+0x0]
+data16 cs nop WORD PTR [rax+rax*1+0x0]
+data16 cs nop WORD PTR [rax+rax*1+0x0]
+xchg   ax,ax
+mov    eax,DWORD PTR [rdi+0x8]
+imul   eax,DWORD PTR [rdi+0xc]
+cdqe
+add    rbx,0x8
+add    rbp,rax
+cmp    rbx,r12
+je     40112a <total(Shape* const*, int)+0x6a>
+mov    rdi,QWORD PTR [rbx]
+mov    rax,QWORD PTR [rdi]
+mov    rax,QWORD PTR [rax]
+cmp    rax,0x401140
+je     401100 <total(Shape* const*, int)+0x40>
+call   rax
+jmp    401107 <total(Shape* const*, int)+0x47>
+mov    rax,rbp
+pop    rbx
+pop    rbp
+pop    r12
+ret
+data16 cs nop WORD PTR [rax+rax*1+0x0]
+nop    DWORD PTR [rax]
+

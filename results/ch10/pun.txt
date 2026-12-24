@@ -1,0 +1,17 @@
+$ gcc -O0 -o pun pun.c && ./pun
+returned 0.75, stored 0.75
+$ gcc -O2 -Wall -o pun pun.c && ./pun
+returned -0.75, stored -0.75
+$ gcc -O2 -fno-strict-aliasing -o pun pun.c && ./pun
+returned 0.75, stored 0.75
+$ clang -O2 -o pun pun.c && ./pun
+returned 0.75, stored 0.75
+$ clang -O1 -g -fsanitize=type -o pun pun.c && ./pun 2>&1 | grep -E \
+    'ERROR|READ|WRITE' | sed -E 's/ on address.*//; \
+    s/0x[0-9a-f]+/ADDRESS/; s/==[0-9]+==//'
+ERROR: TypeSanitizer: type-aliasing-violation
+READ of size 4 at ADDRESS with type int accesses an existing object of
+    type float
+ERROR: TypeSanitizer: type-aliasing-violation
+WRITE of size 4 at ADDRESS with type int accesses an existing object of
+    type float

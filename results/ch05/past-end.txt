@@ -1,0 +1,12 @@
+$ gcc -O2 -o plain past_end.c && ./plain
+19
+$ gcc -O1 -g -fsanitize=address -o checked past_end.c && ./checked \
+    2>&1 | grep -E 'ERROR|READ|located|SUMMARY' | sed -E \
+    's/0x[0-9a-f]+/ADDRESS/g; s/==[0-9]+==//; s#/tmp.*/work/##'
+ERROR: AddressSanitizer: heap-buffer-overflow on address ADDRESS at pc
+    ADDRESS bp ADDRESS sp ADDRESS
+READ of size 16 at ADDRESS thread T0
+ADDRESS is located 0 bytes after 20-byte region [ADDRESS,ADDRESS)
+allocated by thread T0 here:
+SUMMARY: AddressSanitizer: heap-buffer-overflow past_end.c:13 in
+    length16

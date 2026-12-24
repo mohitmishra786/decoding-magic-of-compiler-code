@@ -1,0 +1,33 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0, Clang 23.1.8, rustc 1.100.1
+Commit:   ff776205deb3e6633b5872f0aba2d7a4dc575b5b
+Date:     2026-12-24
+
+$ bash measure/cost.sh
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+gcc, sum                     0.35     0.32     0.37     1.26     5.08
+gcc, smooth                  0.43     0.43     0.44     1.54     5.17
+gcc, sort                   42.35    41.70    47.34   143.64   241.85
+gcc wrapv, sum               0.37     0.36     0.37     1.31     4.08
+gcc wrapv, smooth            1.12     1.12     1.13     3.87    19.86
+gcc wrapv, sort             43.92    43.02    45.81   148.84   224.02
+gcc trap, sum                0.43     0.42     0.43     1.52     6.08
+gcc trap, smooth             2.12     2.11     2.13     7.26    33.04
+gcc trap, sort              43.36    42.07    45.19   147.38   241.85
+clang, sum                   0.08     0.08     0.08     0.34     0.83
+clang, smooth                0.40     0.40     0.40     1.43     5.27
+clang, sort                 40.67    40.01    42.61   138.16   181.61
+clang wrapv, sum             0.08     0.08     0.08     0.34     0.83
+clang wrapv, smooth          0.47     0.47     0.48     1.67     7.52
+clang wrapv, sort           40.29    39.40    43.78   135.84   181.61
+clang trap, sum              0.42     0.42     0.42     1.50     5.08
+clang trap, smooth           2.29     2.28     2.30     7.83    35.00
+clang trap, sort            43.24    42.73    48.08   146.61   200.18
+rustc, sum                   0.08     0.08     0.08     0.35     0.86
+rustc, smooth                0.64     0.63     0.64     2.24    10.03
+rustc, sort                 41.15    40.73    43.70   139.82   254.42
+rustc checks, sum            0.51     0.50     0.52     1.79     8.08
+rustc checks, smooth         3.25     3.24     9.13    11.12    49.95
+rustc checks, sort          44.26    43.74    45.78   150.28   285.93

@@ -1,0 +1,41 @@
+$ clang -O2 -Xclang -disable-llvm-passes -emit-llvm -S -o - c/sum.c | \
+    sed -n '/^define/,/^}/p'
+define dso_local i32 @sum_to(i32 noundef %0) #0 {
+  %2 = alloca i32, align 4
+  %3 = alloca i32, align 4
+  %4 = alloca i32, align 4
+  store i32 %0, ptr %2, align 4, !tbaa !9
+  call void @llvm.lifetime.start.p0(ptr %3) #2
+  store i32 0, ptr %3, align 4, !tbaa !9
+  call void @llvm.lifetime.start.p0(ptr %4) #2
+  store i32 1, ptr %4, align 4, !tbaa !9
+  br label %5
+
+5:                                                ; preds = %14, %1
+  %6 = load i32, ptr %4, align 4, !tbaa !9
+  %7 = load i32, ptr %2, align 4, !tbaa !9
+  %8 = icmp sle i32 %6, %7
+  br i1 %8, label %10, label %9
+
+9:                                                ; preds = %5
+  call void @llvm.lifetime.end.p0(ptr %4) #2
+  br label %17
+
+10:                                               ; preds = %5
+  %11 = load i32, ptr %4, align 4, !tbaa !9
+  %12 = load i32, ptr %3, align 4, !tbaa !9
+  %13 = add nsw i32 %12, %11
+  store i32 %13, ptr %3, align 4, !tbaa !9
+  br label %14
+
+14:                                               ; preds = %10
+  %15 = load i32, ptr %4, align 4, !tbaa !9
+  %16 = add nsw i32 %15, 1
+  store i32 %16, ptr %4, align 4, !tbaa !9
+  br label %5, !llvm.loop !10
+
+17:                                               ; preds = %9
+  %18 = load i32, ptr %3, align 4, !tbaa !9
+  call void @llvm.lifetime.end.p0(ptr %3) #2
+  ret i32 %18
+}

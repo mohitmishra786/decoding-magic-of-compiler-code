@@ -1,0 +1,32 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   f08278ce5e2b3560992aa57004c825b38625feda
+Date:     2026-12-23
+
+$ gcc -std=c17 -O2 -o walk programs/walk.c
+$ for n in 1000 1024 256; do for order in rows columns; do echo $order $n; valgrind --tool=cachegrind --cache-sim=yes --D1=32768,8,64 --LL=1048576,16,64 --cachegrind-out-file=/dev/null ./walk $order $n 2>&1 | grep -E 'D refs|D1  misses|LLd misses'; done; done
+rows 1000
+==72== D refs:        1,038,868  (1,025,742 rd   + 13,126 wr)
+==72== D1  misses:       64,077  (   63,703 rd   +    374 wr)
+==72== LLd misses:       63,871  (   63,520 rd   +    351 wr)
+columns 1000
+==74== D refs:        1,038,861  (1,025,735 rd   + 13,126 wr)
+==74== D1  misses:    1,001,577  (1,001,203 rd   +    374 wr)
+==74== LLd misses:       64,371  (   64,020 rd   +    351 wr)
+rows 1024
+==76== D refs:        1,087,444  (1,074,318 rd   + 13,126 wr)
+==76== D1  misses:       67,113  (   66,739 rd   +    374 wr)
+==76== LLd misses:       66,907  (   66,556 rd   +    351 wr)
+columns 1024
+==78== D refs:        1,087,437  (1,074,311 rd   + 13,126 wr)
+==78== D1  misses:    1,050,153  (1,049,779 rd   +    374 wr)
+==78== LLd misses:    1,049,947  (1,049,596 rd   +    351 wr)
+rows 256
+==80== D refs:        104,403  (91,277 rd   + 13,126 wr)
+==80== D1  misses:      5,673  ( 5,299 rd   +    374 wr)
+==80== LLd misses:      5,327  ( 5,001 rd   +    326 wr)
+columns 256
+==82== D refs:        104,396  (91,270 rd   + 13,126 wr)
+==82== D1  misses:     67,113  (66,739 rd   +    374 wr)
+==82== LLd misses:      5,327  ( 5,001 rd   +    326 wr)

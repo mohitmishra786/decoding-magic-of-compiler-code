@@ -1,0 +1,5 @@
+$ gcc -O0 -o calls calls.c && ./calls
+fibonacci(10) =        55,       177 calls
+fibonacci(20) =      6765,     21891 calls
+fibonacci(30) =    832040,   2692537 calls
+fibonacci(40) = 102334155, 331160281 calls

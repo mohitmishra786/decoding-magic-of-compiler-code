@@ -1,0 +1,33 @@
+$ gcc -std=gnu17 -O2 -S -masm=intel -o mca.s programs/mca.c
+$ llvm-mca -mcpu=icelake-server mca.s | grep -E \
+    'Region|^Instructions|^Total Cycles|^Block'
+[0] Code Region - horner, chained
+Instructions:      1600
+Total Cycles:      6407
+Block RThroughput: 7.0
+[1] Code Region - estrin, chained
+Instructions:      2200
+Total Cycles:      2607
+Block RThroughput: 8.0
+[2] Code Region - horner, independent
+Instructions:      1500
+Total Cycles:      739
+Block RThroughput: 7.0
+[3] Code Region - estrin, independent
+Instructions:      2200
+Total Cycles:      818
+Block RThroughput: 8.0
+$ llvm-mca -mcpu=icelake-server -bottleneck-analysis mca.s | grep -E \
+    'Region|Resource Pressure  |Data Dep'
+[0] Code Region - horner, chained
+  Resource Pressure       [ 0.00% ]
+  Data Dependencies:      [ 86.83% ]
+[1] Code Region - estrin, chained
+  Resource Pressure       [ 14.84% ]
+  Data Dependencies:      [ 92.60% ]
+[2] Code Region - horner, independent
+  Resource Pressure       [ 49.39% ]
+  Data Dependencies:      [ 3.25% ]
+[3] Code Region - estrin, independent
+  Resource Pressure       [ 94.13% ]
+  Data Dependencies:      [ 11.00% ]

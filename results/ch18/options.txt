@@ -1,0 +1,6 @@
+$ clang -O2 -fwrapv -o fits programs/fits.c overflow/c/overflow.c && \
+    ./fits
+is_last 1, fits 0, fits_builtin 0
+$ gcc -O2 -fno-delete-null-pointer-checks -o home \
+    programs/nobody_home.c late/c/late.c && ./home || echo "status $?"
+age -1

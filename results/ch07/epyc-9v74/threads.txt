@@ -1,0 +1,39 @@
+CPU:      AMD EPYC 9V74 80-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   31d7969745767e120fdf6944ee3ef212b29ccc4c
+Date:     2026-12-23
+
+$ gcc -std=gnu17 -O2 -fopenmp -o threads measure/threads.c outlined/c/scale.c counters/c/counters.c
+$ ./threads
+4 processors
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+100, serial                  9.48     9.47    25.71     none     none
+100, 2 threads             724.56   636.21   863.01     none     none
+100, 4 threads             891.55   842.64  1633.01     none     none
+1000, serial               117.45   117.27   130.57     none     none
+1000, 2 threads            722.30   706.79   738.93     none     none
+1000, 4 threads            909.38   899.82   975.97     none     none
+10000, serial              693.34   686.76  1173.95     none     none
+10000, 2 threads          1046.83  1019.64  1173.79     none     none
+10000, 4 threads          1228.42  1214.55  1617.58     none     none
+100000, serial            6845.31  6781.61 10999.46     none     none
+100000, 2 threads         4175.78  4121.71  4516.80     none     none
+100000, 4 threads         4296.17  4247.29  4478.14     none     none
+1000000, serial          109655.00 109475.00 126060.00     none     none
+1000000, 2 threads       35784.00 35634.00 57547.00     none     none
+1000000, 4 threads       36335.00 35934.00 83806.00     none     none
+20000000, serial         2284489.00 2183046.00 2447745.00     none     none
+20000000, 2 threads      2066300.00 1905328.00 2290919.00     none     none
+20000000, 4 threads      2049045.00 1900822.00 3393939.00     none     none
+one line, 1 threads          1.98     1.81     2.18     none     none
+own lines, 1 threads         1.98     1.82     2.06     none     none
+one line, 2 threads          9.65     9.58    10.25     none     none
+own lines, 2 threads         2.00     1.81     2.04     none     none
+one line, 4 threads         54.28    45.24    55.32     none     none
+own lines, 4 threads         2.25     2.21     2.36     none     none
+static blocks            3681512.00 3662614.00 3816606.00     none     none
+static, 1 row            2712604.00 2655327.00 4726275.00     none     none
+dynamic, 16 rows         2698643.00 2675848.00 3077203.00     none     none
+one thread               6465714.00 6454627.00 6493415.00     none     none

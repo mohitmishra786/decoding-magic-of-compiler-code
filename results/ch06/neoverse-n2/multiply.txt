@@ -1,0 +1,29 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   f08278ce5e2b3560992aa57004c825b38625feda
+Date:     2026-12-23
+
+$ gcc -std=c17 -O3 -fno-tree-vectorize -fno-loop-interchange -c multiply/c/multiply.c && mv multiply.o plain.o
+$ gcc -std=gnu17 -O2 -o plain measure/multiply.c plain.o prefetch/c/gather.c && ./plain
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+dot                          1.21     1.21     1.21     4.07     8.01
+rows                         0.41     0.40     0.41     1.37     5.51
+tiled                        0.41     0.40     0.41     1.38     5.51
+update                       1.22     1.21     1.22     4.09     8.01
+in order                     0.36     0.35     0.40     1.22     5.00
+in order, prefetched         0.60     0.59     0.61     2.02    12.00
+random                       5.85     5.23     6.70    19.63     5.00
+random, prefetched           5.43     4.23     7.14    18.27    12.00
+$ gcc -std=gnu17 -O3 -o full measure/multiply.c multiply/c/multiply.c prefetch/c/gather.c && ./full
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+dot                          0.33     0.33     0.33     1.12     1.75
+rows                         0.11     0.11     0.11     0.36     1.13
+tiled                        0.10     0.10     0.10     0.32     1.14
+update                       0.34     0.33     0.34     1.13     1.75
+in order                     0.36     0.35     0.40     1.22     5.00
+in order, prefetched         0.60     0.59     0.63     2.02    12.00
+random                       5.38     4.90     6.00    18.13     5.00
+random, prefetched           6.75     5.15     8.14    22.59    12.00

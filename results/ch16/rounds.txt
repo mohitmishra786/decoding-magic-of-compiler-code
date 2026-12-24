@@ -1,0 +1,6 @@
+$ bash rounds.sh
+gcc -O2: 2
+gcc -O3: 17
+clang -O2: 29
+clang -O3: 59
+clang -Os: 2

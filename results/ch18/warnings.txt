@@ -1,0 +1,14 @@
+$ gcc -O2 -Wall -Wextra -c overflow/c/overflow.c late/c/late.c \
+    bounds/c/bounds.c shift/c/shift.c handler/c/handler.c && echo no \
+    warning
+no warning
+$ clang -O2 -Wall -Wextra -c overflow/c/overflow.c late/c/late.c \
+    bounds/c/bounds.c shift/c/shift.c handler/c/handler.c && echo no \
+    warning
+no warning
+$ gcc -O0 -fanalyzer -c late/c/late.c 2>&1 | grep warning
+late/c/late.c:9:8: warning: check of ‘u’ for NULL after already
+    dereferencing it [-Wanalyzer-deref-before-check]
+$ gcc -O2 -fanalyzer -c late/c/late.c 2>&1 | grep warning || echo no \
+    warning
+no warning

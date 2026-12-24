@@ -1,0 +1,4726 @@
+# Every example of the book. The listings, the index, the tests and the
+# Compiler Explorer links are all made from this file.
+#
+# [[example]]          id is chapter-number, dir is relative to code/
+# [[example.listing]]  one function, compiled by each compiler for each target.
+#                      flags_gcc, flags_rustc and so on override flags.
+#   expect             rules checked on the listing: regular expressions that it
+#                      must have, or must not have (hasnt). `only` limits a rule
+#                      to a compiler or target.
+# explorer             the panes of the Compiler Explorer link
+
+[[example]]
+id = "01-01"
+dir = "ch01/sum-to-n"
+title = "The sum from 1 to n"
+idea = "One compiler keeps the loop and another replaces it with a formula"
+explorer = [
+    { source = "c/sum.c", compiler = "clang", flags = "-O2" },
+    { source = "c/sum.c", compiler = "gcc", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "sum_to"
+function = "sum_to"
+source = "c/sum.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [
+    { only = ["clang", "x86-64"], has = ['imul', 'shr'] },
+    { only = ["clang", "arm64"], has = ['mul'] },
+]
+
+[[example.listing]]
+name = "sum_to_O0"
+function = "sum_to"
+source = "c/sum.c"
+flags = "-O0"
+compilers = ["gcc", "clang"]
+targets = ["x86-64"]
+
+[[example.listing]]
+name = "sum_to_rs"
+function = "sum_to_rs"
+source = "rust/sum.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['mul'] }]
+
+[[example.listing]]
+name = "sumTo_go"
+function = "sumTo"
+source = "go/sum.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['mul'] }]
+
+[[example]]
+id = "01-02"
+dir = "ch01/dead-store"
+title = "A store that nobody reads"
+idea = "A store can go when nothing can see the value in between"
+explorer = [
+    { source = "c/dead.c", compiler = "clang", flags = "-O2" },
+    { source = "c/dead.c", compiler = "gcc", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "set_twice"
+function = "set_twice"
+source = "c/dead.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ only = ["x86-64"], hasnt = [', 1\b'] }]
+
+[[example.listing]]
+name = "set_around_call"
+function = "set_around_call"
+source = "c/dead.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ only = ["x86-64"], has = [', 1\b', 'call +report'] }]
+
+[[example]]
+id = "02-01"
+dir = "ch02/first-instructions"
+title = "One C function for each instruction"
+idea = "Most small functions become one or two instructions"
+explorer = [
+    { source = "c/ops.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/ops.c", compiler = "gcc", flags = "-O0" },
+]
+
+[[example.listing]]
+name = "add"
+function = "add"
+source = "c/ops.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "load"
+function = "load"
+source = "c/ops.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "store"
+function = "store"
+source = "c/ops.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "field"
+function = "field"
+source = "c/ops.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ only = ["x86-64"], has = ['rdi ?\+ ?8'] }]
+
+[[example.listing]]
+name = "element"
+function = "element"
+source = "c/ops.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ only = ["x86-64"], has = ['\[rdi ?\+ ?(rsi\*4|4\*rsi)\]'] }]
+
+[[example.listing]]
+name = "field_of_element"
+function = "field_of_element"
+source = "c/ops.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "count_zero"
+function = "count_zero"
+source = "c/ops.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "larger"
+function = "larger"
+source = "c/ops.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ only = ["x86-64"], has = ['cmov'] }]
+
+[[example.listing]]
+name = "from_signed"
+function = "from_signed"
+source = "c/ops.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ only = ["x86-64"], has = ['movsx'] }]
+
+[[example.listing]]
+name = "from_unsigned"
+function = "from_unsigned"
+source = "c/ops.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ only = ["x86-64"], has = ['movzx'] }]
+
+[[example.listing]]
+name = "area"
+function = "area"
+source = "c/ops.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "area_O0"
+function = "area"
+source = "c/ops.c"
+flags = "-O0"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "element_rs"
+function = "element_rs"
+source = "rust/ops.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['panic'] }]
+
+[[example.listing]]
+name = "total"
+function = "total"
+source = "c/ops.c"
+compilers = ["gcc"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "02-02"
+dir = "ch02/argument-registers"
+title = "Where the arguments are"
+idea = "The operating system and the processor decide the registers of a call"
+explorer = [
+    { source = "c/args.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/args.c", compiler = "clang", flags = "-O2 --target=x86_64-pc-windows-msvc" },
+]
+
+[[example.listing]]
+name = "third"
+function = "third"
+source = "c/args.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "third"
+function = "third"
+source = "c/args.c"
+compilers = ["clang"]
+targets = ["x86-64-windows"]
+
+[[example.listing]]
+name = "eighth"
+function = "eighth"
+source = "c/args.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "eighth"
+function = "eighth"
+source = "c/args.c"
+compilers = ["clang"]
+targets = ["x86-64-windows"]
+
+[[example.listing]]
+name = "mixed"
+function = "mixed"
+source = "c/args.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "mixed"
+function = "mixed"
+source = "c/args.c"
+compilers = ["clang"]
+targets = ["x86-64-windows"]
+
+[[example]]
+id = "02-03"
+dir = "ch02/tail-call"
+title = "A call at the end"
+idea = "A call with nothing after it becomes a jump"
+explorer = [
+    { source = "c/tail.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/tail.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "call_last"
+function = "call_last"
+source = "c/tail.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['\bcall\b', '\bbl\b'] }]
+
+[[example.listing]]
+name = "call_then_add"
+function = "call_then_add"
+source = "c/tail.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['\b(call|bl)\b'] }]
+
+[[example.listing]]
+name = "call_last_rs"
+function = "call_last_rs"
+source = "rust/tail.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['\bcall\b', '\bbl\b'] }]
+
+[[example.listing]]
+name = "callLast_go"
+function = "callLast"
+source = "go/tail.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['\b(call|bl)\b'] }]
+
+[[example]]
+id = "02-04"
+dir = "ch02/stack-frame"
+title = "What a function keeps on the stack"
+idea = "A value that must survive a call needs a place that the call respects"
+explorer = [
+    { source = "c/frame.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/frame.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "step_and_keep"
+function = "step_and_keep"
+source = "c/frame.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "first_of_four"
+function = "first_of_four"
+source = "c/frame.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "03-01"
+dir = "ch03/deleted-work"
+title = "A benchmark that measures nothing"
+idea = "A loop whose result nobody uses is deleted"
+explorer = [
+    { source = "c/work.c", compiler = "gcc", flags = "-O2" },
+    { source = "rust/work.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "sum_unused"
+function = "sum_unused"
+source = "c/work.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['(?m)^\.L.*:$'] }]
+
+[[example.listing]]
+name = "sum_returned"
+function = "sum_returned"
+source = "c/work.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['(?m)^\.L.*:$'] }]
+
+[[example.listing]]
+name = "sum_kept"
+function = "sum_kept"
+source = "c/work.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['(?m)^\.L.*:$'] }]
+
+[[example.listing]]
+name = "sum_volatile"
+function = "sum_volatile"
+source = "c/work.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['(?m)^\.L.*:$'] }]
+
+[[example.listing]]
+name = "sum_kept_cpp"
+function = "sum_kept_cpp"
+source = "cpp/work.cc"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['(?m)^\.L.*:$'] }]
+
+[[example.listing]]
+name = "sum_unused_rs"
+function = "sum_unused_rs"
+source = "rust/work.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['(?m)^\.L.*:$'] }]
+
+[[example.listing]]
+name = "sum_kept_rs"
+function = "sum_kept_rs"
+source = "rust/work.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['(?m)^\.L.*:$'] }]
+
+[[example.listing]]
+name = "sumUnused_go"
+function = "sumUnused"
+source = "go/work.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "03-02"
+dir = "ch03/fewer-instructions"
+title = "Fewer instructions, more time"
+idea = "Two orders of one polynomial differ in how many operations wait for each other"
+explorer = [
+    { source = "c/poly.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/poly.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "horner"
+function = "horner"
+source = "c/poly.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "estrin"
+function = "estrin"
+source = "c/poly.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "horner_rs"
+function = "horner_rs"
+source = "rust/poly.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "04-01"
+dir = "ch04/lea-adder"
+title = "`lea` as an adder"
+idea = "One address calculation adds two registers and a constant"
+explorer = [
+    { source = "c/lea.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/lea.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "times5_plus7"
+function = "times5_plus7"
+source = "c/lea.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [
+    { only = ["x86-64"], has = ['lea'], hasnt = ['mul'] },
+    { only = ["gcc", "x86-64"], has = ['lea +eax, \[rdi\+7\+rdi\*4\]'], hasnt = ['add'] },
+    { only = ["clang", "x86-64"], has = ['add +eax, 7'] },
+    { only = ["arm64"], has = ['lsl #?2'] },
+]
+
+[[example.listing]]
+name = "two_products"
+function = "two_products"
+source = "c/lea.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ only = ["x86-64"], has = ['lea'], hasnt = ['mul'] }]
+
+[[example]]
+id = "04-02"
+dir = "ch04/div-by-13"
+title = "Division by a constant"
+idea = "A known divisor becomes a multiplication and shifts"
+explorer = [
+    { source = "c/div.c", compiler = "gcc", flags = "-O2" },
+    { source = "rust/div.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "div13"
+function = "div13"
+source = "c/div.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [
+    { hasnt = ['\bs?i?div\b'] },
+    { only = ["x86-64"], has = ['1321528399'] },
+]
+
+[[example.listing]]
+name = "udiv13"
+function = "udiv13"
+source = "c/div.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['\bu?div\b'] }]
+
+[[example.listing]]
+name = "div_any"
+function = "div_any"
+source = "c/div.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [
+    { only = ["x86-64"], has = ['idiv'] },
+    { only = ["arm64"], has = ['sdiv'] },
+]
+
+[[example.listing]]
+name = "mod13"
+function = "mod13"
+source = "c/div.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [
+    { only = ["x86-64"], has = ['1321528399'], hasnt = ['\bidiv\b'] },
+    { only = ["clang", "arm64"], has = ['smull', 'msub'], hasnt = ['\bsdiv\b'] },
+    # GCC 16.2 multiplies for x / 13 on Arm64 and divides for x % 13.
+    { only = ["gcc", "arm64"], has = ['\bsdiv\b'] },
+]
+
+[[example.listing]]
+name = "mod13_n2"
+function = "mod13"
+source = "c/div.c"
+flags = "-O2 -mcpu=neoverse-n2"
+compilers = ["gcc", "clang"]
+targets = ["arm64"]
+
+[[example.listing]]
+name = "div13_by_hand"
+function = "div13_by_hand"
+source = "c/div.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['\bs?i?div\b'] }]
+
+[[example.listing]]
+name = "div13_rs"
+function = "div13_rs"
+source = "rust/div.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['\bs?i?div\b'] }]
+
+[[example.listing]]
+name = "div_any_rs"
+function = "div_any_rs"
+source = "rust/div.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['panic', '\bs?i?div\b'] }]
+
+[[example.listing]]
+name = "div13_go"
+function = "div13"
+source = "go/div.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['\bs?i?div\b'] }]
+
+[[example.listing]]
+name = "divAny_go"
+function = "divAny"
+source = "go/div.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['\bs?i?div\b'] }]
+
+[[example]]
+id = "04-03"
+dir = "ch04/div-by-8"
+title = "Division by a power of two"
+idea = "A signed quotient needs a correction that an unsigned one does not"
+explorer = [
+    { source = "c/div8.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/div8.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "udiv8"
+function = "udiv8"
+source = "c/div8.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [
+    { only = ["x86-64"], has = ['shr +eax, 3'], hasnt = ['sar', 'lea', 'cmov'] },
+    { only = ["arm64"], has = ['lsr'], hasnt = ['csel', 'asr'] },
+]
+
+[[example.listing]]
+name = "div8"
+function = "div8"
+source = "c/div8.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [
+    { only = ["x86-64"], has = ['lea +e\w+, \[rdi ?\+ ?7\]', 'cmov', 'sar +eax, 3'] },
+    { only = ["arm64"], has = ['csel|csinc', 'asr'] },
+]
+
+[[example.listing]]
+name = "div8_known_positive"
+function = "div8_known_positive"
+source = "c/div8.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['cmov', 'csel'] }]
+
+[[example.listing]]
+name = "odd_by_one"
+function = "odd_by_one"
+source = "c/div8.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ only = ["x86-64"], has = ['cmp', 'sete'] }]
+
+[[example.listing]]
+name = "odd_by_zero"
+function = "odd_by_zero"
+source = "c/div8.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['cmp', 'csneg'] }]
+
+[[example]]
+id = "04-04"
+dir = "ch04/overflow"
+title = "Overflow in C and in Rust"
+idea = "`x * 2 / 2` is `x` only when overflow is ruled out"
+explorer = [
+    { source = "c/overflow.c", compiler = "gcc", flags = "-O2" },
+    { source = "rust/overflow.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "twice_half"
+function = "twice_half"
+source = "c/overflow.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [
+    { only = ["x86-64"], has = ['mov +eax, edi'], hasnt = ['sar', 'shr', 'add'] },
+    { only = ["arm64"], hasnt = ['asr', 'lsl', 'sbfx'] },
+]
+
+[[example.listing]]
+name = "utwice_half"
+function = "utwice_half"
+source = "c/overflow.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ only = ["x86-64"], has = ['2147483647'] }]
+
+[[example.listing]]
+name = "twice_half_rs"
+function = "twice_half_rs"
+source = "rust/overflow.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+expect = [{ only = ["x86-64"], has = ['sar|shr|add'] }]
+
+[[example.listing]]
+name = "twice_half_unchecked_rs"
+function = "twice_half_unchecked_rs"
+source = "rust/overflow.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+expect = [{ only = ["x86-64"], has = ['mov +eax, edi'], hasnt = ['sar', 'shr', 'add'] }]
+
+[[example]]
+id = "04-05"
+dir = "ch04/float-divide"
+title = "Division of floats"
+idea = "A division may become a multiplication only when the reciprocal is exact"
+explorer = [
+    { source = "c/fdiv.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/fdiv.c", compiler = "gcc", flags = "-O2 -freciprocal-math" },
+]
+
+[[example.listing]]
+name = "div_by_4"
+function = "div_by_4"
+source = "c/fdiv.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['\bv?divss\b', '\bfdiv\b'] }]
+
+[[example.listing]]
+name = "div_by_3"
+function = "div_by_3"
+source = "c/fdiv.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [
+    { only = ["x86-64"], has = ['divss'] },
+    { only = ["arm64"], has = ['fdiv'] },
+]
+
+[[example.listing]]
+name = "div_by_3_reciprocal"
+function = "div_by_3"
+source = "c/fdiv.c"
+flags = "-O2 -freciprocal-math"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['\bv?divss\b', '\bfdiv\b'] }]
+
+[[example]]
+id = "04-06"
+dir = "ch04/fused-multiply-add"
+title = "One rounding or two"
+idea = "The language decides whether a product and a sum may share one rounding"
+explorer = [
+    { source = "c/poly.c", compiler = "gcc", flags = "-O2 -std=c17 -march=x86-64-v3" },
+    { source = "c/poly.c", compiler = "gcc", flags = "-O2 -std=gnu17 -march=x86-64-v3" },
+]
+
+[[example.listing]]
+name = "polynomial"
+function = "polynomial"
+source = "c/poly.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "x86-64-v3", "arm64"]
+expect = [
+    { only = ["gcc"], hasnt = ['fmadd'] },
+    { only = ["clang", "x86-64-v3"], has = ['vfmadd'] },
+    { only = ["clang", "arm64"], has = ['fmadd'] },
+]
+
+[[example.listing]]
+name = "polynomial_gnu17"
+function = "polynomial"
+source = "c/poly.c"
+flags = "-O2 -std=gnu17"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ has = ['fmadd'] }]
+
+[[example.listing]]
+name = "polynomial_rs"
+function = "polynomial_rs"
+source = "rust/poly.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ hasnt = ['fmadd'] }]
+
+[[example.listing]]
+name = "polynomial_fused_rs"
+function = "polynomial_fused_rs"
+source = "rust/poly.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ has = ['fmadd'] }]
+
+[[example.listing]]
+name = "polynomial_go"
+function = "polynomial"
+source = "go/poly.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64", "x86-64-v3", "arm64"]
+expect = [
+    { only = ["arm64"], has = ['fmadd'] },
+    { only = ["x86-64-v3"], has = ['vfmadd'] },
+]
+
+[[example.listing]]
+name = "polynomialRounded_go"
+function = "polynomialRounded"
+source = "go/poly.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ hasnt = ['fmadd'] }]
+
+[[example]]
+id = "04-07"
+dir = "ch04/bit-count"
+title = "Two ways to count bits"
+idea = "The compiler knows one loop as a bit count and not the other"
+explorer = [
+    { source = "c/bits.c", compiler = "gcc", flags = "-O2 -march=x86-64-v3" },
+    { source = "c/bits.c", compiler = "clang", flags = "-O2 -march=x86-64-v3" },
+]
+
+[[example.listing]]
+name = "count_by_shift"
+function = "count_by_shift"
+source = "c/bits.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ has = ['(?m)^\.L.*:$'], hasnt = ['popcnt', '\bcnt\b'] }]
+
+[[example.listing]]
+name = "count_by_clear"
+function = "count_by_clear"
+source = "c/bits.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "x86-64-v3", "arm64"]
+expect = [
+    { only = ["x86-64-v3"], has = ['popcnt'] },
+    { only = ["arm64"], has = ['\bcnt\b'] },
+]
+
+[[example.listing]]
+name = "count_swar"
+function = "count_swar"
+source = "c/bits.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "x86-64-v3", "arm64"]
+expect = [{ only = ["x86-64-v3"], has = ['popcnt'] }]
+
+[[example.listing]]
+name = "count_builtin"
+function = "count_builtin"
+source = "c/bits.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "x86-64-v3", "arm64"]
+expect = [
+    { only = ["x86-64-v3"], has = ['popcnt'] },
+]
+
+[[example.listing]]
+name = "count_by_clear_rs"
+function = "count_by_clear_rs"
+source = "rust/bits.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ only = ["x86-64-v3"], has = ['popcnt'] }]
+
+[[example.listing]]
+name = "count_ones_rs"
+function = "count_ones_rs"
+source = "rust/bits.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ only = ["x86-64-v3"], has = ['popcnt'] }]
+
+[[example]]
+id = "05-01"
+dir = "ch05/add-arrays"
+title = "One loop in four parts"
+idea = "A vector loop needs a check in front and a tail behind"
+explorer = [
+    { source = "c/add.c", compiler = "gcc", flags = "-O3 -march=x86-64-v3" },
+    { source = "c/add.c", compiler = "clang", flags = "-O3 -march=x86-64-v3" },
+]
+
+[[example.listing]]
+name = "add_arrays"
+function = "add_arrays"
+source = "c/add.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "x86-64-v3", "arm64"]
+expect = [{ only = ["x86-64"], has = ['addps'] }, { only = ["arm64"], has = ['fadd\s+v'] }]
+
+[[example.listing]]
+name = "add_arrays_O2"
+function = "add_arrays"
+source = "c/add.c"
+flags = "-O2"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "add_apart"
+function = "add_apart"
+source = "c/add.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "x86-64-v4", "arm64", "arm64-sve2"]
+
+[[example.listing]]
+name = "add_1024"
+function = "add_1024"
+source = "c/add.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "x86-64-v3", "arm64"]
+
+[[example.listing]]
+name = "add_transform"
+function = "add_transform"
+source = "cpp/add.cc"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3"]
+expect = [{ has = ['addps'] }]
+
+[[example]]
+id = "05-02"
+dir = "ch05/two-sums"
+title = "The sum that stays scalar"
+idea = "Integers may be added in any order, floats may not"
+test_flags = ["-fopenmp-simd"]
+explorer = [
+    { source = "c/sum.c", compiler = "gcc", flags = "-O3 -march=x86-64-v3 -fopenmp-simd" },
+    { source = "c/sum.c", compiler = "clang", flags = "-O3 -march=x86-64-v3 -fopenmp-simd" },
+]
+
+[[example.listing]]
+name = "sum_int"
+function = "sum_int"
+source = "c/sum.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ only = ["x86-64"], has = ['paddd'] }, { only = ["arm64"], has = ['add\s+v'] }]
+
+[[example.listing]]
+name = "sum_float"
+function = "sum_float"
+source = "c/sum.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ hasnt = ['addps', 'fadd\s+v'] }]
+
+[[example.listing]]
+name = "sum_reordered"
+function = "sum_reordered"
+source = "c/sum.c"
+flags = "-O3 -fopenmp-simd"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ only = ["x86-64"], has = ['addps'] }, { only = ["arm64"], has = ['fadd\s+v'] }]
+
+[[example.listing]]
+name = "sum_int_rs"
+function = "sum_int_rs"
+source = "rust/sum.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64-v3", "arm64"]
+
+[[example.listing]]
+name = "sum_float_rs"
+function = "sum_float_rs"
+source = "rust/sum.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ hasnt = ['addps', 'fadd\s+v'] }]
+
+[[example.listing]]
+name = "sum_lanes_rs"
+function = "sum_lanes_rs"
+source = "rust/sum.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ only = ["x86-64"], has = ['addps'] }, { only = ["arm64"], has = ['fadd\s+v'] }]
+
+[[example.listing]]
+name = "sumInt_go"
+function = "sumInt"
+source = "go/sum.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ hasnt = ['paddd', '[xy]mm', '\bv\d+\.'] }]
+
+[[example]]
+id = "05-03"
+dir = "ch05/distance"
+title = "How far back a loop looks"
+idea = "A loop that needs a result from 8 rounds ago can still run in blocks"
+explorer = [
+    { source = "c/distance.c", compiler = "gcc", flags = "-O3 -march=x86-64-v3" },
+    { source = "c/distance.c", compiler = "clang", flags = "-O3 -march=x86-64-v3" },
+]
+
+[[example.listing]]
+name = "add_1_back"
+function = "add_1_back"
+source = "c/distance.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ hasnt = ['paddd', 'add\s+v'] }]
+
+[[example.listing]]
+name = "add_8_back"
+function = "add_8_back"
+source = "c/distance.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ only = ["x86-64"], has = ['paddd'] }, { only = ["arm64"], has = ['add\s+v'] }]
+
+[[example.listing]]
+name = "add_next"
+function = "add_next"
+source = "c/distance.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+
+[[example]]
+id = "05-04"
+dir = "ch05/bounds"
+title = "Two bounds checks in a loop"
+idea = "LLVM moves the checks out of most rounds, and Go keeps them in each"
+explorer = [
+    { source = "rust/dot.rs", compiler = "rustc", flags = "-O -C target-cpu=x86-64-v3" },
+    { source = "c/dot.c", compiler = "clang", flags = "-O2 -march=x86-64-v3" },
+]
+
+[[example.listing]]
+name = "dot"
+function = "dot"
+source = "c/dot.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+
+[[example.listing]]
+name = "dot_index"
+function = "dot_index"
+source = "rust/dot.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ has = ['panic_bounds_check'] }, { only = ["x86-64"], has = ['pmulld'] }, { only = ["arm64"], has = ['mla\s+v'] }]
+
+[[example.listing]]
+name = "dot_zip"
+function = "dot_zip"
+source = "rust/dot.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ only = ["x86-64"], has = ['pmulld'] }, { only = ["arm64"], has = ['mla\s+v'] }]
+
+[[example.listing]]
+name = "dot_slice"
+function = "dot_slice"
+source = "rust/dot.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ only = ["x86-64"], has = ['pmulld'] }, { only = ["arm64"], has = ['mla\s+v'] }]
+
+[[example.listing]]
+name = "dotIndex_go"
+function = "dotIndex"
+source = "go/dot.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ has = ['panicBounds|panicIndex'] }]
+
+[[example.listing]]
+name = "dotSlice_go"
+function = "dotSlice"
+source = "go/dot.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64-v3", "arm64"]
+
+[[example]]
+id = "06-01"
+dir = "ch06/two-orders"
+title = "Two orders of the same loop"
+idea = "GCC exchanges two loops at -O3 when the order of the additions is free"
+explorer = [
+    { source = "c/walk.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/walk.c", compiler = "gcc", flags = "-O3" },
+]
+
+[[example.listing]]
+name = "sum_rows"
+function = "sum_rows"
+source = "c/walk.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "sum_columns"
+function = "sum_columns"
+source = "c/walk.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "sum_columns_O3"
+function = "sum_columns"
+source = "c/walk.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "sum_columns_f"
+function = "sum_columns_f"
+source = "c/walk.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "column_nested"
+function = "column_nested"
+source = "rust/walk.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "column_flat"
+function = "column_flat"
+source = "rust/walk.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "06-02"
+dir = "ch06/multiply"
+title = "The inner loop of a matrix product"
+idea = "The order of three loops decides whether the inner one reads along a row"
+explorer = [
+    { source = "c/multiply.c", compiler = "gcc", flags = "-O3 -march=x86-64-v3" },
+    { source = "c/multiply.c", compiler = "clang", flags = "-O3 -march=x86-64-v3" },
+]
+
+[[example.listing]]
+name = "multiply_dot"
+function = "multiply_dot"
+source = "c/multiply.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+
+[[example.listing]]
+name = "multiply_rows"
+function = "multiply_rows"
+source = "c/multiply.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+
+[[example.listing]]
+name = "multiply_update"
+function = "multiply_update"
+source = "c/multiply.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+
+[[example]]
+id = "06-03"
+dir = "ch06/prefetch"
+title = "A load that starts early"
+idea = "A prefetch helps when the address is known long before the value is needed"
+explorer = [
+    { source = "c/gather.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/gather.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "sum_picked"
+function = "sum_picked"
+source = "c/gather.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['prefetch', 'prfm'] }]
+
+[[example.listing]]
+name = "sum_prefetched"
+function = "sum_prefetched"
+source = "c/gather.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['prefetch|prfm'] }]
+
+[[example.listing]]
+name = "follow"
+function = "follow"
+source = "c/gather.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "07-01"
+dir = "ch07/outlined"
+title = "What the pragma becomes"
+idea = "The loop moves into a function of its own, and the runtime calls it"
+test_flags = ["-fopenmp"]
+test_compilers = ["gcc"]
+explorer = [
+    { source = "c/scale.c", compiler = "gcc", flags = "-O2 -fopenmp" },
+    { source = "c/scale.c", compiler = "clang", flags = "-O2 -fopenmp" },
+]
+
+[[example.listing]]
+name = "scale_serial"
+function = "scale_serial"
+source = "c/scale.c"
+flags = "-O2 -fopenmp"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "scale"
+function = "scale"
+source = "c/scale.c"
+flags = "-O2 -fopenmp"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ only = ["gcc"], has = ['GOMP_parallel'] }, { only = ["clang"], has = ['__kmpc_fork_call'] }]
+
+[[example.listing]]
+name = "scale_body"
+function = "scale._omp_fn.0"
+source = "c/scale.c"
+flags = "-O2 -fopenmp"
+compilers = ["gcc"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['omp_get_thread_num'] }]
+
+[[example]]
+id = "07-02"
+dir = "ch07/reduction"
+title = "A racy sum and a correct one"
+idea = "Each thread adds into its own copy, and the copies are joined once"
+test_flags = ["-fopenmp"]
+test_compilers = ["gcc"]
+explorer = [
+    { source = "c/sum.c", compiler = "gcc", flags = "-O2 -fopenmp" },
+    { source = "c/sum.c", compiler = "clang", flags = "-O2 -fopenmp" },
+]
+
+[[example.listing]]
+name = "sum_racy_body"
+function = "sum_racy._omp_fn.0"
+source = "c/sum.c"
+flags = "-O2 -fopenmp"
+compilers = ["gcc"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "sum_reduced_body"
+function = "sum_reduced._omp_fn.0"
+source = "c/sum.c"
+flags = "-O2 -fopenmp"
+compilers = ["gcc"]
+targets = ["x86-64", "arm64"]
+expect = [{ only = ["x86-64"], has = ['lock'] }]
+
+[[example.listing]]
+name = "sum_atomic_body"
+function = "sum_atomic._omp_fn.0"
+source = "c/sum.c"
+flags = "-O2 -fopenmp"
+compilers = ["gcc"]
+targets = ["x86-64", "arm64"]
+expect = [{ only = ["x86-64"], has = ['lock'] }]
+
+[[example]]
+id = "07-03"
+dir = "ch07/counters"
+title = "Counters on one cache line"
+idea = "An atomic counter goes to memory in each round, a plain one does not"
+explorer = [
+    { source = "c/counters.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/counters.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "count_together"
+function = "count_together"
+source = "c/counters.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ only = ["x86-64"], has = ['lock'] }]
+
+[[example.listing]]
+name = "count_plain"
+function = "count_plain"
+source = "c/counters.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['lock'] }]
+
+[[example]]
+id = "07-04"
+dir = "ch07/by-itself"
+title = "Threads without a pragma"
+idea = "GCC can split a loop over threads when nothing is carried between rounds"
+explorer = [
+    { source = "c/alone.c", compiler = "gcc", flags = "-O2 -ftree-parallelize-loops=4" },
+    { source = "c/alone.c", compiler = "gcc", flags = "-O3" },
+]
+
+[[example.listing]]
+name = "halve"
+function = "halve"
+source = "c/alone.c"
+flags = "-O2 -ftree-parallelize-loops=4"
+compilers = ["gcc"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['GOMP_parallel'] }]
+
+[[example.listing]]
+name = "running"
+function = "running"
+source = "c/alone.c"
+flags = "-O2 -ftree-parallelize-loops=4"
+compilers = ["gcc"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['GOMP_parallel'] }]
+
+[[example]]
+id = "08-01"
+dir = "ch08/length"
+title = "A length that is computed again"
+idea = "A store through a pointer may change the length of the string"
+explorer = [
+    { source = "c/length.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/length.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "count_spaces"
+function = "count_spaces"
+source = "c/length.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "replace_spaces"
+function = "replace_spaces"
+source = "c/length.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "replace_once"
+function = "replace_once"
+source = "c/length.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "08-02"
+dir = "ch08/helper"
+title = "The same helper in another file"
+idea = "A call into another file hides what it computes and what it changes"
+explorer = [
+    { source = "c/helper.c", compiler = "gcc", flags = "-O3 -march=x86-64-v3" },
+    { source = "c/helper.c", compiler = "clang", flags = "-O3 -march=x86-64-v3" },
+]
+
+[[example.listing]]
+name = "adjust_here"
+function = "adjust_here"
+source = "c/helper.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ hasnt = ['\bcall\b', '\bbl\b'] }]
+
+[[example.listing]]
+name = "adjust_there"
+function = "adjust_there"
+source = "c/helper.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ has = ['\bcall\b|\bbl\b'] }]
+
+[[example.listing]]
+name = "weigh"
+function = "weigh"
+source = "c/helper.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "weigh_unknown"
+function = "weigh_unknown"
+source = "c/helper.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['\bcall\b|\bbl\b'] }]
+
+[[example]]
+id = "08-03"
+dir = "ch08/waiting"
+title = "Waiting for another thread"
+idea = "A plain load may happen once, an atomic load happens in every round"
+explorer = [
+    { source = "c/wait.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/wait.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "wait_plain"
+function = "wait_plain"
+source = "c/wait.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "wait_volatile"
+function = "wait_volatile"
+source = "c/wait.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "wait_atomic"
+function = "wait_atomic"
+source = "c/wait.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "twice_plain"
+function = "twice_plain"
+source = "c/wait.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "twice_volatile"
+function = "twice_volatile"
+source = "c/wait.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "08-04"
+dir = "ch08/allocation"
+title = "An allocation that disappears"
+idea = "Memory that never leaves the function needs no allocator"
+explorer = [
+    { source = "c/box.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/box.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "through_heap"
+function = "through_heap"
+source = "c/box.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['malloc', 'free'] }]
+
+[[example.listing]]
+name = "new_box"
+function = "new_box"
+source = "c/box.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['malloc'] }]
+
+[[example.listing]]
+name = "through_heap_rs"
+function = "through_heap_rs"
+source = "rust/box.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "throughPointer_go"
+function = "throughPointer"
+source = "go/box.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['newobject', 'malloc'] }]
+
+[[example.listing]]
+name = "newBox_go"
+function = "newBox"
+source = "go/box.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "08-05"
+dir = "ch08/known-size"
+title = "A size that is known"
+idea = "A constant size turns a library call into two moves"
+explorer = [
+    { source = "c/copy.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/copy.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "copy_16"
+function = "copy_16"
+source = "c/copy.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['memcpy'] }]
+
+[[example.listing]]
+name = "copy_n"
+function = "copy_n"
+source = "c/copy.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['memcpy'] }]
+
+[[example.listing]]
+name = "copy_usually_16"
+function = "copy_usually_16"
+source = "c/copy.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['memcpy'] }]
+
+[[example]]
+id = "08-06"
+dir = "ch08/root"
+title = "A square root with a side effect"
+idea = "sqrtf may set errno, and one option gives that up"
+explorer = [
+    { source = "c/root.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/root.c", compiler = "gcc", flags = "-O2 -fno-math-errno" },
+]
+
+[[example.listing]]
+name = "root"
+function = "root"
+source = "c/root.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['sqrtf'] }]
+
+[[example.listing]]
+name = "root_no_errno"
+function = "root"
+source = "c/root.c"
+flags = "-O2 -fno-math-errno"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['sqrtf'] }]
+
+[[example]]
+id = "09-01"
+dir = "ch09/five-forms"
+title = "One call in five forms"
+idea = "Each form tells the compiler more about the class of the object"
+reference = false
+explorer = [
+    { source = "cpp/forms.cc", compiler = "gcc", flags = "-O2" },
+    { source = "cpp/forms.cc", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "through_base"
+function = "through_base"
+source = "cpp/forms.cc"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "through_open"
+function = "through_open"
+source = "cpp/forms.cc"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "through_final"
+function = "through_final"
+source = "cpp/forms.cc"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['call\s+\[QWORD|call\s+r|jmp\s+\[QWORD|jmp\s+r|\bblr\b|\bbr\b'] }]
+
+[[example.listing]]
+name = "through_name"
+function = "through_name"
+source = "cpp/forms.cc"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['call\s+\[QWORD|call\s+r|jmp\s+\[QWORD|jmp\s+r|\bblr\b|\bbr\b'] }]
+
+[[example.listing]]
+name = "through_object"
+function = "through_object"
+source = "cpp/forms.cc"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['call\s+\[QWORD|call\s+r|jmp\s+\[QWORD|jmp\s+r|\bblr\b|\bbr\b'] }]
+
+[[example]]
+id = "09-02"
+dir = "ch09/table"
+title = "The table of a class"
+idea = "A virtual call loads twice, and the slot follows the order of declaration"
+reference = false
+explorer = [
+    { source = "cpp/table.cc", compiler = "gcc", flags = "-O2" },
+    { source = "cpp/table.cc", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "call_area"
+function = "call_area"
+source = "cpp/table.cc"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "call_edges"
+function = "call_edges"
+source = "cpp/table.cc"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "09-03"
+dir = "ch09/languages"
+title = "Tables in C, Rust and Go"
+idea = "The table pointer sits in the object or beside the pointer to it"
+reference = false
+explorer = [
+    { source = "c/shape.c", compiler = "gcc", flags = "-O2" },
+    { source = "rust/shape.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "shape_area"
+function = "shape_area"
+source = "c/shape.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "area_dyn"
+function = "area_dyn"
+source = "rust/shape.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "area_of_rect"
+function = "area_of_rect"
+source = "rust/shape.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['call\s+\[QWORD|call\s+r|jmp\s+\[QWORD|jmp\s+r|\bblr\b|\bbr\b'] }]
+
+[[example.listing]]
+name = "areaOf_go"
+function = "areaOf"
+source = "go/shape.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "09-04"
+dir = "ch09/closed-set"
+title = "A set of types that is closed"
+idea = "When all types are known, a number replaces the table"
+reference = false
+explorer = [
+    { source = "cpp/closed.cc", compiler = "gcc", flags = "-O2" },
+    { source = "cpp/closed.cc", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "area_variant"
+function = "area_variant"
+source = "cpp/closed.cc"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "total_rects"
+function = "total_rects"
+source = "cpp/closed.cc"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "total_squares"
+function = "total_squares"
+source = "cpp/closed.cc"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "10-01"
+dir = "ch10/two-loads"
+title = "A value that is loaded twice"
+idea = "C must allow the pointers to be equal, Rust forbids it"
+explorer = [
+    { source = "c/add.c", compiler = "gcc", flags = "-O2" },
+    { source = "rust/add.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "add_twice"
+function = "add_twice"
+source = "c/add.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "add_twice_restrict"
+function = "add_twice_restrict"
+source = "c/add.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "add_twice_local"
+function = "add_twice_local"
+source = "c/add.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "add_twice_rs"
+function = "add_twice_rs"
+source = "rust/add.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "10-02"
+dir = "ch10/counter"
+title = "A counter behind a pointer"
+idea = "An int and a float may not be the same object, two ints may"
+explorer = [
+    { source = "c/counter.c", compiler = "gcc", flags = "-O3" },
+    { source = "c/counter.c", compiler = "clang", flags = "-O3" },
+]
+
+[[example.listing]]
+name = "sum_into_int"
+function = "sum_into_int"
+source = "c/counter.c"
+flags = "-O2"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "sum_into_float"
+function = "sum_into_float"
+source = "c/counter.c"
+flags = "-O2"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "same_type"
+function = "same_type"
+source = "c/counter.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "other_type"
+function = "other_type"
+source = "c/counter.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "bytes"
+function = "bytes"
+source = "c/counter.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "other_type_lax"
+function = "other_type"
+source = "c/counter.c"
+flags = "-O2 -fno-strict-aliasing"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "10-03"
+dir = "ch10/overlap"
+title = "The overlap check"
+idea = "The compiler tests at run time whether two arrays overlap"
+explorer = [
+    { source = "c/saxpy.c", compiler = "gcc", flags = "-O3 -march=x86-64-v3" },
+    { source = "c/saxpy.c", compiler = "clang", flags = "-O3 -march=x86-64-v3" },
+]
+
+[[example.listing]]
+name = "saxpy"
+function = "saxpy"
+source = "c/saxpy.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ only = ['x86-64'], has = ['mulps|fmadd\d+ps'] }, { only = ['arm64'], has = ['v\d+\.4s'] }]
+
+[[example.listing]]
+name = "saxpy_restrict"
+function = "saxpy_restrict"
+source = "c/saxpy.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ only = ['x86-64'], has = ['mulps|fmadd\d+ps'] }, { only = ['arm64'], has = ['v\d+\.4s'] }]
+
+[[example.listing]]
+name = "sum_of_seven"
+function = "sum_of_seven"
+source = "c/saxpy.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+
+[[example.listing]]
+name = "scatter"
+function = "scatter"
+source = "c/saxpy.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+
+[[example.listing]]
+name = "saxpy_rs"
+function = "saxpy_rs"
+source = "rust/saxpy.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ only = ['x86-64'], has = ['mulps|fmadd\d+ps'] }, { only = ['arm64'], has = ['v\d+\.4s'] }]
+
+[[example]]
+id = "10-04"
+dir = "ch10/bits"
+title = "The bits of a float"
+idea = "memcpy of four bytes is one move"
+explorer = [
+    { source = "c/bits.c", compiler = "gcc", flags = "-O2" },
+    { source = "cpp/bits.cc", compiler = "clang", flags = "-std=c++20 -O2" },
+]
+
+[[example.listing]]
+name = "bits_memcpy"
+function = "bits_memcpy"
+source = "c/bits.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['(call|jmp|bl?)\s+memcpy'] }]
+
+[[example.listing]]
+name = "bits_union"
+function = "bits_union"
+source = "c/bits.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "bits_cast"
+function = "bits_cast"
+source = "cpp/bits.cc"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['(call|jmp|bl?)\s+memcpy'] }]
+
+[[example]]
+id = "11-01"
+dir = "ch11/offsets"
+title = "Two orders of one struct"
+idea = "The order of the members decides the size, and Rust picks the order itself"
+explorer = [
+    { source = "c/order.c", compiler = "gcc", flags = "-O2" },
+    { source = "rust/order.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "total_by_topic"
+function = "total_by_topic"
+source = "c/order.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "total_by_size"
+function = "total_by_size"
+source = "c/order.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "size_message"
+function = "size_message"
+source = "cpp/base.cc"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "size_tagged"
+function = "size_tagged"
+source = "cpp/base.cc"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "size_free_rs"
+function = "size_free_rs"
+source = "rust/order.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "size_like_c_rs"
+function = "size_like_c_rs"
+source = "rust/order.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "size_option_rs"
+function = "size_option_rs"
+source = "rust/order.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "11-02"
+dir = "ch11/arrays"
+title = "Array of structs, struct of arrays"
+idea = "A loop over one member wants the member in an array of its own"
+explorer = [
+    { source = "c/particles.c", compiler = "gcc", flags = "-O3 -march=x86-64-v3" },
+    { source = "c/particles.c", compiler = "clang", flags = "-O3 -march=x86-64-v3" },
+]
+
+[[example.listing]]
+name = "move_structs"
+function = "move_structs"
+source = "c/particles.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+
+[[example.listing]]
+name = "move_arrays"
+function = "move_arrays"
+source = "c/particles.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ only = ['x86-64'], has = ['ymm'] }, { only = ['arm64'], has = ['v\d+\.4s'] }]
+
+[[example.listing]]
+name = "move_arrays_rs"
+function = "move_arrays_rs"
+source = "rust/particles.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ only = ['x86-64'], has = ['ymm'] }, { only = ['arm64'], has = ['v\d+\.4s'] }]
+
+[[example]]
+id = "11-03"
+dir = "ch11/bit-fields"
+title = "A bit field and a byte"
+idea = "Writing three bits needs a load, a mask and a store"
+explorer = [
+    { source = "c/fields.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/fields.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "set_mode_packed"
+function = "set_mode_packed"
+source = "c/fields.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "set_mode_plain"
+function = "set_mode_plain"
+source = "c/fields.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "count_packed"
+function = "count_packed"
+source = "c/fields.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "count_plain"
+function = "count_plain"
+source = "c/fields.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "11-04"
+dir = "ch11/bytes"
+title = "Four bytes become one load"
+idea = "The portable way to read a number costs nothing"
+explorer = [
+    { source = "c/bytes.c", compiler = "gcc", flags = "-O2" },
+    { source = "rust/bytes.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "read_little"
+function = "read_little"
+source = "c/bytes.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "read_big"
+function = "read_big"
+source = "c/bytes.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ only = ['x86-64'], has = ['bswap|movbe'] }, { only = ['arm64'], has = ['rev'] }]
+
+[[example.listing]]
+name = "read_little_rs"
+function = "read_little_rs"
+source = "rust/bytes.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "readLittle_go"
+function = "readLittle"
+source = "go/bytes.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "12-01"
+dir = "ch12/search"
+title = "Four searches"
+idea = "Counting has no exit and becomes vector code. A search without branches never guesses wrong"
+explorer = [
+    { source = "c/search.c", compiler = "gcc", flags = "-O3 -march=x86-64-v3" },
+    { source = "c/search.c", compiler = "clang", flags = "-O3 -march=x86-64-v3" },
+]
+
+[[example.listing]]
+name = "linear_exit"
+function = "linear_exit"
+source = "c/search.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+
+[[example.listing]]
+name = "linear_count"
+function = "linear_count"
+source = "c/search.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+expect = [{ only = ['x86-64'], has = ['ymm'] }, { only = ['arm64'], has = ['v\d+\.4s'] }]
+
+[[example.listing]]
+name = "binary_branch"
+function = "binary_branch"
+source = "c/search.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+
+[[example.listing]]
+name = "binary_steps"
+function = "binary_steps"
+source = "c/search.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64-v3", "arm64"]
+
+[[example.listing]]
+name = "binary_branch_O2"
+function = "binary_branch"
+source = "c/search.c"
+flags = "-O2"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "binary_steps_O2"
+function = "binary_steps"
+source = "c/search.c"
+flags = "-O2"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "search_rs"
+function = "search_rs"
+source = "rust/search.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "12-02"
+dir = "ch12/recursion"
+title = "Recursion that becomes a loop"
+idea = "A single recursive call turns into a loop. Two of them stay exponential"
+explorer = [
+    { source = "c/recursion.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/recursion.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "factorial"
+function = "factorial"
+source = "c/recursion.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "factorial_tail"
+function = "factorial_tail"
+source = "c/recursion.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "fibonacci"
+function = "fibonacci"
+source = "c/recursion.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "fibonacci_loop"
+function = "fibonacci_loop"
+source = "c/recursion.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "fibonacci_rs"
+function = "fibonacci_rs"
+source = "rust/recursion.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "12-03"
+dir = "ch12/formula"
+title = "A loop that becomes a formula"
+idea = "Clang replaces some loops by arithmetic, and only for sums it can write down"
+explorer = [
+    { source = "c/formula.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/formula.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "sum_of_squares"
+function = "sum_of_squares"
+source = "c/formula.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "multiples"
+function = "multiples"
+source = "c/formula.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "multiples_divide"
+function = "multiples_divide"
+source = "c/formula.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "13-01"
+dir = "ch13/levels"
+title = "One loop at four levels"
+idea = "The level sets how much code a vector loop may cost"
+explorer = [
+    { source = "c/levels.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/levels.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "add_to_O1"
+function = "add_to"
+source = "c/levels.c"
+flags = "-O1"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "add_to_O2"
+function = "add_to"
+source = "c/levels.c"
+flags = "-O2"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "add_to_O3"
+function = "add_to"
+source = "c/levels.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "add_to_Os"
+function = "add_to"
+source = "c/levels.c"
+flags = "-Os"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "add_1024"
+function = "add_1024"
+source = "c/levels.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "by_flag_O2"
+function = "by_flag"
+source = "c/levels.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "by_flag_O3"
+function = "by_flag"
+source = "c/levels.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "13-02"
+dir = "ch13/index"
+title = "The type of an index"
+idea = "An unsigned index may wrap in the middle of the loop"
+explorer = [
+    { source = "c/index.c", compiler = "gcc", flags = "-O3" },
+    { source = "c/index.c", compiler = "clang", flags = "-O3" },
+]
+
+[[example.listing]]
+name = "sum_int"
+function = "sum_int"
+source = "c/index.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "sum_unsigned"
+function = "sum_unsigned"
+source = "c/index.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "sum_size"
+function = "sum_size"
+source = "c/index.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "sum_int_O2"
+function = "sum_int"
+source = "c/index.c"
+flags = "-O2 -fno-tree-vectorize"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "sum_unsigned_O2"
+function = "sum_unsigned"
+source = "c/index.c"
+flags = "-O2 -fno-tree-vectorize"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "sum_size_O2"
+function = "sum_size"
+source = "c/index.c"
+flags = "-O2 -fno-tree-vectorize"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "13-03"
+dir = "ch13/attributes"
+title = "Facts that the source does not show"
+idea = "pure removes a call, a promise removes the tail, cold moves a path away"
+explorer = [
+    { source = "c/attributes.c", compiler = "gcc", flags = "-O3" },
+    { source = "c/attributes.c", compiler = "clang", flags = "-O3" },
+]
+
+[[example.listing]]
+name = "twice"
+function = "twice"
+source = "c/attributes.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "twice_pure"
+function = "twice_pure"
+source = "c/attributes.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "sum_any"
+function = "sum_any"
+source = "c/attributes.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "sum_of_eights"
+function = "sum_of_eights"
+source = "c/attributes.c"
+flags = "-O3"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "checked_total"
+function = "checked_total"
+source = "c/attributes.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "checked_total_cold"
+function = "checked_total_cold"
+source = "c/attributes.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "13-04"
+dir = "ch13/machine"
+title = "A small interpreter"
+idea = "One program for link-time and profile-guided optimization, in C, Rust and Go"
+explorer = [
+    { source = "whole/together.c", compiler = "gcc", flags = "-O2" },
+    { source = "whole/together.c", compiler = "gcc", flags = "-O2 -fno-if-conversion" },
+    { source = "rust/machine.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "checked_add"
+function = "checked_add"
+source = "c/checked.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "checked_triple"
+function = "checked_triple"
+source = "c/checked.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "run_apart"
+function = "run"
+source = "c/machine.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "run_together"
+function = "run"
+source = "whole/together.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "14-01"
+dir = "ch14/tiles"
+title = "A loop nest for Polly"
+idea = "Polly reorders and tiles a matrix product that the ordinary passes leave in place"
+explorer = [
+    { source = "c/multiply.c", compiler = "clang", flags = "-O3" },
+    { source = "c/multiply.c", compiler = "clang", flags = "-O3 -mllvm -polly" },
+]
+
+[[example.listing]]
+name = "multiply"
+function = "multiply"
+source = "c/multiply.c"
+flags = "-O3"
+compilers = ["clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "15-01"
+dir = "ch15/power"
+title = "A power with a known exponent"
+idea = "After inlining, a loop with a constant number of rounds disappears"
+explorer = [
+    { source = "c/power.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/power.c", compiler = "clang", flags = "-O2" },
+    { source = "rust/power.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "cube"
+function = "cube"
+source = "c/power.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['(?m)^\.L.*:$'] }]
+
+[[example.listing]]
+name = "cube_apart"
+function = "cube_apart"
+source = "c/power.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "cube_rs"
+function = "cube_rs"
+source = "rust/power.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "cube_go"
+function = "cube"
+source = "go/power.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "15-02"
+dir = "ch15/blend"
+title = "A small function in a loop"
+idea = "The inlined body becomes vector code, and a call would stay one by one"
+explorer = [
+    { source = "c/blend.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/blend.c", compiler = "clang", flags = "-O2" },
+    { source = "rust/blend.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "row"
+function = "row"
+source = "c/blend.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ only = ["x86-64"], has = ['paddd'] }]
+
+[[example.listing]]
+name = "row_apart"
+function = "row_apart"
+source = "c/blend.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['\b(call|bl)\b'] }]
+
+[[example.listing]]
+name = "row_rs"
+function = "row_rs"
+source = "rust/blend.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "15-03"
+dir = "ch15/clones"
+title = "Functions with a suffix"
+idea = "noinline keeps the call, and the function behind it may still change"
+explorer = [
+    { source = "c/clones.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/clones.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "volume"
+function = "volume"
+source = "c/clones.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "two_files"
+function = "two_files"
+source = "c/clones.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "15-04"
+dir = "ch15/sort"
+title = "Four ways to pass a comparison"
+idea = "The type of a lambda names one function, and the type of a pointer does not"
+explorer = [
+    { source = "cpp/sort.cc", compiler = "gcc", flags = "-O2" },
+    { source = "rust/sort.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example]]
+id = "15-05"
+dir = "ch15/sites"
+title = "One body or a thousand"
+idea = "A thousand copies cost size, and in a straight line no time"
+explorer = [
+    { source = "c/sites.c", compiler = "gcc", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "mix_shared"
+function = "mix_shared"
+source = "c/sites.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "16-01"
+dir = "ch16/idioms"
+title = "Loops that become a call"
+idea = "A loop that writes the same byte everywhere is a call to memset"
+explorer = [
+    { source = "c/idioms.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/idioms.c", compiler = "clang", flags = "-O2" },
+    { source = "rust/idioms.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "clear"
+function = "clear"
+source = "c/idioms.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['memset'] }]
+
+[[example.listing]]
+name = "ones"
+function = "ones"
+source = "c/idioms.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['memset'] }]
+
+[[example.listing]]
+name = "move_down"
+function = "move_down"
+source = "c/idioms.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['memmove'] }]
+
+[[example.listing]]
+name = "length"
+function = "length"
+source = "c/idioms.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['strlen'] }]
+
+[[example.listing]]
+name = "clear_rs"
+function = "clear_rs"
+source = "rust/idioms.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['memset'] }]
+
+[[example.listing]]
+name = "clear_range"
+function = "clearRange"
+source = "go/idioms.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['memclr'] }]
+
+[[example.listing]]
+name = "clear_count"
+function = "clearCount"
+source = "go/idioms.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['memclr'] }]
+
+[[example]]
+id = "16-02"
+dir = "ch16/invariant"
+title = "A division that stays in the loop"
+idea = "The compiler moves a product out of a loop, and it may not move a quotient"
+explorer = [
+    { source = "c/invariant.c", compiler = "gcc", flags = "-O2 -fno-tree-vectorize" },
+    { source = "c/invariant.c", compiler = "clang", flags = "-O2 -fno-vectorize -fno-unroll-loops" },
+]
+
+[[example.listing]]
+name = "with_product"
+function = "with_product"
+source = "c/invariant.c"
+flags_gcc = "-O2 -fno-tree-vectorize"
+flags_clang = "-O2 -fno-vectorize -fno-unroll-loops"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "with_quotient"
+function = "with_quotient"
+source = "c/invariant.c"
+flags_gcc = "-O2 -fno-tree-vectorize"
+flags_clang = "-O2 -fno-vectorize -fno-unroll-loops"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['div'] }]
+
+[[example]]
+id = "16-03"
+dir = "ch16/induction"
+title = "A counter that becomes an address"
+idea = "A product with the counter becomes an addition, and the counter disappears"
+explorer = [
+    { source = "c/induction.c", compiler = "gcc", flags = "-O2 -fno-tree-vectorize" },
+    { source = "c/induction.c", compiler = "clang", flags = "-O2 -fno-vectorize -fno-unroll-loops" },
+]
+
+[[example.listing]]
+name = "table"
+function = "table"
+source = "c/induction.c"
+flags_gcc = "-O2 -fno-tree-vectorize"
+flags_clang = "-O2 -fno-vectorize -fno-unroll-loops"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['mul'] }]
+
+[[example.listing]]
+name = "sum_index"
+function = "sum_index"
+source = "c/induction.c"
+flags = "-O1"
+compilers = ["gcc"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "sum_pointer"
+function = "sum_pointer"
+source = "c/induction.c"
+flags = "-O1"
+compilers = ["gcc"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "16-04"
+dir = "ch16/unroll"
+title = "Four rounds in one"
+idea = "Writing out rounds helps when they are independent and short"
+explorer = [
+    { source = "c/unroll.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/unroll.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "translate"
+function = "translate"
+source = "c/unroll.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "translate_four"
+function = "translate_four"
+source = "c/unroll.c"
+compilers = ["gcc"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "translate_8"
+function = "translate_8"
+source = "c/unroll.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "hash"
+function = "hash"
+source = "c/unroll.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "16-05"
+dir = "ch16/crc"
+title = "A checksum without its inner loop"
+idea = "Two compilers recognise a CRC and compute its table while compiling"
+explorer = [
+    { source = "c/crc.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/crc.c", compiler = "clang", flags = "-O2" },
+    { source = "rust/crc.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "crc_if"
+function = "crc_if"
+source = "c/crc.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "crc_rs"
+function = "crc_rs"
+source = "rust/crc.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "17-01"
+dir = "ch17/keep"
+title = "Keep the positive numbers"
+idea = "A jump that depends on random data costs more than the work it avoids"
+explorer = [
+    { source = "c/keep.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/keep.c", compiler = "clang", flags = "-O2" },
+    { source = "rust/keep.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "keep_if"
+function = "keep_if"
+source = "c/keep.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "keep_always"
+function = "keep_always"
+source = "c/keep.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "17-02"
+dir = "ch17/pick"
+title = "Three choices"
+idea = "A selection needs both values, and a load may not happen early"
+explorer = [
+    { source = "c/pick.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/pick.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "larger"
+function = "larger"
+source = "c/pick.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['cmov|csel'] }]
+
+[[example.listing]]
+name = "either"
+function = "either"
+source = "c/pick.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ has = ['cmov|csel'] }]
+
+[[example.listing]]
+name = "value_or"
+function = "value_or"
+source = "c/pick.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [{ hasnt = ['cmov|csel'] }]
+
+[[example]]
+id = "17-03"
+dir = "ch17/days"
+title = "The days of a month"
+idea = "A switch with constant results becomes a table or a test of bits"
+explorer = [
+    { source = "c/days.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/days.c", compiler = "clang", flags = "-O2" },
+    { source = "rust/days.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "days"
+function = "days"
+source = "c/days.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "is_space"
+function = "is_space"
+source = "c/days.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "days_rs"
+function = "days_rs"
+source = "rust/days.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "days_go"
+function = "days"
+source = "go/days.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "17-04"
+dir = "ch17/step"
+title = "A jump through a table"
+idea = "A switch with many cases jumps to an address from an array"
+explorer = [
+    { source = "c/step.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/step.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "step"
+function = "step"
+source = "c/step.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "step_trusting"
+function = "step_trusting"
+source = "c/step.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "17-05"
+dir = "ch17/swap"
+title = "A swap that must not tell"
+idea = "A compiler may turn a mask into a jump on the secret bit"
+explorer = [
+    { source = "c/swap.c", compiler = "clang", flags = "-O2" },
+    { source = "c/swap.c", compiler = "gcc", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "swap_mask"
+function = "swap_mask"
+source = "c/swap.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "swap_hidden"
+function = "swap_hidden"
+source = "c/swap.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "18-01"
+dir = "ch18/overflow"
+title = "A test for overflow that disappears"
+idea = "A signed sum that does not fit has no meaning, so a test for it is always false"
+explorer = [
+    { source = "c/overflow.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/overflow.c", compiler = "clang", flags = "-O2" },
+    { source = "rust/overflow.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "is_last"
+function = "is_last"
+source = "c/overflow.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [
+    { hasnt = ['\bcmp\b'] },
+]
+
+[[example.listing]]
+name = "fits"
+function = "fits"
+source = "c/overflow.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "fits_builtin"
+function = "fits_builtin"
+source = "c/overflow.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "is_last_rs"
+function = "is_last_rs"
+source = "rust/overflow.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+expect = [
+    { has = ['\bcmp\b'] },
+]
+
+[[example.listing]]
+name = "fits_rs"
+function = "fits_rs"
+source = "rust/overflow.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "is_last_go"
+function = "isLast"
+source = "go/overflow.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "18-02"
+dir = "ch18/late"
+title = "A test that comes too late"
+idea = "After an access the compiler knows that the pointer was good"
+explorer = [
+    { source = "c/late.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/late.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "age"
+function = "age"
+source = "c/late.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [
+    { only = ["gcc"], hasnt = ['\b(test|cbz)\b'] },
+    { only = ["clang"], has = ['\b(test|cbz)\b'] },
+]
+
+[[example.listing]]
+name = "share"
+function = "share"
+source = "c/late.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "18-03"
+dir = "ch18/bounds"
+title = "One round too many"
+idea = "If the last round would leave the array, the loop must have ended before"
+explorer = [
+    { source = "c/bounds.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/bounds.c", compiler = "clang", flags = "-O2" },
+    { source = "rust/bounds.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "contains"
+function = "contains"
+source = "c/bounds.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "contains_rs"
+function = "contains_rs"
+source = "rust/bounds.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+expect = [
+    { has = ["panic"] },
+]
+
+[[example]]
+id = "18-04"
+dir = "ch18/shift"
+title = "A shift by 32"
+idea = "Processors differ, so C leaves the result open, and other languages choose one"
+explorer = [
+    { source = "c/shift.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/shift.c", compiler = "clang", flags = "-O2" },
+    { source = "rust/shift.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "bit"
+function = "bit"
+source = "c/shift.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "bit_32"
+function = "bit_32"
+source = "c/shift.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "bit_rs"
+function = "bit_rs"
+source = "rust/shift.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "bit_go"
+function = "bit"
+source = "go/shift.go"
+flags = ""
+compilers = ["go"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "18-05"
+dir = "ch18/handler"
+title = "A function that nobody called"
+idea = "A pointer that is null or one address must be that address"
+explorer = [
+    { source = "c/handler.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/handler.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "run"
+function = "run"
+source = "c/handler.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [
+    { only = ["clang"], has = ["puts"] },
+    { only = ["gcc"], has = ['jmp.*action|br\s+x16'] },
+]
+
+[[example.listing]]
+name = "allow_erase"
+function = "allow_erase"
+source = "c/handler.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "19-01"
+dir = "ch19/sum"
+title = "A sum that corrects itself"
+idea = "On paper the correction is 0, and an option allows the rules of paper"
+explorer = [
+    { source = "c/sum.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/sum.c", compiler = "clang", flags = "-O2" },
+    { source = "rust/sum.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "sum_kahan"
+function = "sum_kahan"
+source = "c/sum.c"
+flags = "-O2 -fno-unroll-loops"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "sum_kahan_paper"
+function = "sum_kahan"
+source = "c/sum.c"
+flags = "-O2 -fassociative-math -fno-signed-zeros -fno-trapping-math -fno-unroll-loops"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "sum_algebraic_rs"
+function = "sum_algebraic_rs"
+source = "rust/sum.rs"
+flags = "-O"
+compilers = ["rustc"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "19-02"
+dir = "ch19/missing"
+title = "A number that is not there"
+idea = "An option says that NaN never occurs, so the test for it returns 0"
+explorer = [
+    { source = "c/missing.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/missing.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "is_missing"
+function = "is_missing"
+source = "c/missing.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "is_missing_finite"
+function = "is_missing"
+source = "c/missing.c"
+flags = "-O2 -ffinite-math-only"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+expect = [
+    { hasnt = ['cmp|comi'] },
+]
+
+[[example]]
+id = "19-03"
+dir = "ch19/zero"
+title = "Adding zero"
+idea = "x + 0.0 changes one number, and a division by zero sets a flag"
+explorer = [
+    { source = "c/zero.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/zero.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "tidy"
+function = "tidy"
+source = "c/zero.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "tidy_unsigned"
+function = "tidy"
+source = "c/zero.c"
+flags = "-O2 -fno-signed-zeros"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "infinite"
+function = "infinite"
+source = "c/zero.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "infinite_quiet"
+function = "infinite"
+source = "c/zero.c"
+flags = "-O2 -fno-trapping-math"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "19-04"
+dir = "ch19/divide"
+title = "Multiplying by the reciprocal"
+idea = "A third cannot be stored exactly, so the product may differ in the last digit"
+explorer = [
+    { source = "c/divide.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/divide.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "third"
+function = "third"
+source = "c/divide.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "third_reciprocal"
+function = "third"
+source = "c/divide.c"
+flags = "-O2 -freciprocal-math"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "scale_reciprocal"
+function = "scale"
+source = "c/divide.c"
+flags = "-O2 -freciprocal-math -fno-vectorize -fno-unroll-loops"
+compilers = ["clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "scale_parts"
+function = "scale"
+source = "c/divide.c"
+flags = "-O2 -fassociative-math -fno-signed-zeros -fno-trapping-math -freciprocal-math -fno-tree-vectorize"
+compilers = ["gcc"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "scale_unsafe"
+function = "scale"
+source = "c/divide.c"
+flags = "-O2 -funsafe-math-optimizations -fno-tree-vectorize"
+compilers = ["gcc"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "19-05"
+dir = "ch19/largest"
+title = "The largest number"
+idea = "NaN and the two zeros keep a loop scalar"
+explorer = [
+    { source = "c/largest.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/largest.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example.listing]]
+name = "largest"
+function = "largest"
+source = "c/largest.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example.listing]]
+name = "largest_free"
+function = "largest"
+source = "c/largest.c"
+flags = "-O3 -ffinite-math-only -fno-signed-zeros"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "20-01"
+dir = "ch20/total"
+title = "One column of a table"
+idea = "A call that looks for the end of the text makes the loop quadratic"
+explorer = [
+    { source = "c/total.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/total.c", compiler = "clang", flags = "-O2" },
+    { source = "rust/total.rs", compiler = "rustc", flags = "-O" },
+]
+
+[[example.listing]]
+name = "total_digits"
+function = "total_digits"
+source = "c/total.c"
+compilers = ["gcc", "clang"]
+targets = ["x86-64", "arm64"]
+
+[[example]]
+id = "20-02"
+dir = "ch20/words"
+title = "Eight characters at once"
+idea = "Without wrong guesses a chain of loads is left, and a second chain runs beside it"
+explorer = [
+    { source = "c/words.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/words.c", compiler = "clang", flags = "-O2" },
+]
+
+[[example]]
+id = "20-03"
+dir = "ch20/checked"
+title = "Fast for the usual line"
+idea = "Checks that never fail cost almost nothing"
+explorer = [
+    { source = "c/checked.c", compiler = "gcc", flags = "-O2" },
+    { source = "c/checked.c", compiler = "clang", flags = "-O2" },
+]
+
+# Exercises. forbid: what the answer may not contain. asm_forbid: what its
+# assembly at -O2 may not contain.
+
+[[exercise]]
+id = "04-1"
+dir = "ch04/exercises/1-remainder"
+solution = "ch04/solutions/1-remainder"
+title = "A remainder without a division"
+forbid = ['[/%]', '\b(if|for|while|goto)\b', '\?']
+
+[[exercise]]
+id = "04-2"
+dir = "ch04/exercises/2-midpoint"
+solution = "ch04/solutions/2-midpoint"
+title = "A midpoint without a correction"
+asm_forbid = ['.*\b31\b.*']
+
+[[exercise]]
+id = "04-3"
+dir = "ch04/exercises/3-divide-by-7"
+solution = "ch04/solutions/3-divide-by-7"
+title = "The divisor 7"
+forbid = ['[/%]', '__int128', '_BitInt']
+
+[[exercise]]
+id = "04-4"
+dir = "ch04/exercises/4-smallest-shift"
+solution = "ch04/solutions/4-smallest-shift"
+title = "The smallest shift"
+
+# Programs whose output the text shows. exit lists exit codes that are
+# expected besides 0.
+
+[[program]]
+dir = "ch04/programs"
+output = "ch04/shifts.txt"
+commands = ["gcc -O2 -o shifts shifts.c", "./shifts"]
+
+[[program]]
+dir = "ch04/programs"
+output = "ch04/odd.txt"
+commands = ["gcc -O2 -o odd odd.c", "./odd"]
+
+[[program]]
+dir = "ch04/programs"
+output = "ch04/reciprocal.txt"
+commands = ["gcc -O2 -o reciprocal reciprocal.c", "./reciprocal"]
+
+[[program]]
+dir = "ch04/programs"
+output = "ch04/fused.txt"
+commands = ["gcc -O2 -ffp-contract=off -o fused fused.c -lm", "./fused"]
+
+[[program]]
+dir = "ch04/programs"
+output = "ch04/overflow.txt"
+commands = [
+    "gcc -O0 -o plain overflow.c && ./plain 2000000000",
+    "gcc -O2 -o optimised overflow.c && ./optimised 2000000000",
+    "gcc -fsanitize=undefined -o checked overflow.c && ./checked 2000000000",
+]
+
+# Measurements. They run by hand or when their files change, and the results
+# are committed under results/chNN/<machine>/.
+
+[[measure]]
+dir = "ch04"
+output = "ch04/divide.txt"
+commands = [
+    "gcc -O2 -fno-tree-vectorize -o divide measure/divide.c measure/loops.c",
+    "./divide",
+]
+
+# Chapter 1
+
+[[exercise]]
+id = "01-1"
+dir = "ch01/exercises/1-find-the-pass"
+solution = "ch01/solutions/1-find-the-pass"
+title = "Find the pass"
+check = "check.sh"
+
+[[exercise]]
+id = "01-2"
+dir = "ch01/exercises/2-closed-form"
+solution = "ch01/solutions/2-closed-form"
+title = "A sum without a loop"
+asm_forbid = ['(?m)^\.L(?!F|cfi|anchor|func)\S*:']
+
+[[exercise]]
+id = "01-3"
+dir = "ch01/exercises/3-below"
+solution = "ch01/solutions/3-below"
+title = "A comparison that warns"
+
+[[program]]
+dir = "ch01/sum-to-n"
+output = "ch01/tokens.txt"
+commands = ["clang -fsyntax-only -Xclang -dump-tokens c/sum.c 2>&1 | cut -c1-31 | head -12"]
+
+[[program]]
+dir = "ch01/sum-to-n"
+output = "ch01/ast.txt"
+commands = ["clang -fsyntax-only -Xclang -ast-dump c/sum.c | sed -n '/sum_to/,$p' | sed -E 's/ 0x[0-9a-f]+//g'"]
+
+[[program]]
+dir = "ch01/sum-to-n"
+output = "ch01/ir-before.txt"
+machines = ["x86_64"]
+commands = ["clang -O2 -Xclang -disable-llvm-passes -emit-llvm -S -o - c/sum.c | sed -n '/^define/,/^}/p'"]
+
+[[program]]
+dir = "ch01/sum-to-n"
+output = "ch01/passes.txt"
+machines = ["x86_64"]
+commands = ["clang -O2 -S -o /dev/null c/sum.c -mllvm -print-changed=quiet 2>&1 | sed -n 's/^[*]* IR Dump After \\([A-Za-z]*Pass\\) .*/\\1/p'"]
+
+[[program]]
+dir = "ch01/sum-to-n"
+output = "ch01/changes.txt"
+machines = ["x86_64"]
+commands = ["clang -O2 -S -o /dev/null c/sum.c -mllvm -print-changed=quiet -mllvm -filter-print-funcs=sum_to 2>&1 | sed '/X86 DAG/,$d'"]
+
+[[program]]
+dir = "ch01/sum-to-n"
+output = "ch01/ir-after.txt"
+machines = ["x86_64"]
+commands = ["clang -O2 -emit-llvm -S -o - c/sum.c | sed -n '/^define/,/^}/p'"]
+
+[[program]]
+dir = "ch01/sum-to-n"
+output = "ch01/ir-rust.txt"
+machines = ["x86_64"]
+commands = ["rustc --crate-type=lib -O --emit=llvm-ir -o - rust/sum.rs | sed -n '/^define/,/^}/p'"]
+
+[[program]]
+dir = "ch01/sum-to-n"
+output = "ch01/gimple.txt"
+machines = ["x86_64"]
+commands = ["gcc -O2 -c -o /dev/null -fdump-tree-optimized=/dev/stdout c/sum.c"]
+
+[[program]]
+dir = "ch01/sum-to-n"
+output = "ch01/object.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O2 -c program/main.c c/sum.c",
+    "nm main.o",
+    "nm sum.o",
+    "objdump -dr -M intel --no-show-raw-insn main.o | grep -B1 -A2 sum_to",
+]
+
+[[program]]
+dir = "ch01/sum-to-n"
+output = "ch01/link.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O2 -o sum program/main.c c/sum.c",
+    "nm sum | grep -E ' (main|sum_to|printf.*)$'",
+    "objdump -d -M intel sum | grep -A1 'call.*sum_to'",
+    "ldd sum | sed 's/ (0x.*//'",
+    "./sum 100",
+]
+
+[[program]]
+dir = "ch01/sum-to-n"
+output = "ch01/undefined.txt"
+machines = ["x86_64"]
+exit = [1]
+commands = ["gcc -O2 -o sum program/main.c 2>&1 | sed -E 's#/tmp/cc[A-Za-z0-9]+#main#; s#^.*/ld:#ld:#'"]
+
+[[program]]
+dir = "ch01/programs"
+output = "ch01/warn-gcc.txt"
+commands = ["gcc -std=c17 -Wall -c warn.c"]
+
+[[program]]
+dir = "ch01/programs"
+output = "ch01/warn-clang.txt"
+commands = ["clang -std=c17 -Wall -c warn.c"]
+
+[[program]]
+dir = "ch01/programs"
+output = "ch01/late.txt"
+commands = ["gcc -std=c17 -Wall -O0 -c late.c", "gcc -std=c17 -Wall -O2 -c late.c", "clang -std=c17 -Wall -c late.c"]
+
+[[program]]
+dir = "ch01/programs"
+output = "ch01/mismatch.txt"
+commands = [
+    "gcc -Wall -Wextra -O2 -o total print_total.c total.c",
+    "./total",
+    "gcc -Wall -Wextra -O2 -flto -o total print_total.c total.c",
+]
+
+[[measure]]
+dir = "ch01"
+output = "ch01/sum.txt"
+commands = [
+    "gcc -O2 -o gcc-sum measure/sum.c sum-to-n/c/sum.c",
+    "./gcc-sum",
+    "clang -O2 -o clang-sum measure/sum.c sum-to-n/c/sum.c",
+    "./clang-sum",
+]
+
+# Chapter 2
+
+[[exercise]]
+id = "02-1"
+dir = "ch02/exercises/1-short-listing"
+solution = "ch02/solutions/1-short-listing"
+title = "The function behind a short listing"
+
+[[exercise]]
+id = "02-2"
+dir = "ch02/exercises/2-loop-listing"
+solution = "ch02/solutions/2-loop-listing"
+title = "The function behind a loop"
+
+[[exercise]]
+id = "02-3"
+dir = "ch02/exercises/3-tail-call"
+solution = "ch02/solutions/3-tail-call"
+title = "A recursion without calls"
+asm_forbid = ['\b(call|bl)\b']
+
+[[program]]
+dir = "ch02/programs"
+output = "ch02/clobber.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O0 -o plain clobber.c && ./plain",
+    "gcc -O2 -o optimised clobber.c && ./optimised",
+    "gcc -O2 -o fixed fixed.c && ./fixed",
+]
+
+[[program]]
+dir = "ch02/programs"
+output = "ch02/clobber-listing.txt"
+machines = ["x86_64"]
+commands = ["gcc -O2 -c clobber.c && objdump -d -M intel --no-show-raw-insn --disassemble=add_one_to_first clobber.o | tail -n +7"]
+
+[[program]]
+dir = "ch02/programs"
+output = "ch02/dangling.txt"
+commands = [
+    "gcc -O2 -c dangling.c",
+    "clang -O2 -c dangling.c",
+    "gcc -O0 -w -g -fsanitize=address -o checked dangling.c && ./checked 2>&1 | grep -E 'ERROR|READ|SUMMARY' | sed -E 's/0x[0-9a-f]+/ADDRESS/g; s/==[0-9]+==//; s#/tmp.*/work/##'",
+]
+
+[[program]]
+dir = "ch02/programs"
+output = "ch02/deep.txt"
+commands = [
+    "gcc -O0 -o plain deep.c && ./plain 10000000; echo exit $?",
+    "gcc -O2 -o optimised deep.c && ./optimised 10000000; echo exit $?",
+    "gcc -O0 -o must must.c && ./must 10000000; echo exit $?",
+]
+
+# Chapter 3
+
+[[exercise]]
+id = "03-1"
+dir = "ch03/exercises/1-unused-result"
+solution = "ch03/solutions/1-unused-result"
+title = "A result that nobody reads"
+forbid = ['\bvolatile\s+(unsigned|int)', '\breturn\b']
+asm_require = ['mul|madd|mla']
+
+[[exercise]]
+id = "03-2"
+dir = "ch03/exercises/2-known-input"
+solution = "ch03/solutions/2-known-input"
+title = "An input that the compiler knows"
+asm_require = ['mul|madd']
+
+[[exercise]]
+id = "03-3"
+dir = "ch03/exercises/3-median"
+solution = "ch03/solutions/3-median"
+title = "The middle value"
+
+[[program]]
+dir = "ch03/programs"
+output = "ch03/known.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O2 -S -masm=intel -o - known.c | tr -d '\"' | sed -n '/^benchmark:/,/ret/p' | grep -vE '^(\t*\\.(cfi|p2)|#)'",
+    "clang -O2 -S -masm=intel -o - known.c | sed -n '/^benchmark:/,/ret/p' | grep -vE '^(\t*\\.(cfi|p2)|#)'",
+]
+
+[[program]]
+dir = "ch03"
+output = "ch03/mca.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -std=gnu17 -O2 -S -masm=intel -o mca.s programs/mca.c",
+    "llvm-mca -mcpu=icelake-server mca.s | grep -E 'Region|^Instructions|^Total Cycles|^Block'",
+    "llvm-mca -mcpu=icelake-server -bottleneck-analysis mca.s | grep -E 'Region|Resource Pressure  |Data Dep'",
+]
+
+[[measure]]
+dir = "ch03"
+output = "ch03/poly.txt"
+commands = [
+    "gcc -std=gnu17 -ffp-contract=off -O2 -o poly measure/poly.c fewer-instructions/c/poly.c",
+    "./poly",
+]
+
+[[measure]]
+dir = "ch03"
+output = "ch03/noise.txt"
+commands = ["gcc -O2 -o noise measure/noise.c", "./noise"]
+
+[[measure]]
+dir = "ch03"
+output = "ch03/noise-empty.txt"
+commands = ["gcc -O2 -DEMPTY -o noise measure/noise.c", "./noise | head -2"]
+
+[[measure]]
+dir = "ch03"
+output = "ch03/count.txt"
+commands = [
+    "gcc -std=c17 -O2 -o count programs/count.c fewer-instructions/c/poly.c",
+    "for n in 1000000 2000000; do for f in horner estrin; do echo $f $n; valgrind --tool=cachegrind --cachegrind-out-file=/dev/null ./count $f $n 2>&1 | sed -n 's/^==.*== I/I/p'; done; done",
+]
+
+# Chapter 5
+
+[[exercise]]
+id = "05-1"
+dir = "ch05/exercises/1-count-behind-pointer"
+solution = "ch05/solutions/1-count-behind-pointer"
+title = "A count behind a pointer"
+flags = "-O3"
+asm_require = ['xmm|v\d+\.4s']
+
+[[exercise]]
+id = "05-2"
+dir = "ch05/exercises/2-maybe-store"
+solution = "ch05/solutions/2-maybe-store"
+title = "A store that may not happen"
+flags = "-O3"
+asm_require = ['xmm|v\d+\.4s']
+
+[[exercise]]
+id = "05-3"
+dir = "ch05/exercises/3-float-order"
+solution = "ch05/solutions/3-float-order"
+title = "A sum with a fixed order"
+flags = "-O3"
+asm_require = ['mulps|v\d+\.4s']
+
+[[exercise]]
+id = "05-4"
+dir = "ch05/exercises/4-grey"
+solution = "ch05/solutions/4-grey"
+title = "The end of the row"
+
+[[program]]
+dir = "ch05/two-sums"
+output = "ch05/missed.txt"
+machines = ["x86_64"]
+commands = [
+    "clang -O3 -march=x86-64-v3 -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize -Wno-unknown-pragmas -c c/sum.c",
+    "gcc -O3 -march=x86-64-v3 -fopt-info-vec -c c/sum.c",
+]
+
+[[program]]
+dir = "ch05/distance"
+output = "ch05/distance.txt"
+machines = ["x86_64"]
+commands = ["clang -O3 -march=x86-64-v3 -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize -c c/distance.c"]
+
+[[program]]
+dir = "ch05/programs"
+output = "ch05/order.txt"
+commands = ["gcc -O2 -o order order.c", "./order"]
+
+[[program]]
+dir = "ch05/programs"
+output = "ch05/promise.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O2 -o p promise.c && ./p",
+    "gcc -O3 -fopenmp-simd -o p promise.c && ./p",
+    "clang -O2 -fopenmp-simd -Wno-pass-failed -o p promise.c && ./p",
+]
+
+[[program]]
+dir = "ch05/programs"
+output = "ch05/past-end.txt"
+commands = [
+    "gcc -O2 -o plain past_end.c && ./plain",
+    "gcc -O1 -g -fsanitize=address -o checked past_end.c && ./checked 2>&1 | grep -E 'ERROR|READ|located|SUMMARY' | sed -E 's/0x[0-9a-f]+/ADDRESS/g; s/==[0-9]+==//; s#/tmp.*/work/##'",
+]
+
+[[program]]
+dir = "ch05/programs"
+output = "ch05/aligned.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O2 -o plain aligned.c && ./plain; echo exit $?",
+    "gcc -O1 -g -fsanitize=alignment -o checked aligned.c && ./checked 2>&1 | grep -E 'error' | sed -E 's/0x[0-9a-f]+/ADDRESS/g'",
+]
+
+[[measure]]
+dir = "ch05"
+output = "ch05/vector.txt"
+machines = ["x86_64"]
+commands = [
+    "for cc in gcc clang; do $cc -std=c17 -O3 -march=x86-64-v3 -fopenmp-simd -c -o $cc.o two-sums/c/sum.c; $cc -std=c17 -O3 -march=x86-64-v3 -c -o add-$cc.o add-arrays/c/add.c; done",
+    "gcc -std=gnu17 -O2 -o gcc measure/lanes.c gcc.o add-gcc.o && ./gcc",
+    "gcc -std=gnu17 -O2 -o clang measure/lanes.c clang.o add-clang.o && ./clang",
+]
+
+[[measure]]
+dir = "ch05"
+output = "ch05/vector.txt"
+machines = ["aarch64"]
+commands = [
+    "for cc in gcc clang; do $cc -std=c17 -O3 -fopenmp-simd -c -o $cc.o two-sums/c/sum.c; $cc -std=c17 -O3 -c -o add-$cc.o add-arrays/c/add.c; done",
+    "gcc -std=gnu17 -O2 -o gcc measure/lanes.c gcc.o add-gcc.o && ./gcc",
+    "gcc -std=gnu17 -O2 -o clang measure/lanes.c clang.o add-clang.o && ./clang",
+]
+
+[[measure]]
+dir = "ch05"
+output = "ch05/scalar.txt"
+commands = [
+    "gcc -std=c17 -O3 -fno-tree-vectorize -c two-sums/c/sum.c add-arrays/c/add.c",
+    "gcc -std=gnu17 -O2 -o scalar measure/lanes.c sum.o add.o",
+    "./scalar",
+]
+
+# Chapter 6
+
+[[exercise]]
+id = "06-1"
+dir = "ch06/exercises/1-count-misses"
+solution = "ch06/solutions/1-count-misses"
+title = "Count the misses of a walk"
+
+[[exercise]]
+id = "06-2"
+dir = "ch06/exercises/2-transpose"
+solution = "ch06/solutions/2-transpose"
+title = "A transposition with fewer misses"
+
+[[exercise]]
+id = "06-3"
+dir = "ch06/exercises/3-row-length"
+solution = "ch06/solutions/3-row-length"
+title = "The length of a row"
+
+[[program]]
+dir = "ch06"
+output = "ch06/interchange.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -std=c17 -O3 -fopt-info-loop-optimized -c two-orders/c/walk.c 2>&1 | sort -u",
+    "gcc -std=c17 -O3 -fopt-info-loop-optimized -c multiply/c/multiply.c 2>&1 | sort -u",
+]
+
+[[program]]
+dir = "ch06/programs"
+output = "ch06/tiles.txt"
+commands = [
+    "gcc -O1 -g -fsanitize=address -o checked tiles.c && ./checked 32 && ./checked 40 2>&1 | grep -E 'ERROR|WRITE|READ|located|SUMMARY' | sed -E 's/0x[0-9a-f]+/ADDRESS/g; s/==[0-9]+==//; s#/tmp.*/work/##'",
+]
+
+[[measure]]
+dir = "ch06"
+output = "ch06/walk.txt"
+commands = ["gcc -std=gnu17 -O2 -o walk measure/walk.c", "./walk"]
+
+[[measure]]
+dir = "ch06"
+output = "ch06/latency.txt"
+commands = ["gcc -std=gnu17 -O2 -o latency measure/latency.c prefetch/c/gather.c", "./latency"]
+
+[[measure]]
+dir = "ch06"
+output = "ch06/transpose.txt"
+commands = ["gcc -std=gnu17 -O2 -o transpose measure/transpose.c", "./transpose"]
+
+[[measure]]
+dir = "ch06"
+output = "ch06/multiply.txt"
+commands = [
+    "gcc -std=c17 -O3 -fno-tree-vectorize -fno-loop-interchange -c multiply/c/multiply.c && mv multiply.o plain.o",
+    "gcc -std=gnu17 -O2 -o plain measure/multiply.c plain.o prefetch/c/gather.c && ./plain",
+    "gcc -std=gnu17 -O3 -o full measure/multiply.c multiply/c/multiply.c prefetch/c/gather.c && ./full",
+]
+
+[[measure]]
+dir = "ch06"
+output = "ch06/misses.txt"
+commands = [
+    "gcc -std=c17 -O2 -o walk programs/walk.c",
+    "for n in 1000 1024 256; do for order in rows columns; do echo $order $n; valgrind --tool=cachegrind --cache-sim=yes --D1=32768,8,64 --LL=1048576,16,64 --cachegrind-out-file=/dev/null ./walk $order $n 2>&1 | grep -E 'D refs|D1  misses|LLd misses'; done; done",
+]
+
+# Chapter 7
+
+[[exercise]]
+id = "07-1"
+dir = "ch07/exercises/1-histogram"
+solution = "ch07/solutions/1-histogram"
+title = "Lost counts"
+test_flags = ["-fopenmp"]
+test_compilers = ["gcc"]
+
+[[exercise]]
+id = "07-2"
+dir = "ch07/exercises/2-running-sum"
+solution = "ch07/solutions/2-running-sum"
+title = "A running sum in two passes"
+test_flags = ["-fopenmp"]
+test_compilers = ["gcc"]
+
+[[exercise]]
+id = "07-3"
+dir = "ch07/exercises/3-small-inputs"
+solution = "ch07/solutions/3-small-inputs"
+title = "Too short for threads"
+test_flags = ["-fopenmp"]
+test_compilers = ["gcc"]
+
+[[program]]
+dir = "ch07/programs"
+output = "ch07/race-tsan.txt"
+commands = [
+    "gcc -O1 -g -pthread -fsanitize=thread -o race race.c",
+    "./race 2>&1 | sh short.sh",
+]
+
+[[program]]
+dir = "ch07/programs"
+output = "ch07/race-rust.txt"
+exit = [1]
+commands = ["rustc --edition 2024 race.rs"]
+
+[[program]]
+dir = "ch07/programs"
+output = "ch07/race-go.txt"
+commands = [
+    "go build -race -o race race.go",
+    "GORACE=halt_on_error=1 ./race 2>&1 | sh short.sh",
+]
+
+[[measure]]
+dir = "ch07"
+output = "ch07/threads.txt"
+commands = [
+    "gcc -std=gnu17 -O2 -fopenmp -o threads measure/threads.c outlined/c/scale.c counters/c/counters.c",
+    "./threads",
+]
+
+[[measure]]
+dir = "ch07"
+output = "ch07/racy.txt"
+commands = ["gcc -std=gnu17 -O2 -fopenmp -o racy programs/racy.c reduction/c/sum.c", "./racy"]
+
+# Chapter 8
+
+[[exercise]]
+id = "08-1"
+dir = "ch08/exercises/1-length-in-loop"
+solution = "ch08/solutions/1-length-in-loop"
+title = "One length for the whole loop"
+
+[[exercise]]
+id = "08-2"
+dir = "ch08/exercises/2-volatile-config"
+solution = "ch08/solutions/2-volatile-config"
+title = "A gain that may change"
+flags = "-O3"
+asm_require = ['xmm|v\d+\.4s']
+
+[[exercise]]
+id = "08-3"
+dir = "ch08/exercises/3-other-file"
+solution = "ch08/solutions/3-other-file"
+title = "A helper out of sight"
+asm_forbid = ['\b(call|bl)\b']
+
+[[exercise]]
+id = "08-4"
+dir = "ch08/exercises/4-log-in-loop"
+solution = "ch08/solutions/4-log-in-loop"
+title = "A log in the loop"
+flags = "-O3"
+asm_require = ['xmm|v\d+\.4s']
+
+[[program]]
+dir = "ch08/lto"
+output = "ch08/lto.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O2 -o two main.c helper.c",
+    "objdump -d --no-show-raw-insn --disassemble=adjust two | grep -c 'call.*brighter'",
+    "gcc -O2 -flto -o one main.c helper.c",
+    "objdump -d --no-show-raw-insn --disassemble=adjust one | grep -c 'call.*brighter'",
+    "clang -O2 -flto -fuse-ld=lld -o one main.c helper.c",
+    "objdump -d --no-show-raw-insn --disassemble=adjust one | grep -c 'call.*brighter'",
+]
+exit = [1]
+
+[[program]]
+dir = "ch08/allocation/go"
+output = "ch08/escape.txt"
+commands = ["go build -gcflags=-m -o box box.go 2>&1 | grep new"]
+
+[[measure]]
+dir = "ch08"
+output = "ch08/blocks.txt"
+commands = [
+    "gcc -std=gnu17 -O2 -o blocks measure/blocks.c measure/other.c length/c/length.c helper/c/helper.c && ./blocks",
+    "gcc -std=gnu17 -O2 -flto -o blocks measure/blocks.c measure/other.c length/c/length.c helper/c/helper.c && ./blocks | grep -E 'median|helper'",
+]
+
+# Chapter 9
+
+[[exercise]]
+id = "09-1"
+dir = "ch09/exercises/1-mark-the-class"
+solution = "ch09/solutions/1-mark-the-class"
+title = "A class without children"
+asm_forbid = ['(call|jmp)[a-z]*\s+\*(?!\.L)', '\bblr\b', '\bbr\s+x']
+
+[[exercise]]
+id = "09-2"
+dir = "ch09/exercises/2-use-a-template"
+solution = "ch09/solutions/2-use-a-template"
+title = "One loop for each type"
+asm_forbid = ['(call|jmp)[a-z]*\s+\*(?!\.L)', '\bblr\b', '\bbr\s+x']
+
+[[exercise]]
+id = "09-3"
+dir = "ch09/exercises/3-ask-once"
+solution = "ch09/solutions/3-ask-once"
+title = "One question before the loop"
+flags = "-O3"
+asm_require = ['xmm|v\d+\.4s']
+
+[[program]]
+dir = "ch09/table"
+output = "ch09/table.txt"
+machines = ["x86_64"]
+commands = [
+    "g++ -O2 -S -o table.s cpp/table.cc && grep -A 6 '^_ZTV5Shape:' table.s | c++filt",
+]
+
+[[program]]
+dir = "ch09/programs"
+output = "ch09/profile.txt"
+machines = ["x86_64"]
+commands = [
+    "g++ -O2 -flto -fprofile-generate -c profile.cc shapes.cc",
+    "g++ -O2 -flto -fprofile-generate -o train profile.o shapes.o && ./train",
+    "g++ -O2 -flto -fprofile-use -c profile.cc shapes.cc",
+    "g++ -O2 -flto -fprofile-use -o best profile.o shapes.o && ./best",
+    "objdump -d -M intel --no-show-raw-insn -C best | sed -n '/<total.*>:$/,/^$/p' | cut -f2-",
+]
+
+[[program]]
+dir = "ch09/programs"
+output = "ch09/destructor.txt"
+commands = [
+    "g++ -std=c++20 -Wall -O1 -g -fsanitize=address -o leak base_dtor.cc 2>&1 | grep warning",
+    "./leak 2>&1 | grep -E 'ERROR|size of the|SUMMARY' | sed -E 's/0x[0-9a-f]+/ADDRESS/g; s/==[0-9]+==//; s#/tmp.*/work/##'",
+]
+
+[[program]]
+dir = "ch09/programs"
+output = "ch09/constructor.txt"
+commands = ["g++ -std=c++20 -O2 -o order constructor.cc && ./order"]
+
+[[measure]]
+dir = "ch09"
+output = "ch09/dispatch.txt"
+commands = [
+    "g++ -std=gnu++20 -O2 -o dispatch measure/dispatch.cc && ./dispatch",
+    "clang++ -std=gnu++20 -O2 -o dispatch measure/dispatch.cc && ./dispatch",
+]
+
+# Chapter 10
+
+[[exercise]]
+id = "10-1"
+dir = "ch10/exercises/1-broken-at-O2"
+solution = "ch10/solutions/1-broken-at-O2"
+title = "A program that breaks at -O2"
+
+[[exercise]]
+id = "10-2"
+dir = "ch10/exercises/2-count-once"
+solution = "ch10/solutions/2-count-once"
+title = "A count in a register"
+flags = "-O3"
+asm_require = ['xmm|v\d+\.4s']
+
+[[exercise]]
+id = "10-3"
+dir = "ch10/exercises/3-many-arrays"
+solution = "ch10/solutions/3-many-arrays"
+title = "Eight rows"
+flags = "-O3"
+asm_require = ['xmm|v\d+\.4s']
+
+[[program]]
+dir = "ch10/programs"
+output = "ch10/pun.txt"
+commands = [
+    "gcc -O0 -o pun pun.c && ./pun",
+    "gcc -O2 -Wall -o pun pun.c && ./pun",
+    "gcc -O2 -fno-strict-aliasing -o pun pun.c && ./pun",
+    "clang -O2 -o pun pun.c && ./pun",
+    "clang -O1 -g -fsanitize=type -o pun pun.c && ./pun 2>&1 | grep -E 'ERROR|READ|WRITE' | sed -E 's/ on address.*//; s/0x[0-9a-f]+/ADDRESS/; s/==[0-9]+==//'",
+]
+
+[[program]]
+dir = "ch10/programs"
+output = "ch10/promise.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O0 -o promise promise.c && ./promise",
+    "gcc -O3 -o promise promise.c && ./promise",
+    "gcc -O3 -fsanitize=address,undefined -o promise promise.c && ./promise",
+]
+
+[[program]]
+dir = "ch10/overlap"
+output = "ch10/alias-report.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -std=c17 -O3 -march=x86-64-v3 -fopt-info-vec -c c/saxpy.c",
+    "clang -std=c17 -O3 -march=x86-64-v3 -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize -c c/saxpy.c 2>&1 | grep remark",
+]
+
+[[measure]]
+dir = "ch10"
+output = "ch10/check.txt"
+commands = ["gcc -std=gnu17 -O3 -o check measure/check.c overlap/c/saxpy.c && ./check"]
+
+# Chapter 11
+
+[[exercise]]
+id = "11-1"
+dir = "ch11/exercises/1-shrink"
+solution = "ch11/solutions/1-shrink"
+title = "Forty bytes to twenty-four"
+
+[[exercise]]
+id = "11-2"
+dir = "ch11/exercises/2-equal-keys"
+solution = "ch11/solutions/2-equal-keys"
+title = "Equal keys that differ"
+
+[[exercise]]
+id = "11-3"
+dir = "ch11/exercises/3-hot-fields"
+solution = "ch11/solutions/3-hot-fields"
+title = "A search that reads names"
+
+[[exercise]]
+id = "11-4"
+dir = "ch11/exercises/4-packed-loop"
+solution = "ch11/solutions/4-packed-loop"
+title = "The loop that packing slowed down"
+flags = "-O3"
+asm_require = ['xmm|v\d+\.4s']
+
+[[program]]
+dir = "ch11/programs"
+output = "ch11/offsets.txt"
+commands = [
+    "gcc -O2 -o layout layout.c && ./layout",
+    "gcc -g -c layout.c && pahole -F dwarf layout.o",
+]
+
+[[program]]
+dir = "ch11/programs"
+output = "ch11/member.txt"
+commands = [
+    "gcc -O2 -Wall -o member member.c && ./member",
+    "clang -O2 -o member member.c && ./member",
+    "gcc -O1 -g -fsanitize=undefined -o member member.c && ./member 2>&1 | grep -E 'error|^[0-9]+$' | sed -E 's/0x[0-9a-f]+/ADDRESS/g'",
+]
+
+[[measure]]
+dir = "ch11"
+output = "ch11/layout.txt"
+commands = [
+    "gcc -std=gnu17 -O3 -o layout measure/layout.c arrays/c/particles.c && ./layout",
+    "clang -std=gnu17 -O3 -o layout measure/layout.c arrays/c/particles.c && ./layout",
+]
+
+# Chapter 12
+
+[[exercise]]
+id = "12-1"
+dir = "ch12/exercises/1-crossover"
+solution = "ch12/solutions/1-crossover"
+title = "Where the binary search wins"
+
+[[exercise]]
+id = "12-2"
+dir = "ch12/exercises/2-no-branch"
+solution = "ch12/solutions/2-no-branch"
+title = "A merge without guesses"
+asm_require = ['cmov|csel']
+
+[[exercise]]
+id = "12-3"
+dir = "ch12/exercises/3-pair-sum"
+solution = "ch12/solutions/3-pair-sum"
+title = "A pair with a given sum"
+
+[[program]]
+dir = "ch12/programs"
+output = "ch12/calls.txt"
+commands = ["gcc -O0 -o calls calls.c && ./calls"]
+
+[[measure]]
+dir = "ch12"
+output = "ch12/search.txt"
+commands = [
+    "gcc -std=gnu17 -O3 -o timed measure/search.c search/c/search.c recursion/c/recursion.c && ./timed",
+    "clang -std=gnu17 -O3 -o timed measure/search.c search/c/search.c recursion/c/recursion.c && ./timed",
+]
+
+# Chapter 13
+
+[[exercise]]
+id = "13-1"
+dir = "ch13/exercises/1-three-goals"
+solution = "ch13/solutions/1-three-goals"
+title = "Flags for three goals"
+check = "check.sh"
+
+[[exercise]]
+id = "13-2"
+dir = "ch13/exercises/2-lost-profile"
+solution = "ch13/solutions/2-lost-profile"
+title = "The lost profile"
+check = "check.sh"
+
+[[exercise]]
+id = "13-3"
+dir = "ch13/exercises/3-check-late"
+solution = "ch13/solutions/3-check-late"
+title = "A check at the end"
+flags = "-O3"
+asm_require = ['xmm|v\d+\.4s']
+
+[[program]]
+dir = "ch13"
+output = "ch13/levels.txt"
+machines = ["x86_64"]
+commands = ["bash programs/levels.sh"]
+
+[[program]]
+dir = "ch13"
+output = "ch13/builds.txt"
+machines = ["x86_64"]
+commands = ["sh programs/builds.sh"]
+
+[[program]]
+dir = "ch13"
+output = "ch13/profile.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O2 -c machine/c/machine.c && nm -S machine.o | grep run",
+    "objdump -d machine.o | grep cmov | wc -l",
+    "gcc -O2 -fprofile-generate -c programs/train.c machine/c/*.c",
+    "gcc -fprofile-generate -o train train.o machine.o checked.o",
+    "./train && ls *.gcda",
+    "gcc -O2 -fprofile-use -Wmissing-profile -c machine/c/*.c",
+    "nm -S machine.o | grep run",
+    "objdump -d machine.o | grep cmov | wc -l",
+]
+
+[[program]]
+dir = "ch13"
+output = "ch13/lost.txt"
+commands = [
+    "sh programs/lost.sh 2>&1 | sed 's#/tmp/.*/##'",
+    "ls *.gcda",
+]
+
+[[measure]]
+dir = "ch13"
+output = "ch13/machine.txt"
+commands = ["sh measure/machine.sh"]
+
+# Chapter 14
+
+[[exercise]]
+id = "14-1"
+dir = "ch14/exercises/1-prove-it"
+solution = "ch14/solutions/1-prove-it"
+title = "An average without overflow"
+check = "check.sh"
+
+[[exercise]]
+id = "14-2"
+dir = "ch14/exercises/2-one-tile"
+solution = "ch14/solutions/2-one-tile"
+title = "An index that Polly can read"
+check = "check.sh"
+
+[[program]]
+dir = "ch14/programs"
+output = "ch14/proofs.txt"
+commands = [
+    "z3 -T:20 divide.smt2",
+    "z3 divide_int.smt2",
+    "z3 halve.smt2",
+    "z3 halve_nsw.smt2",
+    "clang -O2 -S -masm=intel -o - halve.c | grep -E '^halve|lea|mov|and|ret'",
+]
+machines = ["x86_64"]
+
+[[program]]
+dir = "ch14/programs"
+output = "ch14/tile.txt"
+commands = [
+    "mlir-opt --affine-loop-tile='tile-size=16' tile.mlir",
+    "mlir-opt --lower-affine --convert-scf-to-cf tile.mlir > blocks.mlir",
+    "grep -c '^  ^bb' blocks.mlir",
+]
+
+[[program]]
+dir = "ch14/programs"
+output = "ch14/learned.txt"
+commands = ["bash learned.sh"]
+
+[[program]]
+dir = "ch14"
+output = "ch14/polly.txt"
+commands = [
+    "clang -O3 -mllvm -polly -mllvm -polly-print-ast -c tiles/c/multiply.c",
+]
+
+[[program]]
+dir = "."
+output = "ch14/bolt.txt"
+machines = ["x86_64"]
+commands = ["cd ch14 && sh programs/bolt.sh"]
+
+[[measure]]
+dir = "."
+output = "ch14/future.txt"
+commands = ["cd ch14 && sh measure/future.sh"]
+
+# Chapter 15
+
+[[exercise]]
+id = "15-1"
+dir = "ch15/exercises/1-callback"
+solution = "ch15/solutions/1-callback"
+title = "A callback in a vector loop"
+asm_require = ['(?s)brighten.*?(paddd|psubd|(add|sub)\s+v).*darken.*?(paddd|psubd|(add|sub)\s+v)']
+
+[[exercise]]
+id = "15-2"
+dir = "ch15/exercises/2-smaller"
+solution = "ch15/solutions/2-smaller"
+title = "A third less code"
+check = "check.sh"
+
+[[exercise]]
+id = "15-3"
+dir = "ch15/exercises/3-does-not-link"
+solution = "ch15/solutions/3-does-not-link"
+title = "An inline function that does not link"
+check = "check.sh"
+
+[[program]]
+dir = "ch15/programs"
+output = "ch15/limits.txt"
+machines = ["x86_64"]
+commands = ["bash limits.sh"]
+
+[[program]]
+dir = "ch15/programs"
+output = "ch15/reasons.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O2 -fopt-info-inline-missed -c reasons.c",
+    "clang -O2 -Rpass=inline -Rpass-missed=inline -c reasons.c",
+    "go tool compile -m=2 -o reasons.o reasons.go 2>&1 | grep -o 'reasons.go.*mix.*'",
+]
+
+[[program]]
+dir = "ch15"
+output = "ch15/names.txt"
+commands = [
+    "gcc -O2 -c clones/c/clones.c && nm -j clones.o",
+    "gcc -O2 -c programs/part.c && nm -j part.o",
+]
+
+[[program]]
+dir = "ch15"
+output = "ch15/size.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O2 -c sites/c/sites.c && nm -S -t d sites.o | awk '{print $4, $2 + 0}'",
+    "clang -O2 -c sites/c/sites.c && nm -S -t d sites.o | awk '{print $4, $2 + 0}'",
+]
+
+[[program]]
+dir = "ch15/programs"
+output = "ch15/stack.txt"
+commands = [
+    "clang -O0 -o stack stack.c && ./stack",
+    "clang -O2 -o stack stack.c && ./stack || echo \"status $?\"",
+    "clang -O2 -DAPART='__attribute__((noinline))' -o stack stack.c && ./stack",
+    "gcc -O2 -o stack stack.c && ./stack",
+]
+
+[[program]]
+dir = "ch15/programs"
+output = "ch15/inline.txt"
+exit = [1]
+commands = [
+    "gcc -O2 -o main inline_main.c && ./main && echo fine",
+    "gcc -O0 -o main inline_main.c 2>&1 | grep -o 'undefined reference.*'",
+    "gcc -O2 -c must.c",
+]
+
+[[measure]]
+dir = "ch15"
+output = "ch15/inline.txt"
+commands = [
+    "sh measure/inline.sh gcc g++",
+    "sh measure/inline.sh clang clang++",
+]
+
+[[exercise]]
+id = "16-1"
+dir = "ch16/exercises/1-own-memset"
+solution = "ch16/solutions/1-own-memset"
+title = "A memset that calls itself"
+check = "check.sh"
+
+[[exercise]]
+id = "16-2"
+dir = "ch16/exercises/2-one-shape"
+solution = "ch16/solutions/2-one-shape"
+title = "One shape for two compilers"
+check = "check.sh"
+
+[[exercise]]
+id = "16-3"
+dir = "ch16/exercises/3-never-ends"
+solution = "ch16/solutions/3-never-ends"
+title = "A thread that never stops"
+check = "check.sh"
+
+[[program]]
+dir = "ch16/programs"
+output = "ch16/own.txt"
+commands = [
+    "gcc -O0 -o own own.c && ./own",
+    "gcc -O2 -o own own.c && timeout 2 ./own || echo \"status $?\"",
+    "gcc -O2 -ffreestanding -o own own.c && ./own",
+    "clang -O2 -o own own.c && ./own",
+]
+
+[[program]]
+dir = "ch16/programs"
+output = "ch16/wait.txt"
+commands = [
+    "gcc -O0 -pthread -o wait wait.c && ./wait",
+    "gcc -O2 -pthread -o wait wait.c && timeout 2 ./wait || echo \"status $?\"",
+    "clang -O2 -pthread -o wait wait.c && ./wait",
+    "gcc -O2 -pthread -DFLAG='_Atomic int' -o wait wait.c && ./wait",
+    "clang -O2 -pthread -DFLAG='_Atomic int' -o wait wait.c && ./wait",
+]
+
+[[program]]
+dir = "ch16/programs"
+output = "ch16/shapes.txt"
+machines = ["x86_64"]
+commands = ["bash shapes.sh"]
+
+[[program]]
+dir = "ch16/programs"
+output = "ch16/rounds.txt"
+machines = ["x86_64"]
+commands = ["bash rounds.sh"]
+
+[[program]]
+dir = "ch16"
+output = "ch16/reports.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O2 -fopt-info-loop-optimized -c idioms/c/idioms.c",
+    "clang -O2 -Rpass=loop-idiom -c idioms/c/idioms.c",
+]
+
+[[measure]]
+dir = "ch16"
+output = "ch16/loops.txt"
+commands = ["sh measure/loops.sh gcc", "sh measure/loops.sh clang"]
+
+[[exercise]]
+id = "17-1"
+dir = "ch17/exercises/1-split"
+solution = "ch17/solutions/1-split"
+title = "Split an array without guesses"
+asm_forbid = ['\b(j(ge|g|le|l|ns|s)|b\.?(ge|gt|le|lt|pl|mi))\b']
+
+[[exercise]]
+id = "17-2"
+dir = "ch17/exercises/2-overlap"
+solution = "ch17/solutions/2-overlap"
+title = "Two comparisons and no jump"
+asm_forbid = ['(?m)^\s+(j[a-z]+|b\.?(ge|gt|le|lt|pl|mi|eq|ne)|cbn?z|tbn?z)\s']
+
+[[exercise]]
+id = "17-3"
+dir = "ch17/exercises/3-secret"
+solution = "ch17/solutions/3-secret"
+title = "A choice that must not tell"
+check = "check.sh"
+
+[[program]]
+dir = "ch17/programs"
+output = "ch17/cases.txt"
+machines = ["x86_64"]
+commands = ["bash cases.sh"]
+
+[[program]]
+dir = "ch17/programs"
+output = "ch17/cases-arm64.txt"
+machines = ["aarch64"]
+commands = ["bash cases.sh"]
+
+[[program]]
+dir = "ch17"
+output = "ch17/trusting.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O2 -o trusting programs/trusting.c step/c/step.c && ./trusting 1",
+    "./trusting 1000000 || echo \"status $?\"",
+    "gcc -O2 -fsanitize=undefined -o checked programs/trusting.c step/c/step.c && ./checked 1000000 2>&1 | grep -o 'runtime error.*'",
+]
+
+[[program]]
+dir = "ch17"
+output = "ch17/secret.txt"
+machines = ["x86_64"]
+commands = [
+    "clang -O2 -g -o secret programs/secret.c swap/c/swap.c && valgrind -q ./secret 2>&1 | sed 's/^==[0-9]*== *//; s/0x[0-9A-F]*/ADDRESS/' | head -3",
+    "clang -O2 -g -DSWAP=swap_hidden -o secret programs/secret.c swap/c/swap.c && valgrind -q ./secret && echo no report",
+    "gcc -O2 -g -o secret programs/secret.c swap/c/swap.c && valgrind -q ./secret && echo no report",
+]
+
+[[measure]]
+dir = "ch17"
+output = "ch17/branches.txt"
+commands = ["sh measure/branches.sh gcc", "sh measure/branches.sh clang"]
+
+# Chapter 20
+
+[[program]]
+dir = "ch20"
+output = "ch20/profile.txt"
+machines = ["x86_64"]
+commands = [
+    "sh programs/profile.sh sscanf 20000",
+    "sh programs/profile.sh strtol 20000",
+]
+
+[[program]]
+dir = "ch20"
+output = "ch20/report.txt"
+machines = ["x86_64"]
+commands = [
+    "clang -O3 -Rpass-analysis=loop-vectorize -c total/c/total.c 2>&1 | grep -E 'total.c:(39|41|44|47):' | sed 's/.*total.c/total.c/; s/ .-Rpass.*//' | grep -v identified | sort -u",
+]
+
+[[program]]
+dir = "ch20"
+output = "ch20/odd.txt"
+machines = ["x86_64"]
+commands = ["gcc -O2 -o odd programs/odd.c */c/*.c && ./odd"]
+
+[[program]]
+dir = "ch20"
+output = "ch20/too_far.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O2 -o too_far programs/too_far.c && ./too_far",
+    "gcc -O2 -g -fsanitize=address -o too_far programs/too_far.c && ./too_far 2>&1 | grep -oE 'heap-buffer-overflow|READ of size.*|[0-9]+ bytes after.*region' | sed 's/ at 0x.*//'",
+]
+
+[[measure]]
+dir = "ch20"
+output = "ch20/total.txt"
+commands = ["bash measure/total.sh"]
+
+[[exercise]]
+id = "20-1"
+dir = "ch20/exercises/1-refunds"
+solution = "ch20/solutions/1-refunds"
+title = "Refunds"
+
+[[exercise]]
+id = "20-2"
+dir = "ch20/exercises/2-join"
+solution = "ch20/solutions/2-join"
+title = "Join words in one pass"
+forbid = ['\bstrcat\b', '\bstrlen\s*\(\s*out\b']
+
+[[exercise]]
+id = "20-3"
+dir = "ch20/exercises/3-counterexample"
+solution = "ch20/solutions/3-counterexample"
+title = "The number that the test did not try"
+
+# Appendix
+
+[[program]]
+dir = "appendix"
+output = "appendix/levels.x86-64.txt"
+machines = ["x86_64"]
+commands = ["bash levels.sh"]
+
+[[program]]
+dir = "appendix"
+output = "appendix/levels.arm64.txt"
+machines = ["aarch64"]
+commands = ["bash levels.sh"]
+
+[[program]]
+dir = "appendix"
+output = "appendix/passes.txt"
+machines = ["x86_64"]
+commands = ["bash passes.sh"]
+
+[[program]]
+dir = "appendix"
+output = "appendix/attributes.txt"
+commands = [
+    "gcc -std=c17 -O2 -Wall -Wextra -Werror -c attributes.c && echo accepted",
+    "clang -std=c17 -O2 -Wall -Wextra -Werror -c attributes.c && echo accepted",
+    "gcc -O2 -Wall -fopenmp-simd -c pragmas.c 2>&1 | grep warning",
+    "clang -O2 -Wall -fopenmp-simd -c pragmas.c 2>&1 | grep warning",
+]
+
+[[exercise]]
+id = "18-1"
+dir = "ch18/exercises/1-packet"
+solution = "ch18/solutions/1-packet"
+title = "A length that gets past the test"
+
+[[exercise]]
+id = "18-2"
+dir = "ch18/exercises/2-slot"
+solution = "ch18/solutions/2-slot"
+title = "A name with a negative slot"
+
+[[exercise]]
+id = "18-3"
+dir = "ch18/exercises/3-mask"
+solution = "ch18/solutions/3-mask"
+title = "The lowest 64 bits"
+
+[[program]]
+dir = "ch18"
+output = "ch18/fits.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O0 -o fits programs/fits.c overflow/c/overflow.c && ./fits",
+    "gcc -O2 -o fits programs/fits.c overflow/c/overflow.c && ./fits",
+    "clang -O0 -o fits programs/fits.c overflow/c/overflow.c && ./fits",
+    "clang -O2 -o fits programs/fits.c overflow/c/overflow.c && ./fits",
+]
+
+[[program]]
+dir = "ch18"
+output = "ch18/options.txt"
+machines = ["x86_64"]
+commands = [
+    "clang -O2 -fwrapv -o fits programs/fits.c overflow/c/overflow.c && ./fits",
+    "gcc -O2 -fno-delete-null-pointer-checks -o home programs/nobody_home.c late/c/late.c && ./home || echo \"status $?\"",
+]
+
+[[program]]
+dir = "ch18"
+output = "ch18/codes.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O0 -o codes programs/codes.c bounds/c/bounds.c && ./codes",
+    "gcc -O2 -o codes programs/codes.c bounds/c/bounds.c && ./codes",
+]
+
+[[program]]
+dir = "ch18"
+output = "ch18/nobody.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O2 -o nobody programs/nobody.c handler/c/handler.c && ./nobody || echo \"status $?\"",
+    "clang -O2 -o nobody programs/nobody.c handler/c/handler.c && ./nobody || echo \"status $?\"",
+]
+
+[[program]]
+dir = "ch18"
+output = "ch18/nobody_home.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O2 -o home programs/nobody_home.c late/c/late.c && ./home || echo \"status $?\"",
+    "clang -O2 -o home programs/nobody_home.c late/c/late.c && ./home || echo \"status $?\"",
+]
+
+[[program]]
+dir = "ch18"
+output = "ch18/shifts.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O0 -o shifts programs/shifts.c shift/c/shift.c && ./shifts",
+    "gcc -O2 -o shifts programs/shifts.c shift/c/shift.c && ./shifts",
+]
+
+[[program]]
+dir = "ch18"
+output = "ch18/warnings.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O2 -Wall -Wextra -c overflow/c/overflow.c late/c/late.c bounds/c/bounds.c shift/c/shift.c handler/c/handler.c && echo no warning",
+    "clang -O2 -Wall -Wextra -c overflow/c/overflow.c late/c/late.c bounds/c/bounds.c shift/c/shift.c handler/c/handler.c && echo no warning",
+    "gcc -O0 -fanalyzer -c late/c/late.c 2>&1 | grep warning",
+    "gcc -O2 -fanalyzer -c late/c/late.c 2>&1 | grep warning || echo no warning",
+]
+
+[[program]]
+dir = "ch18"
+output = "ch18/checked.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O2 -fsanitize=undefined -o checked programs/fits.c overflow/c/overflow.c && ./checked 2>&1 | grep -o 'runtime error.*'",
+    "gcc -O2 -fsanitize=undefined -o checked programs/codes.c bounds/c/bounds.c && ./checked 2>&1 | grep -o 'runtime error.*' | head -1",
+    "gcc -O2 -fsanitize=undefined -o checked programs/shifts.c shift/c/shift.c && ./checked 2>&1 | grep -o 'runtime error.*'",
+    "clang -O2 -g -fsanitize=undefined -o checked programs/nobody_home.c late/c/late.c && ./checked 2>&1 | grep -o 'runtime error.*'",
+]
+
+[[measure]]
+dir = "ch18"
+output = "ch18/cost.txt"
+commands = ["bash measure/cost.sh"]
+
+[[exercise]]
+id = "19-1"
+dir = "ch19/exercises/1-missing"
+solution = "ch19/solutions/1-missing"
+title = "Find NaN with -ffast-math"
+test_flags = ["-ffast-math"]
+
+[[exercise]]
+id = "19-2"
+dir = "ch19/exercises/2-exact-sum"
+solution = "ch19/solutions/2-exact-sum"
+title = "An exact sum with -ffast-math"
+test_flags = ["-ffast-math"]
+
+[[exercise]]
+id = "19-3"
+dir = "ch19/exercises/3-largest"
+solution = "ch19/solutions/3-largest"
+title = "The largest number with vector instructions"
+test_compilers = ["clang"]
+asm_require = ['maxps|v\d+\.4s']
+
+[[program]]
+dir = "ch19"
+output = "ch19/sums.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O2 -o sums programs/sums.c sum/c/sum.c && ./sums",
+    "gcc -O2 -fassociative-math -fno-signed-zeros -fno-trapping-math -o sums programs/sums.c sum/c/sum.c && ./sums",
+    "clang -O2 -ffast-math -o sums programs/sums.c sum/c/sum.c && ./sums",
+]
+
+[[program]]
+dir = "ch19"
+output = "ch19/parts-gcc.txt"
+machines = ["x86_64"]
+commands = [
+    "sh programs/parts.sh gcc",
+]
+
+[[program]]
+dir = "ch19"
+output = "ch19/parts-clang.txt"
+machines = ["x86_64"]
+commands = [
+    "sh programs/parts.sh clang",
+]
+
+[[program]]
+dir = "ch19"
+output = "ch19/denormal.txt"
+machines = ["x86_64"]
+commands = [
+    "gcc -O2 -c programs/denormal.c && gcc -o small denormal.o && ./small",
+    "gcc -ffast-math -o small denormal.o && ./small",
+    "clang -O2 -c programs/denormal.c && clang -ffast-math -o small denormal.o && ./small",
+]
+
+[[measure]]
+dir = "ch19"
+output = "ch19/parts.txt"
+commands = ["sh measure/parts.sh gcc", "sh measure/parts.sh clang"]

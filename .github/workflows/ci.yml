@@ -1,0 +1,57 @@
+# Tests the code of every chapter with the pinned compilers, on x86-64 and Arm64.
+name: ci
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      chapters: ${{ steps.plan.outputs.chapters }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the list of examples
+        run: make check
+      - id: plan
+        run: echo "chapters=$(ls -d code/ch[0-9][0-9] | sed 's/.*ch//' | jq -Rcn '[inputs]')" | tee -a "$GITHUB_OUTPUT"
+
+  examples:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+        chapter: ${{ fromJSON(needs.plan.outputs.chapters) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/compilers
+      - name: Compare every example with its reference
+        run: docker run --rm -v "$PWD":/book dmc-compilers make ch${{ matrix.chapter }}
+      - name: Starters fail and solutions pass
+        if: ${{ !cancelled() }}
+        run: docker run --rm -v "$PWD":/book dmc-compilers make exercises-ch${{ matrix.chapter }}
+
+  listings:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/compilers
+      - name: Regenerate the listings and compare
+        run: docker run --rm -v "$PWD":/book dmc-compilers python3 tools/gen_asm.py --check
+      - name: Run the programs and compare their output
+        if: ${{ !cancelled() }}
+        run: docker run --rm -v "$PWD":/book dmc-compilers python3 tools/capture.py --check

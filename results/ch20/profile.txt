@@ -1,0 +1,12 @@
+$ sh programs/profile.sh sscanf 20000
+20000 lines, total 2000625939
+86.91% __strlen_avx2
+7.38% __vfscanf_internal
+3.01% ____strtol_l_internal
+0.84% _IO_sputbackc
+$ sh programs/profile.sh strtol 20000
+20000 lines, total 2000625939
+64.36% ____strtol_l_internal
+24.87% __strchr_avx2
+8.69% total_strtol
+2.07% __isoc23_strtol

@@ -1,0 +1,10 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   6c5e9b750f091953593540a984cfb06407f40b36
+Date:     2026-12-24
+
+$ gcc -O2 -DEMPTY -o noise measure/noise.c
+$ ./noise | head -2
+first runs, us: 0.08 0.03 0.03 0.03 0.03 0.03 0.03 0.03
+mean 0.03, median 0.03

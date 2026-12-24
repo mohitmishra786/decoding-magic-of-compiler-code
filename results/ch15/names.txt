@@ -1,0 +1,11 @@
+$ gcc -O2 -c clones/c/clones.c && nm -j clones.o
+power.constprop.0
+two_files
+volume
+weight.isra.0
+$ gcc -O2 -c programs/part.c && nm -j part.o
+append
+append.part.0
+append_two
+memcpy
+realloc

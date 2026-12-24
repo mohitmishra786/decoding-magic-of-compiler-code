@@ -1,0 +1,21 @@
+CPU:      Neoverse-V3, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   01e848c44f5d6c3237ce803600237c3625c0135a
+Date:     2026-12-24
+
+$ gcc -std=gnu17 -O3 -o check measure/check.c overlap/c/saxpy.c && ./check
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+check, n = 4                 0.78     0.78     0.85     2.50    11.50
+restrict, n = 4              0.78     0.78     0.80     2.50     7.50
+check fails, n = 4           0.94     0.94     0.95     3.01    11.50
+check, n = 16                0.20     0.20     0.22     0.63     3.63
+restrict, n = 16             0.20     0.20     0.21     0.63     3.19
+check fails, n = 16          1.10     1.10     1.14     3.54     8.38
+check, n = 64                0.10     0.09     0.11     0.31     2.22
+restrict, n = 64             0.09     0.09     0.09     0.30     2.11
+check fails, n = 64          2.15     2.14     2.43     6.85     7.35
+check, n = 1000              0.08     0.08     0.08     0.26     1.78
+restrict, n = 1000           0.08     0.08     0.08     0.26     1.77
+check fails, n = 1000        3.07     3.06     3.09     9.80     7.02

@@ -1,0 +1,10 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   31d7969745767e120fdf6944ee3ef212b29ccc4c
+Date:     2026-12-23
+
+$ gcc -std=gnu17 -O2 -fopenmp -o racy programs/racy.c reduction/c/sum.c
+$ ./racy
+racy:    20 of 20 results are wrong
+reduced: 10000000

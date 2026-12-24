@@ -1,0 +1,11 @@
+$ gcc -O0 -pthread -o wait wait.c && ./wait
+result 42
+$ gcc -O2 -pthread -o wait wait.c && timeout 2 ./wait || echo "status \
+    $?"
+status 124
+$ clang -O2 -pthread -o wait wait.c && ./wait
+result 0
+$ gcc -O2 -pthread -DFLAG='_Atomic int' -o wait wait.c && ./wait
+result 42
+$ clang -O2 -pthread -DFLAG='_Atomic int' -o wait wait.c && ./wait
+result 42

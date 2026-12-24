@@ -1,0 +1,36 @@
+$ gcc -O2 -fopt-info-loop-optimized -c idioms/c/idioms.c
+idioms/c/idioms.c:6:26: optimized: Loop 1 distributed: split to 0 loops
+    and 1 library calls.
+idioms/c/idioms.c:13:26: optimized: Loop 1 distributed: split to 0
+    loops and 1 library calls.
+idioms/c/idioms.c:20:26: optimized: loop unrolled 1 times
+idioms/c/idioms.c:26:26: optimized: Loop 1 distributed: split to 0
+    loops and 1 library calls.
+idioms/c/idioms.c:32:30: optimized: Loop 1 distributed: split to 0
+    loops and 1 library calls.
+idioms/c/idioms.c:39:12: optimized: Loop 1 transformed into a builtin.
+$ clang -O2 -Rpass=loop-idiom -c idioms/c/idioms.c
+idioms/c/idioms.c:7:14: remark: Transformed loop-strided store in clear
+    function into a call to llvm.memset.p0.i64() intrinsic
+    [-Rpass=loop-idiom]
+    7 |         a[i] = 0;
+      |              ^
+idioms/c/idioms.c:14:14: remark: Transformed loop-strided store in
+    minus_ones function into a call to llvm.memset.p0.i64() intrinsic
+    [-Rpass=loop-idiom]
+   14 |         a[i] = -1;
+      |              ^
+idioms/c/idioms.c:27:14: remark: Formed a call to
+    llvm.memcpy.p0.p0.i64() intrinsic from load and store instruction
+    in copy function [-Rpass=loop-idiom]
+   27 |         a[i] = b[i];
+      |              ^
+idioms/c/idioms.c:33:14: remark: Formed a call to
+    llvm.memmove.p0.p0.i64() intrinsic from load and store instruction
+    in move_down function [-Rpass=loop-idiom]
+   33 |         a[i] = a[i + 1];
+      |              ^
+idioms/c/idioms.c:39:5: remark: Transformed  loop idiom
+    [-Rpass=loop-idiom]
+   39 |     while (s[n])
+      |     ^

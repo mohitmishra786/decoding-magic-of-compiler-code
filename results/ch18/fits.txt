@@ -1,0 +1,8 @@
+$ gcc -O0 -o fits programs/fits.c overflow/c/overflow.c && ./fits
+is_last 0, fits 0, fits_builtin 0
+$ gcc -O2 -o fits programs/fits.c overflow/c/overflow.c && ./fits
+is_last 0, fits 0, fits_builtin 0
+$ clang -O0 -o fits programs/fits.c overflow/c/overflow.c && ./fits
+is_last 1, fits 0, fits_builtin 0
+$ clang -O2 -o fits programs/fits.c overflow/c/overflow.c && ./fits
+is_last 0, fits 1, fits_builtin 0

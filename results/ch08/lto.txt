@@ -1,0 +1,12 @@
+$ gcc -O2 -o two main.c helper.c
+$ objdump -d --no-show-raw-insn --disassemble=adjust two | grep -c \
+    'call.*brighter'
+1
+$ gcc -O2 -flto -o one main.c helper.c
+$ objdump -d --no-show-raw-insn --disassemble=adjust one | grep -c \
+    'call.*brighter'
+0
+$ clang -O2 -flto -fuse-ld=lld -o one main.c helper.c
+$ objdump -d --no-show-raw-insn --disassemble=adjust one | grep -c \
+    'call.*brighter'
+0

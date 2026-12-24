@@ -1,0 +1,5 @@
+// GCC 16.2.0, arm64
+// g++ -std=c++20 -O2 -S cpp/forms.cc
+through_object:
+        mul     w0, w0, w1
+        ret

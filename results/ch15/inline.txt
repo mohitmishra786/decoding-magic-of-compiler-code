@@ -1,0 +1,15 @@
+$ gcc -O2 -o main inline_main.c && ./main && echo fine
+fine
+$ gcc -O0 -o main inline_main.c 2>&1 | grep -o 'undefined reference.*'
+undefined reference to `add'
+$ gcc -O2 -c must.c
+must.c:1:43: warning: inline function ‘hidden’ declared but never
+    defined
+    1 | __attribute__((always_inline)) inline int hidden(int x);
+      |                                           ^~~~~~
+must.c: In function ‘use’:
+must.c:1:43: error: inlining failed in call to ‘always_inline’
+    ‘hidden’: function body not available
+must.c:5:12: note: called from here
+    5 |     return hidden(x);
+      |            ^~~~~~~~~

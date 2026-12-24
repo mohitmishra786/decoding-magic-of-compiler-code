@@ -1,0 +1,7 @@
+$ gcc -O2 -o too_far programs/too_far.c && ./too_far
+1995
+$ gcc -O2 -g -fsanitize=address -o too_far programs/too_far.c && \
+    ./too_far 2>&1 | grep -oE 'heap-buffer-overflow|READ of \
+    size.*|[0-9]+ bytes after.*region' | sed 's/ at 0x.*//'
+READ of size 8
+0 bytes after 19-byte region

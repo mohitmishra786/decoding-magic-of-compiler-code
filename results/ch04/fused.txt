@@ -1,0 +1,7 @@
+$ gcc -O2 -ffp-contract=off -o fused fused.c -lm
+$ ./fused
+x = 0.128000006
+separate  1.30515194
+fused     1.30515206
+exact     1.305152017
+249114 of 1000000 results differ

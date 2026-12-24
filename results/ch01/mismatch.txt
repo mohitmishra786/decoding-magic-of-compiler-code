@@ -1,0 +1,13 @@
+$ gcc -Wall -Wextra -O2 -o total print_total.c total.c
+$ ./total
+705032704
+$ gcc -Wall -Wextra -O2 -flto -o total print_total.c total.c
+print_total.c:4:5: warning: type of ‘total_bytes’ does not match
+    original declaration [-Wlto-type-mismatch]
+    4 | int total_bytes(void);
+      |     ^
+total.c:2:11: note: return value type mismatch
+    2 | long long total_bytes(void)
+      |           ^
+total.c:2:11: note: type ‘long long int’ should match type ‘int’
+total.c:2:11: note: ‘total_bytes’ was previously declared here

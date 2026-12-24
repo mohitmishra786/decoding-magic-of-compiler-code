@@ -1,0 +1,18 @@
+$ clang -O2 -S -o /dev/null c/sum.c -mllvm -print-changed=quiet 2>&1 \
+    | sed -n 's/^[*]* IR Dump After \([A-Za-z]*Pass\) .*/\1/p'
+InferFunctionAttrsPass
+SimplifyCFGPass
+SROAPass
+GlobalOptPass
+InstCombinePass
+ReassociatePass
+LCSSAPass
+LoopRotatePass
+SimplifyCFGPass
+InstCombinePass
+LoopSimplifyPass
+LCSSAPass
+IndVarSimplifyPass
+GVNPass
+SCCPPass
+PostOrderFunctionAttrsPass

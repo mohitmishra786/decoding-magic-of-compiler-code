@@ -1,0 +1,23 @@
+$ gcc -O2 -Wall -o member member.c && ./member
+member.c: In function ‘main’:
+member.c:20:17: warning: taking address of packed member of ‘struct
+    entry’ may result in an unaligned pointer value
+    [-Waddress-of-packed-member]
+   20 |         add_one(&e[i].value);
+      |                 ^~~~~~~~~~~
+42
+$ clang -O2 -o member member.c && ./member
+42
+$ gcc -O1 -g -fsanitize=undefined -o member member.c && ./member 2>&1 \
+    | grep -E 'error|^[0-9]+$' | sed -E 's/0x[0-9a-f]+/ADDRESS/g'
+member.c: In function ‘main’:
+member.c:20:17: warning: taking address of packed member of ‘struct
+    entry’ may result in an unaligned pointer value
+    [-Waddress-of-packed-member]
+   20 |         add_one(&e[i].value);
+      |                 ^~~~~~~~~~~
+member.c:13:5: runtime error: load of misaligned address ADDRESS for
+    type 'int', which requires 4 byte alignment
+member.c:13:8: runtime error: store to misaligned address ADDRESS for
+    type 'int', which requires 4 byte alignment
+42

@@ -1,0 +1,8 @@
+$ gcc -O2 -o plain aligned.c && ./plain; echo exit $?
+10
+14
+exit 0
+$ gcc -O1 -g -fsanitize=alignment -o checked aligned.c && ./checked \
+    2>&1 | grep -E 'error' | sed -E 's/0x[0-9a-f]+/ADDRESS/g'
+aligned.c:10:14: runtime error: load of misaligned address ADDRESS for
+    type 'const vec4', which requires 16 byte alignment

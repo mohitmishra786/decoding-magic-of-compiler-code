@@ -1,0 +1,10 @@
+$ bash shapes.sh
+            if/else   ?:        ^(?:)     mask      
+gcc -O2     table     bits      table     table  CRC-32
+gcc -O3     bits      bits      bits      bits  CRC-32
+clang -O2   table     table     bits      bits  CRC-32
+clang -O3   table     table     bits      bits  CRC-32
+gcc -O2     table     table     table     table  CRC-16
+gcc -O3     bits      bits      bits      bits  CRC-16
+clang -O2   table     table     bits      bits  CRC-16
+clang -O3   table     table     bits      bits  CRC-16

@@ -1,0 +1,29 @@
+$ clang -fsyntax-only -Xclang -ast-dump c/sum.c | sed -n \
+    '/sum_to/,$p' | sed -E 's/ 0x[0-9a-f]+//g'
+`-FunctionDecl <c/sum.c:2:1, line:8:1> line:2:5 sum_to 'int (int)'
+    external-linkage
+  |-ParmVarDecl <col:12, col:16> col:16 used n 'int'
+  `-CompoundStmt <line:3:1, line:8:1>
+    |-DeclStmt <line:4:5, col:16>
+    | `-VarDecl <col:5, col:15> col:9 used sum 'int' cinit
+    |   `-IntegerLiteral <col:15> 'int' 0
+    |-ForStmt <line:5:5, line:6:16>
+    | |-DeclStmt <line:5:10, col:19>
+    | | `-VarDecl <col:10, col:18> col:14 used i 'int' cinit
+    | |   `-IntegerLiteral <col:18> 'int' 1
+    | |-<<<NULL>>>
+    | |-BinaryOperator <col:21, col:26> 'int' '<='
+    | | |-ImplicitCastExpr <col:21> 'int' <LValueToRValue>
+    | | | `-DeclRefExpr <col:21> 'int' lvalue Var 'i' 'int'
+    | | `-ImplicitCastExpr <col:26> 'int' <LValueToRValue>
+    | |   `-DeclRefExpr <col:26> 'int' lvalue ParmVar 'n' 'int'
+    | |-UnaryOperator <col:29, col:30> 'int' postfix '++'
+    | | `-DeclRefExpr <col:29> 'int' lvalue Var 'i' 'int'
+    | `-CompoundAssignOperator <line:6:9, col:16> 'int' '+='
+    ComputeLHSTy='int' ComputeResultTy='int'
+    |   |-DeclRefExpr <col:9> 'int' lvalue Var 'sum' 'int'
+    |   `-ImplicitCastExpr <col:16> 'int' <LValueToRValue>
+    |     `-DeclRefExpr <col:16> 'int' lvalue Var 'i' 'int'
+    `-ReturnStmt <line:7:5, col:12>
+      `-ImplicitCastExpr <col:12> 'int' <LValueToRValue>
+        `-DeclRefExpr <col:12> 'int' lvalue Var 'sum' 'int'

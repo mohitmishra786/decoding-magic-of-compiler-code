@@ -1,0 +1,7 @@
+$ gcc -O2 -o home programs/nobody_home.c late/c/late.c && ./home || \
+    echo "status $?"
+Segmentation fault (core dumped)
+status 139
+$ clang -O2 -o home programs/nobody_home.c late/c/late.c && ./home || \
+    echo "status $?"
+age -1

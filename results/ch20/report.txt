@@ -1,0 +1,19 @@
+$ clang -O3 -Rpass-analysis=loop-vectorize -c total/c/total.c 2>&1 | \
+    grep -E 'total.c:(39|41|44|47):' | sed 's/.*total.c/total.c/; s/ \
+    .-Rpass.*//' | grep -v identified | sort -u
+total.c:39:9: remark: loop not vectorized: Cannot vectorize uncountable
+    loop
+total.c:39:9: remark: loop not vectorized: could not determine number
+    of loop iterations
+total.c:41:9: remark: loop not vectorized: Cannot vectorize uncountable
+    loop
+total.c:41:9: remark: loop not vectorized: could not determine number
+    of loop iterations
+total.c:44:9: remark: loop not vectorized: Cannot vectorize uncountable
+    loop
+total.c:44:9: remark: loop not vectorized: could not determine number
+    of loop iterations
+total.c:47:9: remark: loop not vectorized: Cannot vectorize uncountable
+    loop
+total.c:47:9: remark: loop not vectorized: could not determine number
+    of loop iterations

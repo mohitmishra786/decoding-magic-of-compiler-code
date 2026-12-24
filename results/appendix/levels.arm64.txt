@@ -1,0 +1,44 @@
+$ bash levels.sh
+
+on at -O1, off at -O0:
+-fbit-tests -fbranch-count-reg -fcombine-stack-adjustments
+-fcompare-elim -fcprop-registers -fdefer-pop -fdse -fforward-propagate
+-fguess-branch-probability -fif-conversion -fif-conversion2
+-finline -finline-functions-called-once -fipa-modref -fipa-profile
+-fipa-pure-const -fipa-reference -fipa-reference-addressable
+-fjump-tables -fmove-loop-invariants -fmove-loop-stores
+-freorder-blocks -fsched-pressure -fsection-anchors -fshrink-wrap
+-fsplit-wide-types -fssa-phiopt -fthread-jumps -ftoplevel-reorder
+-ftree-bit-ccp -ftree-builtin-call-dce -ftree-ccp -ftree-ch
+-ftree-coalesce-vars -ftree-copy-prop -ftree-dce -ftree-dominator-opts
+-ftree-dse -ftree-fre -ftree-pta -ftree-sink -ftree-slsr -ftree-sra
+-ftree-ter
+
+on at -O2, off at -O1:
+-falign-functions -falign-jumps -falign-labels -falign-loops
+-fcaller-saves -fcode-hoisting -fcrossjumping -fcse-follow-jumps
+-fdep-fusion -fdevirtualize -fdevirtualize-speculatively
+-fexpensive-optimizations -fext-dce -fgcse -fhoist-adjacent-loads
+-findirect-inlining -finline-functions -finline-small-functions
+-fipa-bit-cp -fipa-cp -fipa-icf -fipa-icf-functions -fipa-icf-variables
+-fipa-ra -fipa-sra -fipa-vrp -fisolate-erroneous-paths-dereference
+-flate-combine-instructions -flra-remat -foptimize-crc
+-foptimize-sibling-calls -foptimize-strlen -fpartial-inlining
+-fpeephole2 -free -freorder-functions -frerun-cse-after-loop
+-fschedule-insns2 -fspeculatively-call-stored-functions -fstore-merging
+-fstrict-aliasing -ftree-loop-distribute-patterns -ftree-loop-vectorize
+-ftree-pre -ftree-slp-vectorize -ftree-switch-conversion
+-ftree-tail-merge -ftree-vrp
+
+on at -O3, off at -O2:
+-fgcse-after-reload -fipa-cp-clone -floop-interchange
+-floop-unroll-and-jam -fpeel-loops -fpredictive-commoning
+-fschedule-insns -fsplit-loops -fsplit-paths -ftree-loop-distribution
+-ftree-partial-pre -funroll-completely-grow-size -funswitch-loops
+-fversion-loops-for-strides
+
+on at -Os, off at -O2:
+
+on at -O2, off at -Os:
+-falign-functions -falign-jumps -falign-labels -falign-loops
+-foptimize-strlen -ftree-loop-vectorize -ftree-slp-vectorize
